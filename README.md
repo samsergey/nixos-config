@@ -1,5 +1,3 @@
-<<<<<<< HEAD
-=======
 # NixOS Configuration
 
 Конфигурация NixOS для двух машин (ноутбук и мини-ПК) с использованием Flakes и Home Manager.
@@ -205,4 +203,3 @@ ssh-add ~/.ssh/id_ed25519
 - Git
 - Home Manager (подключён через flake)
 - SSH-ключ для доступа к GitHub (или Personal Access Token для HTTPS)
->>>>>>> 7bf5ceea26fd88c77de7dc87cbfa52f9ef357c97
