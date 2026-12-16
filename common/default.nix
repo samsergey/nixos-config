@@ -6,9 +6,9 @@ let
   flclashx = pkgs.callPackage ../pkgs/flclashx/flclashx.nix {};
 in
 {
-  imports = [
-    ../modules/emacs/global.nix
-  ];
+  # imports = [
+  #   ../modules/emacs.nix
+  # ];
 
   boot = {
     loader = {

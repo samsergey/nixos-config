@@ -11,7 +11,7 @@
     # Общий модуль для всех хостов
     commonModules = [
       ./common/default.nix
-      ./common/syncthing.nix
+      #./common/syncthing.nix
       home-manager.nixosModules.home-manager
       {
         home-manager.useGlobalPkgs = true;
