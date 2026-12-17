@@ -6,9 +6,9 @@ let
   flclashx = pkgs.callPackage ../pkgs/flclashx/flclashx.nix {};
 in
 {
-  # imports = [
-  #   ../modules/emacs.nix
-  # ];
+  imports = [
+    ../modules/emacs.nix
+  ];
 
   boot = {
     loader = {
@@ -145,6 +145,7 @@ CreateIPPPrinterQueues All
       btop
       cifs-utils
       fish
+      git
       home-manager
       htop
       p7zip
