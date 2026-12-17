@@ -40,7 +40,8 @@
   # ── Часовой пояс ──────────────────────────────────────────────────────────
   # Общее поведение аппаратных часов (time.hardwareClockInLocalTime) остаётся
   # в common/default.nix.
-  time.timeZone = "Europe/Moscow";
+  # time.timeZone = "Europe/Moscow";
+  time.timeZone = "Asia/Kamchatka";
 
   # ── Гибернация ────────────────────────────────────────────────────────────
   # resumeDevice и kernelParams "resume=..." указывают, куда сохраняется
