@@ -157,6 +157,7 @@ in
 
     # Конфигурация Fish
     ".config/fish/config.fish".source = ./modules/fish/config.fish;
+    ".config/fish/config1.fish".source = ./modules/fish/config.fish;
     ".config/fish/conf.d/fish_frozen_key_bindings.fish".source = ./modules/fish/conf.d/fish_frozen_key_bindings.fish;
     ".config/fish/conf.d/fish_frozen_theme.fish".source = ./modules/fish/conf.d/fish_frozen_theme.fish;
     ".config/fish/functions/fish_prompt.fish".source = ./modules/fish/functions/fish_prompt.fish;
