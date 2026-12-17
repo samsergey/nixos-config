@@ -1,12 +1,28 @@
-# --------------------------------------------------
-# ассоциация файлов и приложений
-# --------------------------------------------------
+# ============================================================================
+# modules/mime.nix — ассоциации файлов и приложений (MIME)
+# ============================================================================
+# Импортируется в home/sergey.nix.
+# xdg.mimeApps.defaultApplications задаёт, какое приложение открывает файл
+# данного MIME-типа по умолчанию (при двойном клике, из файлового менеджера,
+# из xdg-open и т.д.).
+#
+# ВАЖНО: имя .desktop файла должно совпадать с тем, что установлено в системе.
+# Проверить можно командой: ls /run/current-system/sw/share/applications/
+# или: find /nix/store -name "*.desktop" | grep -i <имя>
+#
+# Приоритет: эта конфигурация создаёт ~/.config/mimeapps.list, который
+# переопределяет системные ассоциации.
+# ============================================================================
+
 { ... }:
 
 {
   xdg.mimeApps = {
     enable = true;
+
+    # ── Приложения по умолчанию для MIME-типов ──────────────────────────────
     defaultApplications = {
+      # ── Изображения → qview ───────────────────────────────────────────────
       "image/jpg" = "qview.desktop";
       "image/jpeg" = "qview.desktop";
       "image/png" = "qview.desktop";
@@ -16,33 +32,34 @@
       "image/tiff" = "qview.desktop";
       "image/svg" = "qview.desktop";
 
-      # --- Основные документы PDF ---
+      # ── Документы PDF → Evince ────────────────────────────────────────────
+      # Основные документы PDF
       "application/pdf" = "org.gnome.Evince.desktop";
       "application/x-bzpdf" = "org.gnome.Evince.desktop";
       "application/x-gzpdf" = "org.gnome.Evince.desktop";
       "application/x-xzpdf" = "org.gnome.Evince.desktop";
       "application/x-ext-pdf" = "org.gnome.Evince.desktop";
-      
-      # --- PostScript ---
+
+      # ── PostScript → Evince ───────────────────────────────────────────────
       "application/postscript" = "org.gnome.Evince.desktop";
       "application/x-bzpostscript" = "org.gnome.Evince.desktop";
       "application/x-gzpostscript" = "org.gnome.Evince.desktop";
       "application/x-ext-ps" = "org.gnome.Evince.desktop";
-      
-      # --- EPS / Illustrator ---
+
+      # ── EPS / Illustrator → Evince ────────────────────────────────────────
       "application/illustrator" = "org.gnome.Evince.desktop";
       "image/x-eps" = "org.gnome.Evince.desktop";
       "image/x-bzeps" = "org.gnome.Evince.desktop";
       "image/x-gzeps" = "org.gnome.Evince.desktop";
       "application/x-ext-eps" = "org.gnome.Evince.desktop";
-      
-      # --- DVI ---
+
+      # ── DVI → Evince ──────────────────────────────────────────────────────
       "application/x-dvi" = "org.gnome.Evince.desktop";
       "application/x-bzdvi" = "org.gnome.Evince.desktop";
       "application/x-gzdvi" = "org.gnome.Evince.desktop";
       "application/x-ext-dvi" = "org.gnome.Evince.desktop";
-      
-      # --- Форматы комиксов (CBR/CBZ/CB7/CBT) ---
+
+      # ── Форматы комиксов (CBR/CBZ/CB7/CBT) → Evince ───────────────────────
       "application/vnd.comicbook+zip" = "org.gnome.Evince.desktop";
       "application/vnd.comicbook-rar" = "org.gnome.Evince.desktop";
       "application/x-cbr" = "org.gnome.Evince.desktop";
@@ -53,18 +70,18 @@
       "application/x-ext-cbz" = "org.gnome.Evince.desktop";
       "application/x-ext-cb7" = "org.gnome.Evince.desktop";
       "application/x-ext-cbt" = "org.gnome.Evince.desktop";
-      
-      # --- DjVu ---
+
+      # ── DjVu → Evince ─────────────────────────────────────────────────────
       "image/vnd.djvu" = "org.gnome.Evince.desktop";
       "image/vnd.djvu+multipage" = "org.gnome.Evince.desktop";
       "application/x-ext-djv" = "org.gnome.Evince.desktop";
       "application/x-ext-djvu" = "org.gnome.Evince.desktop";
-      
-      # --- XPS / OXPS ---
+
+      # ── XPS / OXPS → Evince ───────────────────────────────────────────────
       "application/oxps" = "org.gnome.Evince.desktop";
       "application/vnd.ms-xpsdocument" = "org.gnome.Evince.desktop";
 
-      # --- Видео форматы ---
+      # ── Видео → VLC ───────────────────────────────────────────────────────
       "video/mp4" = "vlc.desktop";
       "video/x-msvideo" = "vlc.desktop";       # .avi
       "video/x-matroska" = "vlc.desktop";      # .mkv
@@ -74,8 +91,8 @@
       "video/webm" = "vlc.desktop";
       "video/x-flv" = "vlc.desktop";           # .flv
       "video/ogg" = "vlc.desktop";             # .ogv
-      
-      # --- Аудио форматы ---
+
+      # ── Аудио → VLC ───────────────────────────────────────────────────────
       "audio/mpeg" = "vlc.desktop";            # .mp3
       "audio/x-wav" = "vlc.desktop";           # .wav
       "audio/flac" = "vlc.desktop";            # .flac
@@ -83,12 +100,15 @@
       "audio/mp4" = "vlc.desktop";             # .m4a
       "audio/x-ms-wma" = "vlc.desktop";        # .wma
       "audio/aac" = "vlc.desktop";
-      
-      # --- Плейлисты и потоки ---
+
+      # ── Плейлисты и потоки → VLC ──────────────────────────────────────────
       "audio/x-mpegurl" = "vlc.desktop";       # .m3u
       "audio/x-scpls" = "vlc.desktop";         # .pls
 
-      # Текстовые файлы → Emacs Client
+      # ── Текстовые файлы → Emacs Client ────────────────────────────────────
+      # Открываются в уже запущенном демоне Emacs (emacsclient).
+      # Требует запущенного Emacs daemon (programs.emacs в home/sergey.nix
+      # или services.emacs в системе).
       "text/plain" = "emacsclient.desktop";      # .txt и другие простые текстовые
       "text/markdown" = "emacsclient.desktop";   # .md
       "text/x-org" = "emacsclient.desktop";      # .org (Org-mode)

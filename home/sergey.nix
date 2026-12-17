@@ -1,94 +1,134 @@
+# ============================================================================
+# home/sergey.nix — пользовательская конфигурация Home Manager для sergey
+# ============================================================================
+# Импортируется в flake.nix как home-manager.users.sergey.
+# Содержит всё, что относится к пользовательскому окружению:
+#   - программы и пакеты (доступны только sergey)
+#   - конфигурационные файлы (i3, i3blocks, i3status)
+#   - настройки шрифтов, xfconf
+#   - подключение модулей (git, haskell, latex, mime)
+#
+# Системные пакеты (доступные root и всем пользователям) — см. common/default.nix.
+# ============================================================================
+
 { pkgs, ... }:
 
 let
+  # Сборка Emacs для пользователя: emacsBuild.user — с полным набором пакетов
+  # (программирование, LaTeX, Haskell и т.д.).
+  # emacsBuild.system (базовая сборка для root) используется в common/default.nix.
   emacsBuild = import ../modules/emacs.nix { inherit pkgs; };
 in
 {
+  # ── Импорты модулей ───────────────────────────────────────────────────────
+  # Каждый модуль — отдельный .nix файл с настройками соответствующей области.
   imports = [
-    ../modules/git.nix
-    ../modules/haskell.nix
-    ../modules/latex.nix
-    ../modules/mime.nix
+    ../modules/git.nix        # Git: SSH-аутентификация, LFS, настройки
+    ../modules/haskell.nix    # Пакеты Haskell (ghc, cabal, stack, HLS и т.д.)
+    ../modules/latex.nix      # TeX Live и шрифты для LaTeX
+    ../modules/mime.nix       # MIME-ассоциации (какие приложения открывают файлы)
   ];
 
+  # Версия состояния Home Manager.
+  # НЕ менять: определяет совместимость с данными пользователя.
   home.stateVersion = "24.11";
 
+  # ── Emacs ─────────────────────────────────────────────────────────────────
+  # programs.emacs — модуль Home Manager. Устанавливает Emacs с пакетами
+  # из emacsBuild.user и генерирует конфигурацию.
   programs.emacs = {
     enable = true;
     package = emacsBuild.user;
   };
 
+  # ── Пользовательские пакеты ───────────────────────────────────────────────
+  # Устанавливаются в профиль пользователя sergey (не видны root и другим).
   home.packages = with pkgs; [
-    axel
-    hardinfo2
-    lxterminal
-    pcmanfm
-    xarchiver
-    networkmanagerapplet
-    wpa_supplicant_gui
+    # ── Системные утилиты и файловые менеджеры ──
+    axel                         # Консольный многопоточный загрузчик файлов
+    hardinfo2                    # Просмотр информации о железе и бенчмарки
+    lxterminal                   # Легковесный эмулятор терминала
+    pcmanfm                      # Легковесный файловый менеджер
+    xarchiver                    # Графический интерфейс для работы с архивами
 
-    automirror
-    autotiling
-    dmenu
-    i3blocks
-    lxappearance
-    lxqt.lxqt-policykit
-    rofi
-    xkill
-    xlayoutdisplay
+    # ── Сеть и Wi-Fi ──
+    networkmanagerapplet         # Индикатор сети в трее (nm-applet)
+    wpa_supplicant_gui           # Графический интерфейс для управления Wi-Fi
 
-    arc-theme
-    numix-icon-theme-circle
-    whitesur-gtk-theme
-    whitesur-icon-theme
+    # ── Окружение i3 WM и X11 ──
+    automirror                   # Автоматическая настройка зеркал (опционально)
+    autotiling                   # Автоматическое чередование окон в i3
+    dmenu                        # Динамическое меню/запускальщик для i3
+    i3blocks                     # Настраиваемая статус-бар панель для i3
+    lxappearance                 # Настройка тем оформления GTK, значков и шрифтов
+    lxqt.lxqt-policykit          # Агент аутентификации Polkit для графических сессий
+    rofi                         # Альтернативное графическое меню запуска приложений
+    xkill                        # Принудительное закрытие окон мышкой
+    xlayoutdisplay               # Управление конфигурацией мониторов
 
-    cmake
-    darcs
-    golly
-    wxmaxima
-    julia-bin
-    julia-mono
-    jupyter
+    # ── Темы оформления ──
+    arc-theme                    # Популярная плоская тема оформления GTK
+    numix-icon-theme-circle      # Круглые значки Numix Circle
+    whitesur-gtk-theme           # Тема оформления в стиле macOS Big Sur
+    whitesur-icon-theme          # Набор значков в стиле macOS Big Sur
 
-    evince
-    qpdf
-    libreoffice
-    hunspell
-    hunspellDicts.ru-ru
-    hunspellDicts.en-us
-    pandoc
+    # ── Разработка и программирование ──
+    cmake                        # Система автоматизации сборки проектов
+    darcs                        # Система контроля версий
+    golly                        # Клеточные автоматы (игра/исследование)
+    wxmaxima                     # Графический интерфейс для Maxima (CAS)
+    julia-bin                    # Язык программирования Julia (бинарная сборка)
+    julia-mono                   # Моноширинный шрифт для Julia
+    jupyter                      # Среда интерактивных блокнотов для вычислений
 
-    dejavu_fonts
-    noto-fonts
-    hasklig
+    # ── Работа с текстом и документами ──
+    evince                       # Просмотрщик документов PDF, PostScript и др.
+    qpdf                         # Обработка PDF в CLI
+    libreoffice                  # Полноценный офисный пакет (документы, таблицы)
+    hunspell                     # Проверка орфографии
+    hunspellDicts.ru-ru          # Русский словарь Hunspell
+    hunspellDicts.en-us          # Английский словарь Hunspell
+    pandoc                       # Универсальный конвертер форматов документов
 
-    feh
-    ghostscript
-    gimp
-    gnuplot
-    imagemagick
-    inkscape
-    peek
-    qview
-    scrot
-    shutter
+    # ── Шрифты ──
+    dejavu_fonts                 # DejaVu (широкое покрытие Unicode)
+    noto-fonts                   # Noto (широкое покрытие Unicode)
+    hasklig                      # Шрифт с лигатурами для Haskell
 
-    alsa-tools
-    alsa-utils
-    audacity
-    easyeffects
-    ffmpeg
-    libmpeg2
-    mplayer
-    pavucontrol
-    vlc
+    # ── Графика ──
+    feh                          # Просмотрщик изображений и установщик обоев
+    ghostscript                  # Интерпретатор PostScript и PDF
+    gimp                         # Растровый графический редактор
+    gnuplot                      # Построение графиков и визуализация данных
+    imagemagick                  # Консольные утилиты для обработки изображений
+    inkscape                     # Векторный графический редактор
+    peek                         # Запись экрана в анимированные GIF-файлы
+    qview                        # Быстрый просмотрщик изображений
+    scrot                        # Консольная утилита для создания скриншотов
+    shutter                      # Инструмент для создания и редактирования скриншотов
 
-    chromium
-    vivaldi
-    yandex-disk
-    zoom-us
+    # ── Мультимедиа (аудио и видео) ──
+    alsa-tools                   # Дополнительные утилиты ALSA
+    alsa-utils                   # Базовые утилиты настройки звука ALSA (alsamixer)
+    audacity                     # Многоканальный звуковой редактор
+    easyeffects                  # Обработка звука (эквалайзер, эффекты)
+    ffmpeg                       # Конвертация аудио и видео
+    libmpeg2                     # Библиотека декодирования MPEG-2
+    mplayer                      # Классический консольный медиаплеер
+    pavucontrol                  # Графический менеджер звука (PulseAudio/PipeWire)
+    vlc                          # Универсальный медиаплеер
+
+    # ── Сеть и Интернет ──
+    chromium                     # Браузер с открытым исходным кодом
+    vivaldi                      # Браузер на базе Chromium с кастомизацией
+    yandex-disk                  # Клиент синхронизации Облака Яндекса
+    zoom-us                      # Клиент для видеоконференций Zoom
   ];
 
+  # ── Конфигурационные файлы i3 ─────────────────────────────────────────────
+  # home.file создаёт симлинки из ~/.config/... на файлы в репозитории.
+  # ВАЖНО: файлы-источники должны быть отслеживаемы Git (git add -A),
+  # иначе flake их не увидит и симлинки не будут созданы.
   home.file = {
     ".config/i3/config".source = ../modules/i3/config;
     ".config/i3/nixos-wp2.png".source = ../modules/i3/nixos-wp2.png;
@@ -96,8 +136,19 @@ in
     ".config/i3status/conf".source = ../modules/i3status/conf;
   };
 
+  # ── Шрифты (fontconfig для пользователя) ──────────────────────────────────
+  # Включает управление fontconfig в Home Manager: шрифты из home.packages
+  # становятся доступны приложениям пользователя через fontconfig.
   fonts.fontconfig.enable = true;
 
+  # ── Xfconf: настройки xfce4-power-manager ─────────────────────────────────
+  # Отключает перехват событий крышки со стороны xfce4-power-manager
+  # и попытки блокировать экран.
+  # logind-handle-lid-switch = true: обработка крышки передаётся systemd-logind
+  #   (поведение при закрытии крышки задаётся в hosts/tuxedo/default.nix).
+  # lock-screen-suspend-hibernate = false: xfce4-power-manager не пытается
+  #   блокировать экран при suspend/hibernate (устраняет предупреждение
+  #   «Ни один из инструментов блокировки экрана не был запущен»).
   xfconf.settings.xfce4-power-manager = {
     "xfce4-power-manager/logind-handle-lid-switch" = true;
     "xfce4-power-manager/lock-screen-suspend-hibernate" = false;

@@ -1,16 +1,99 @@
+# ============================================================================
+# hosts/tuxedo/default.nix — конфигурация ноутбука TUXEDO
+# ============================================================================
+# Этот модуль импортируется в flake.nix как хост-специфичный для tuxedo.
+# Здесь только то, что уникально для ноутбука:
+#   - hardware-configuration.nix (генерируется на этой машине)
+#   - архитектура (nixpkgs.hostPlatform)
+#   - hostName
+#   - часовой пояс (ноутбук ездит)
+#   - resumeDevice / kernelParams (гибернация)
+#   - поведение крышки (logind)
+#   - тачпад (libinput)
+#   - TLP (управление питанием)
+#   - сетевой диск CIFS
+#   - сетевые профили NetworkManager (Wi-Fi и проводной)
+#
+# Всё остальное (загрузчик, сеть, X11/i3, шрифты, системные пакеты,
+# пользователи) — в common/default.nix.
+# ============================================================================
+
 { config, pkgs, ... }:
 
 {
+  # ── Импорты ───────────────────────────────────────────────────────────────
+  # hardware-configuration.nix генерируется на этой машине командой
+  # `nixos-generate-config --show-hardware-config` и НИКОГДА не шарится
+  # между хостами (описывает конкретное железо).
   imports = [
     ./hardware-configuration.nix
   ];
 
+  # ── Архитектура ───────────────────────────────────────────────────────────
+  # Задаётся в хосте, а не в flake.nix, чтобы каждый хост объявлял свою
+  # архитектуру независимо (позволяет добавить хост с aarch64-linux и т.д.).
+  nixpkgs.hostPlatform = "x86_64-linux";
+
+  # ── Имя хоста ─────────────────────────────────────────────────────────────
   networking.hostName = "tuxedo";
 
-  boot.kernelParams = ["resume=/dev/disk/by-uuid/ee477b47-c37d-44ab-b3e1-c2907f77ffb7"];
-  boot.resumeDevice = "/dev/disk/by-uuid/ee477b47-c37d-44ab-b3e1-c2907f77ffb7";
+  # ── Часовой пояс ──────────────────────────────────────────────────────────
+  # Общее поведение аппаратных часов (time.hardwareClockInLocalTime) остаётся
+  # в common/default.nix.
+  time.timeZone = "Europe/Moscow";
 
-  # Сетевой диск — только на ноутбуке (если так)
+  # ── Гибернация ────────────────────────────────────────────────────────────
+  # resumeDevice и kernelParams "resume=..." указывают, куда сохраняется
+  # образ памяти при гибернации. UUID раздела swap уникален для этой машины.
+  boot = {
+    kernelParams = ["resume=/dev/disk/by-uuid/ee477b47-c37d-44ab-b3e1-c2907f77ffb7"];
+    resumeDevice = "/dev/disk/by-uuid/ee477b47-c37d-44ab-b3e1-c2907f77ffb7";
+  };
+
+  # ── Сервисы ──────────────────────────────────────────────────
+  services = {
+    # ── Поведение при закрытии крышки ───────────────────────────────────────
+    # Приостановка (suspend) при закрытии крышки.
+    # Ранее xfce4-power-manager пытался блокировать экран и выдавал предупреждение;
+    # после отключения upower (в common/default.nix) и настройки logind проблема исчезла.
+    logind.settings.Login = {
+      HandleLidSwitch = "suspend";
+      HandleLidSwitchExternalPower = "suspend";
+    };
+
+    # ── Поддержка тачпада ───────────────────────────────────────────────────
+    libinput.enable = true;
+
+    # ── TLP (управление питанием) ──────────────────────────────────
+    tlp = {
+      enable = true;
+      settings = {
+        # Governor: performance на AC, powersave на батарее.
+        CPU_SCALING_GOVERNOR_ON_AC = "performance";
+        CPU_SCALING_GOVERNOR_ON_BAT = "powersave";
+
+        # Energy Performance Policy: power на батарее, performance на AC.
+        CPU_ENERGY_PERF_POLICY_ON_BAT = "power";
+        CPU_ENERGY_PERF_POLICY_ON_AC = "performance";
+
+        # Ограничение частоты CPU на батарее (20% от максимума).
+        CPU_MIN_PERF_ON_AC = 0;
+        CPU_MAX_PERF_ON_AC = 100;
+        CPU_MIN_PERF_ON_BAT = 0;
+        CPU_MAX_PERF_ON_BAT = 20;
+
+        # Пороги зарядки батареи: начинать при 40%, останавливать при 80%.
+        # Продлевает срок службы батареи, избегая полного заряда/разряда.
+        START_CHARGE_THRESH_BAT0 = 40;
+        STOP_CHARGE_THRESH_BAT0 = 80;
+      };
+    };
+  };
+
+  # ── Сетевой диск CIFS ─────────────────────────────────────────────────────
+  # Монтирует сетевую папку с сервера 10.5.0.5.
+  # x-systemd.automount — монтирование по требованию (при первом доступе).
+  # x-systemd.idle-timeout=60 — размонтирование через 60 секунд простоя.
   fileSystems."/home/sergey/Сетевая" = {
     device = "//10.5.0.5/сиасам сетевая папка";
     fsType = "cifs";
@@ -22,28 +105,34 @@
     ];
   };
 
+  # ── Сетевые профили NetworkManager ────────────────────────────────────────
+  # Декларативное описание профилей подключения.
+  # NetworkManager включён в common/default.nix, здесь — только конкретные
+  # профили для этой машины.
   networking.networkmanager.ensureProfiles.profiles = {
+    # Проводное соединение со статическим IP.
     "wired-static" = {
       connection = {
         id = "wired-static";
         type = "ethernet";
-        interface-name = "eno1";
+        interface-name = "eno1";       # имя проводного интерфейса
       };
       ipv4 = {
         method = "manual";
-        address1 = "10.5.0.206/24,10.5.0.1";
-        dns = "1.1.1.1;8.8.8.8;";
+        address1 = "10.5.0.206/24,10.5.0.1";  # IP/префикс,шлюз
+        dns = "1.1.1.1;8.8.8.8;";             # DNS-серверы (через точку с запятой)
       };
       ipv6 = {
         method = "disabled";
       };
     };
 
+    # Беспроводное соединение по DHCP.
     "wifi-dhcp" = {
       connection = {
         id = "wifi-dhcp";
         type = "wifi";
-        interface-name = "wlp1s0";
+        interface-name = "wlp1s0";     # имя Wi-Fi интерфейса
       };
       ipv4 = {
         method = "auto";
