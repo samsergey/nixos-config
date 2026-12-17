@@ -78,9 +78,7 @@ in
   time.hardwareClockInLocalTime = true;
 
   # ── Сервисы ───────────────────────────────────────────────────────────────
-  systemd.services.home-manager-sergey.restartTriggers = [
-    config.home-manager.users.sergey.home.file
-  ];
+  systemd.services.home-manager-sergey.restartIfChanged = true;
   
   services = {
     # GUI для Bluetooth (трей-апплет).
