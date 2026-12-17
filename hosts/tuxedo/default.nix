@@ -53,7 +53,7 @@ in {
     resumeDevice = "/dev/disk/by-uuid/ee477b47-c37d-44ab-b3e1-c2907f77ffb7";
   };
 
-  home.packages = [ i3-battery-popup ];
+  environment.systemPackages = with pkgs; [ i3-battery-popup ];
   
   # ── Сервисы ──────────────────────────────────────────────────
   services = {
