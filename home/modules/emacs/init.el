@@ -41,10 +41,10 @@
 (message "Блок 2: тема оформления и шрифты...")
 
 ;; 1. Добавляем путь к репозиторию в load-path
-(setq elegant-emacs-path
-      (expand-file-name "elegant-emacs" user-emacs-directory))
-(add-to-list 'load-path elegant-emacs-path)
-(add-to-list 'custom-theme-load-path elegant-emacs-path)
+;; (setq elegant-emacs-path
+;;       (expand-file-name "elegant-emacs" user-emacs-directory))
+;; (add-to-list 'load-path elegant-emacs-path)
+;; (add-to-list 'custom-theme-load-path elegant-emacs-path)
 
 (require 'elegant) 
 (load-theme 'elegant-dark t)
