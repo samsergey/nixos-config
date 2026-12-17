@@ -181,4 +181,9 @@ in
     "xfce4-power-manager/logind-handle-lid-switch" = true;
     "xfce4-power-manager/lock-screen-suspend-hibernate" = false;
   };
+
+  nix = {
+    package = pkgs.nix;
+    settings.experimental-features = [ "nix-command" "flakes" ];
+  };
 }
