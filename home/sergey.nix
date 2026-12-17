@@ -28,7 +28,10 @@ let
   isLaptop = osConfig.networking.hostName == "tuxedo";
 
   # Определения специфические для ноутбука
-  tuxedo-programs = [ i3-battery-popup ];
+  tuxedo-programs = [
+    monitor-scripts
+    i3-battery-popup
+  ];
 
   i3ConfigBase = builtins.readFile ../modules/i3/config;
 
@@ -82,7 +85,6 @@ in
     i3blocks                     # Настраиваемая статус-бар панель для i3
     lxappearance                 # Настройка тем оформления GTK, значков и шрифтов
     lxqt.lxqt-policykit          # Агент аутентификации Polkit для графических сессий
-    monitor-scripts
     rofi                         # Альтернативное графическое меню запуска приложений
     xkill                        # Принудительное закрытие окон мышкой
     xlayoutdisplay               # Управление конфигурацией мониторов
