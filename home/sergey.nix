@@ -20,7 +20,7 @@ let
   emacsBuild = import ../modules/emacs.nix { inherit pkgs; };
 
   # Перемещение рабочих пространств для одного и двух мониторов
-  monitor-scripts = pkgs.callPackage ./modules/i3/monitor-scripts { };
+  monitor-scripts = pkgs.callPackage ../modules/i3/monitor-scripts { };
 in
 {
   # ── Импорты модулей ───────────────────────────────────────────────────────
