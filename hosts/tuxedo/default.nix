@@ -20,7 +20,10 @@
 
 { config, pkgs, ... }:
 
-{
+let
+  # Предупреждение о разряженной батарее
+  i3-battery-popup = pkgs.callPackage ../modules/i3/i3-battery-popup { };
+in {
   # ── Импорты ───────────────────────────────────────────────────────────────
   # hardware-configuration.nix генерируется на этой машине командой
   # `nixos-generate-config --show-hardware-config` и НИКОГДА не шарится
@@ -64,7 +67,10 @@
     # ── Поддержка тачпада ───────────────────────────────────────────────────
     libinput.enable = true;
 
-    # ── TLP (управление питанием) ──────────────────────────────────
+    # ── Управление питанием ──────────────────────────────────
+
+    home.packages = [ i3-battery-popup ];
+    
     tlp = {
       enable = true;
       settings = {
