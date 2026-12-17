@@ -3,7 +3,7 @@
 {
   # В Home Manager пакеты устанавливаются через home.packages
   home.packages = with pkgs; [
-    gh
+    # gh
   ];
 
   programs.git = {
@@ -20,14 +20,9 @@
         version = "HTTP/1.1";
       };
 
-      credential."https://github.com".helper = [
-        ""
-        "!/home/sergey/.nix-profile/bin/gh auth git-credential"
-      ];
-
-      credential."https://gist.github.com".helper = [
-        ""
-        "!/home/sergey/.nix-profile/bin/gh auth git-credential"
+      url."git@github.com:".insteadOf = [
+        "https://github.com/"
+        "https://gist.github.com/"
       ];
     };
 
