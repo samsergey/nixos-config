@@ -29,7 +29,8 @@
   #        sudo nixos-rebuild switch --flake .#tuxedo
   #
   #   ПЕРЕХОД НА НОВУЮ ВЕТКУ NixOS:
-  #   1. Изменить ОДНУ строку ниже — nixosVersion (например, "26.05" → "26.11")
+  #   1. Изменить версию в nixpkgs.url и home-manager.url
+  #      (например, "26.05" → "26.11")
   #   2. Выполнить `nix flake update`
   #   3. Пересобрать систему
   #   4. Закоммитить flake.nix и flake.lock
@@ -40,22 +41,20 @@
   #   и пакеты Home Manager не попадают в $PATH.
   # ─────────────────────────────────────────────────────────────────────────
 
-  inputs = let
-    # Единственная строка, которую нужно менять при переходе на новую версию NixOS.
-    # Используется для формирования имён веток nixpkgs и home-manager.
-    nixosVersion = "26.05";
-  in {
+  inputs = {
     # Ветка Nixpkgs, соответствующая указанной версии NixOS.
     # Конкретный коммит фиксируется в flake.lock при первом `nix flake update`.
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-${nixosVersion}";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
 
-    # Home Manager привязан к ветке release-XX.YY, синхронизированной с NixOS.
-    # Та же nixosVersion, что и у nixpkgs — это гарантирует совместимость.
-    home-manager.url = "github:nix-community/home-manager/release-${nixosVersion}";
+    home-manager = {
+      # Home Manager привязан к ветке release-XX.YY, синхронизированной с NixOS.
+      # Та же nixosVersion, что и у nixpkgs — это гарантирует совместимость.
+      url = "github:nix-community/home-manager/release-26.05";
 
-    # Home Manager должен использовать тот же Nixpkgs, что и корневой flake.
-    # Без follows он тянул бы свою копию Nixpkgs → дублирование пакетов и конфликты версий.
-    home-manager.inputs.nixpkgs.follows = "nixpkgs";
+      # Home Manager должен использовать тот же Nixpkgs, что и корневой flake.
+      # Без follows он тянул бы свою копию Nixpkgs → дублирование пакетов и конфликты версий.
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   # ── Выходы (конфигурации хостов) ─────────────────────────────────────────
