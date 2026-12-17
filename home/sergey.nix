@@ -33,7 +33,7 @@ let
     i3-battery-popup
   ];
 
-  i3ConfigBase = builtins.readFile ./modules/i3/config;
+  i3ConfigBase = builtins.readFile ./configs/i3/config;
 
   i3ConfigLaptopExtra = ''
     # Предупреждение о разряженной батарее
@@ -151,21 +151,21 @@ in
   # ── Конфигурационные файлы ─────────────────────────────────────────────
   home.file = {
     # Конфигурация i3wm
-    ".config/i3/nixos-wp2.png".source = ./modules/i3/nixos-wp2.png;
-    ".config/i3blocks/conf".source = ./modules/i3blocks/conf;
-    ".config/i3status/conf".source = ./modules/i3status/conf;
+    ".config/i3/nixos-wp2.png".source = ./configs/i3/nixos-wp2.png;
+    ".config/i3blocks/conf".source = ./configs/i3blocks/conf;
+    ".config/i3status/conf".source = ./configs/i3status/conf;
 
     # Конфигурация Fish и терминала
-    ".config/fish/config.fish".source = ./modules/fish/config.fish;
-    ".config/fish/config1.fish".source = ./modules/fish/config.fish;
-    ".config/fish/conf.d/fish_frozen_key_bindings.fish".source = ./modules/fish/conf.d/fish_frozen_key_bindings.fish;
-    ".config/fish/conf.d/fish_frozen_theme.fish".source = ./modules/fish/conf.d/fish_frozen_theme.fish;
-    ".config/fish/functions/fish_prompt.fish".source = ./modules/fish/functions/fish_prompt.fish;
-    ".config/fish/functions/fish_prompt_original.fish".source = ./modules/fish/functions/fish_prompt_original.fish;
-    ".config/lxterminal/lxterminal.conf".source = ./modules/lxterminal/lxterminal.conf;
+    ".config/fish/config.fish".source = ./configs/fish/config.fish;
+    ".config/fish/config1.fish".source = ./configs/fish/config.fish;
+    ".config/fish/conf.d/fish_frozen_key_bindings.fish".source = ./configs/fish/conf.d/fish_frozen_key_bindings.fish;
+    ".config/fish/conf.d/fish_frozen_theme.fish".source = ./configs/fish/conf.d/fish_frozen_theme.fish;
+    ".config/fish/functions/fish_prompt.fish".source = ./configs/fish/functions/fish_prompt.fish;
+    ".config/fish/functions/fish_prompt_original.fish".source = ./configs/fish/functions/fish_prompt_original.fish;
+    ".config/lxterminal/lxterminal.conf".source = ./configs/lxterminal/lxterminal.conf;
 
     # Конфигурация Emacs
-    ".emacs.d/init.el".source = ./modules/emacs/init.el;
+    ".emacs.d/init.el".source = ./configs/emacs/init.el;
     
   };
 
