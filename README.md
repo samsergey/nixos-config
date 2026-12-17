@@ -64,7 +64,7 @@ git pull
 git add -A
 
 # 4. Собрать систему
-sudo nixos-rebuild switch --flake .#laptop   # или .#minipc
+sudo nixos-rebuild switch --flake .#tuxedo   # или .#minipc
 
 # 5. Зафиксировать изменения
 git commit -m "Описание изменений"
