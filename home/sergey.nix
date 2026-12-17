@@ -18,6 +18,9 @@ let
   # (программирование, LaTeX, Haskell и т.д.).
   # emacsBuild.system (базовая сборка для root) используется в common/default.nix.
   emacsBuild = import ../modules/emacs.nix { inherit pkgs; };
+
+  # Перемещение рабочих пространств для одного и двух мониторов
+  monitor-scripts = pkgs.callPackage ./modules/i3/monitor-scripts { };
 in
 {
   # ── Импорты модулей ───────────────────────────────────────────────────────
@@ -62,6 +65,7 @@ in
     i3blocks                     # Настраиваемая статус-бар панель для i3
     lxappearance                 # Настройка тем оформления GTK, значков и шрифтов
     lxqt.lxqt-policykit          # Агент аутентификации Polkit для графических сессий
+    monitor-scripts
     rofi                         # Альтернативное графическое меню запуска приложений
     xkill                        # Принудительное закрытие окон мышкой
     xlayoutdisplay               # Управление конфигурацией мониторов
