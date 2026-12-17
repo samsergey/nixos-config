@@ -77,9 +77,7 @@ in
   # Общее для всех хостов поведение аппаратных часов.
   time.hardwareClockInLocalTime = true;
 
-  # ── Сервисы ───────────────────────────────────────────────────────────────
-  systemd.services.home-manager-sergey.restartIfChanged = true;
-  
+  # ── Сервисы ───────────────────────────────────────────────────────────────  
   services = {
     # GUI для Bluetooth (трей-апплет).
     blueman.enable = true;

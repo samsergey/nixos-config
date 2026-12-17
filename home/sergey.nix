@@ -195,4 +195,6 @@ in
   nix = {
     settings.experimental-features = [ "nix-command" "flakes" ];
   };
+
+  systemd.user.startServices = "sd-switch";
 }
