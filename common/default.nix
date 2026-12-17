@@ -119,10 +119,15 @@ CreateIPPPrinterQueues All
   };
 
   programs = {
-    fish.enable = true;
+    fish={
+      enable = true;
+      shellInit = ''
+      fish_add_path /nix/var/nix/profiles/per-user/sergey/profile/bin
+      '';
+    };
     nix-ld.enable = true;
   };
-
+  
   fonts = {
     packages = with pkgs; [
       source-code-pro
