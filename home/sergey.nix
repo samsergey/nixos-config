@@ -20,10 +20,10 @@ let
   emacsBuild = import ../modules/emacs.nix { inherit pkgs; };
 
   # Перемещение рабочих пространств для одного и двух мониторов
-  monitor-scripts = pkgs.callPackage ../modules/i3/monitor-scripts { };
+  monitor-scripts = pkgs.callPackage ./modules/i3/monitor-scripts { };
 
   # Предупреждение о разряженной батарее
-  i3-battery-popup = pkgs.callPackage ../modules/i3/i3-battery-popup { };
+  i3-battery-popup = pkgs.callPackage ./modules/i3/i3-battery-popup { };
 
   isLaptop = osConfig.networking.hostName == "tuxedo";
 
@@ -33,7 +33,7 @@ let
     i3-battery-popup
   ];
 
-  i3ConfigBase = builtins.readFile ../modules/i3/config;
+  i3ConfigBase = builtins.readFile ./modules/i3/config;
 
   i3ConfigLaptopExtra = ''
     # Предупреждение о разряженной батарее
@@ -46,10 +46,10 @@ in
   # ── Импорты модулей ───────────────────────────────────────────────────────
   # Каждый модуль — отдельный .nix файл с настройками соответствующей области.
   imports = [
-    ../modules/git.nix        # Git: SSH-аутентификация, LFS, настройки
-    ../modules/haskell.nix    # Пакеты Haskell (ghc, cabal, stack, HLS и т.д.)
-    ../modules/latex.nix      # TeX Live и шрифты для LaTeX
-    ../modules/mime.nix       # MIME-ассоциации (какие приложения открывают файлы)
+    ./modules/git.nix        # Git: SSH-аутентификация, LFS, настройки
+    ./modules/haskell.nix    # Пакеты Haskell (ghc, cabal, stack, HLS и т.д.)
+    ./modules/latex.nix      # TeX Live и шрифты для LaTeX
+    ./modules/mime.nix       # MIME-ассоциации (какие приложения открывают файлы)
   ];
 
   # Версия состояния Home Manager.
@@ -148,14 +148,20 @@ in
     zoom-us                      # Клиент для видеоконференций Zoom
   ] ++ (if isLaptop then tuxedo-programs else minipc-programs);
 
-  # ── Конфигурационные файлы i3 ─────────────────────────────────────────────
-  # home.file создаёт симлинки из ~/.config/... на файлы в репозитории.
-  # ВАЖНО: файлы-источники должны быть отслеживаемы Git (git add -A),
-  # иначе flake их не увидит и симлинки не будут созданы.
+  # ── Конфигурационные файлы ─────────────────────────────────────────────
   home.file = {
-    ".config/i3/nixos-wp2.png".source = ../modules/i3/nixos-wp2.png;
-    ".config/i3blocks/conf".source = ../modules/i3blocks/conf;
-    ".config/i3status/conf".source = ../modules/i3status/conf;
+    # i3wm configuration 
+    ".config/i3/nixos-wp2.png".source = ./modules/i3/nixos-wp2.png;
+    ".config/i3blocks/conf".source = ./modules/i3blocks/conf;
+    ".config/i3status/conf".source = ./modules/i3status/conf;
+
+    # Fish configuration 
+    ".config/fish/config.fish".source = ./modules/fish/config.fish;
+    ".config/fish/conf.d/fish_frozen_key_bindings.fish".source = ./modules/fish/conf.d/fish_frozen_key_bindings.fish;
+    ".config/fish/conf.d/fish_frozen_theme.fish".source = ./modules/fish/conf.d/fish_frozen_theme.fish;
+    ".config/fish/functions/fish_prompt.fish".source = ./modules/fish/functions/fish_prompt.fish;
+    ".config/fish/functions/fish_prompt_original.fish".source = ./modules/fish/functions/fish_prompt_original.fish;
+
   };
 
   xdg.configFile."i3/config".text =
