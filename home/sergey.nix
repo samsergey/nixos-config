@@ -21,6 +21,12 @@ let
 
   # Перемещение рабочих пространств для одного и двух мониторов
   monitor-scripts = pkgs.callPackage ../modules/i3/monitor-scripts { };
+
+  # Предупреждение о разряженной батарее
+  i3-battery-popup = pkgs.callPackage ../modules/i3/i3-battery-popup { };
+  
+  tuxedo-programs = [ i3-battery-popup ];
+  minipc-programs = [];
 in
 {
   # ── Импорты модулей ───────────────────────────────────────────────────────
@@ -127,7 +133,9 @@ in
     vivaldi                      # Браузер на базе Chromium с кастомизацией
     yandex-disk                  # Клиент синхронизации Облака Яндекса
     zoom-us                      # Клиент для видеоконференций Zoom
-  ];
+  ] ++ (if osConfig.networking.hostName == "tuxedo"
+        then tuxedo-programs
+        else minipc-programs);
 
   # ── Конфигурационные файлы i3 ─────────────────────────────────────────────
   # home.file создаёт симлинки из ~/.config/... на файлы в репозитории.

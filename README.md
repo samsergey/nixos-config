@@ -15,7 +15,8 @@
 │   └── syncthing.nix            # Конфигурация Syncthing (общая для обоих хостов)
 │
 ├── hosts/
-│   ├── laptop/
+│   ├── tuxedo/
+│   │   ├── modules              # Конфигурация отдельных программ и настроек
 │   │   ├── default.nix          # Импортирует common + ноутбучное (hostName, resume, сетевые профили)
 │   │   └── hardware-configuration.nix  # Генерируется на ноутбуке, не шарится
 │   └── minipc/

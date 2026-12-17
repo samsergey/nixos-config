@@ -20,10 +20,7 @@
 
 { config, pkgs, ... }:
 
-let
-  # Предупреждение о разряженной батарее
-  i3-battery-popup = pkgs.callPackage ./modules/i3/i3-battery-popup { };
-in {
+{
   # ── Импорты ───────────────────────────────────────────────────────────────
   # hardware-configuration.nix генерируется на этой машине командой
   # `nixos-generate-config --show-hardware-config` и НИКОГДА не шарится
@@ -52,8 +49,6 @@ in {
     kernelParams = ["resume=/dev/disk/by-uuid/ee477b47-c37d-44ab-b3e1-c2907f77ffb7"];
     resumeDevice = "/dev/disk/by-uuid/ee477b47-c37d-44ab-b3e1-c2907f77ffb7";
   };
-
-  environment.systemPackages = with pkgs; [ i3-battery-popup ];
   
   # ── Сервисы ──────────────────────────────────────────────────
   services = {
