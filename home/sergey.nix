@@ -150,18 +150,21 @@ in
 
   # ── Конфигурационные файлы ─────────────────────────────────────────────
   home.file = {
-    # i3wm configuration 
+    # Конфигурация i3wm
     ".config/i3/nixos-wp2.png".source = ./modules/i3/nixos-wp2.png;
     ".config/i3blocks/conf".source = ./modules/i3blocks/conf;
     ".config/i3status/conf".source = ./modules/i3status/conf;
 
-    # Fish configuration 
+    # Конфигурация Fish
     ".config/fish/config.fish".source = ./modules/fish/config.fish;
     ".config/fish/conf.d/fish_frozen_key_bindings.fish".source = ./modules/fish/conf.d/fish_frozen_key_bindings.fish;
     ".config/fish/conf.d/fish_frozen_theme.fish".source = ./modules/fish/conf.d/fish_frozen_theme.fish;
     ".config/fish/functions/fish_prompt.fish".source = ./modules/fish/functions/fish_prompt.fish;
     ".config/fish/functions/fish_prompt_original.fish".source = ./modules/fish/functions/fish_prompt_original.fish;
 
+    # Конфигурация Emacs
+    ".emacs.d/init.el".source = ./modules/emacs/init.el;
+    
   };
 
   xdg.configFile."i3/config".text =
