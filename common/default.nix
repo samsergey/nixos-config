@@ -196,4 +196,5 @@ CreateIPPPrinterQueues All
   };
 
   system.stateVersion = "21.11";
+  system.nixos.label = "stable-26.05-tuxedo";
 }
