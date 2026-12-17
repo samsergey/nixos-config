@@ -11,7 +11,7 @@
 # Системные пакеты (доступные root и всем пользователям) — см. common/default.nix.
 # ============================================================================
 
-{ pkgs, osConfig, ... }:
+{ config, pkgs, osConfig, ... }:
 
 let
   # Сборка Emacs для пользователя: emacsBuild.user — с полным набором пакетов
@@ -24,8 +24,19 @@ let
 
   # Предупреждение о разряженной батарее
   i3-battery-popup = pkgs.callPackage ../modules/i3/i3-battery-popup { };
-  
+
+  isLaptop = osConfig.networking.hostName == "tuxedo";
+
+  # Определения специфические для ноутбука
   tuxedo-programs = [ i3-battery-popup ];
+
+  i3ConfigBase = builtins.readFile ../modules/i3/config;
+
+  i3ConfigLaptopExtra = ''
+    # Предупреждение о разряженной батарее
+    exec --no-startup-id i3-battery-popup
+  '';
+
   minipc-programs = [];
 in
 {
@@ -133,21 +144,24 @@ in
     vivaldi                      # Браузер на базе Chromium с кастомизацией
     yandex-disk                  # Клиент синхронизации Облака Яндекса
     zoom-us                      # Клиент для видеоконференций Zoom
-  ] ++ (if osConfig.networking.hostName == "tuxedo"
-        then tuxedo-programs
-        else minipc-programs);
+  ] ++ (if isLaptop then tuxedo-programs else minipc-programs);
 
   # ── Конфигурационные файлы i3 ─────────────────────────────────────────────
   # home.file создаёт симлинки из ~/.config/... на файлы в репозитории.
   # ВАЖНО: файлы-источники должны быть отслеживаемы Git (git add -A),
   # иначе flake их не увидит и симлинки не будут созданы.
   home.file = {
-    ".config/i3/config".source = ../modules/i3/config;
     ".config/i3/nixos-wp2.png".source = ../modules/i3/nixos-wp2.png;
     ".config/i3blocks/conf".source = ../modules/i3blocks/conf;
     ".config/i3status/conf".source = ../modules/i3status/conf;
   };
 
+  xdg.configFile."i3/config".text =
+    if isLaptop
+    then lib.concatStringsSep "\n" [ i3ConfigBase i3ConfigLaptopExtra ]
+    else i3ConfigBase;
+
+  
   # ── Шрифты (fontconfig для пользователя) ──────────────────────────────────
   # Включает управление fontconfig в Home Manager: шрифты из home.packages
   # становятся доступны приложениям пользователя через fontconfig.

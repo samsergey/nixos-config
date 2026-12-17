@@ -257,4 +257,3 @@ exec blueman-applet &
 exec xfce4-power-manager &
 exec_always autotiling --splitratio 1.61 &
 Exec emacs --daemon &
-exec --no-startup-id i3-battery-popup
