@@ -37,8 +37,8 @@
     # Stack: ~/.stack/config.yaml — глобальная конфигурация (templates, allow-newer и т.д.)
     # Cabal: ~/.cabal/config — конфигурация репозиториев и параметров сборки
     file = {
-      ".stack/config.yaml".source = ./haskell/config.yaml;
-      ".cabal/config".source = ./haskell/config;
+      ".stack/config.yaml".source = ../configs/haskell/config.yaml;
+      ".cabal/config".source = ../configs/haskell/config;
     };
   };
 }
