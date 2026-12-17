@@ -155,13 +155,14 @@ in
     ".config/i3blocks/conf".source = ./modules/i3blocks/conf;
     ".config/i3status/conf".source = ./modules/i3status/conf;
 
-    # Конфигурация Fish
+    # Конфигурация Fish и терминала
     ".config/fish/config.fish".source = ./modules/fish/config.fish;
     ".config/fish/config1.fish".source = ./modules/fish/config.fish;
     ".config/fish/conf.d/fish_frozen_key_bindings.fish".source = ./modules/fish/conf.d/fish_frozen_key_bindings.fish;
     ".config/fish/conf.d/fish_frozen_theme.fish".source = ./modules/fish/conf.d/fish_frozen_theme.fish;
     ".config/fish/functions/fish_prompt.fish".source = ./modules/fish/functions/fish_prompt.fish;
     ".config/fish/functions/fish_prompt_original.fish".source = ./modules/fish/functions/fish_prompt_original.fish;
+    ".config/lxterminal/lxterminal.conf".source = ./modules/lxterminal/lxterminal.conf;
 
     # Конфигурация Emacs
     ".emacs.d/init.el".source = ./modules/emacs/init.el;
