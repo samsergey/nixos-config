@@ -41,7 +41,7 @@ let
     edwina              # Управление окнами (стековая раскладка)
   ];
 
-  elegant-emacs = pkgs.callPackage ../pkgs/elegant-emacs.nix {};
+  elegant-emacs = pkgs.callPackage ../home/pkgs/elegant-emacs.nix {};
 
   # ── Функция сборки Emacs с пакетами ───────────────────────────────────────
   # Принимает функцию extraPackages, которая получает набор epkgs и возвращает
