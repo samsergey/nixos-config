@@ -193,6 +193,7 @@ CreateIPPPrinterQueues All
       unzip
       usbutils
       inxi
+      lspci
 
       # XFCE-компоненты (панель, настройки, менеджер питания)
       xfconf
