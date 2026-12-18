@@ -96,10 +96,17 @@ in
     xlayoutdisplay               # Управление конфигурацией мониторов
 
     # ── Темы оформления ──
-    arc-theme                    # Популярная плоская тема оформления GTK
+    #arc-theme                    # Популярная плоская тема оформления GTK
     numix-icon-theme-circle      # Круглые значки Numix Circle
-    whitesur-gtk-theme           # Тема оформления в стиле macOS Big Sur
-    whitesur-icon-theme          # Набор значков в стиле macOS Big Sur
+    #whitesur-gtk-theme           # Тема оформления в стиле macOS Big Sur
+    #whitesur-icon-theme          # Набор значков в стиле macOS Big Sur
+    gnome-themes-extra
+    lxqt.lxqt-themes
+    xfce4-icon-theme
+    paper-icon-theme
+    elementary-xfce-icon-theme
+    moka-icon-theme
+    humanity-icon-theme
 
     # ── Разработка и программирование ──
     cmake                        # Система автоматизации сборки проектов
