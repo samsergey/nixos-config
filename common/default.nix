@@ -18,7 +18,6 @@ let
   # FlClashX: деривация из .deb. Используется и в systemPackages, и в security.wrappers.
   # Определена в let, чтобы оба места ссылались на один и тот же путь в /nix/store.
   flclashx = pkgs.callPackage ./pkgs/flclashx/flclashx.nix {};
-  qwenGguf = pkgs.callPackage ./pkgs/qwen2.5-gec-7b/default.nix {};
 in
 {
   # ── Загрузчик ─────────────────────────────────────────────────────────────
@@ -139,18 +138,7 @@ CreateIPPPrinterQueues All
     avahi.enable = true;
     avahi.nssmdns4 = true;
   };
-
-  # configuration.nix (NixOS)
-
-  services.llama-cpp = {
-    enable = true;
-    package = pkgs.llama-cpp;
-    host = "127.0.0.1";
-    port = 8080;
-    model = "${qwenGguf}/share/models/qwen2.5-gec-7b.Q4_K_M.gguf";
-    extraFlags = [ "--ctx-size" "2048" "--temp" "0.2" ];
-  };
-  
+ 
   
   # ── Программы ─────────────────────────────────────────────────────────────
   programs = {
@@ -222,9 +210,6 @@ CreateIPPPrinterQueues All
 
       # FlClashX (VPN-клиент)
       flclashx
-
-      # LLAMA 
-      llama-cpp
     ]);
 
   # ── Security wrappers ─────────────────────────────────────────────────────

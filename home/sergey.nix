@@ -168,14 +168,6 @@ in
     ".emacs.d/init.el".source = ./configs/emacs/init.el;
     
   };
-
-  home.sessionVariables = {
-    LLAMA_CPP_BASE_URL = "http://127.0.0.1:8080";
-    LLAMA_CPP_MODEL = "qwen2.5-gec-7b";
-    # Если используется OpenAI-совместимый интерфейс
-    OPENAI_BASE_URL = "http://127.0.0.1:8080/v1";
-    OPENAI_API_KEY = "sk-local-no-key";
-  };
   
   xdg.configFile."i3/config".text =
     if isLaptop
