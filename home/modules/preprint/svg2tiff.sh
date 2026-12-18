@@ -3,8 +3,8 @@ set -euo pipefail
 
 # Проверка аргументов
 if [ $# -lt 2 ]; then
-    echo "Использование: $0 <ширина_в_см> <файл.svg>"
-    echo "Пример: $0 15.5 maket.svg"
+    echo "Использование: svg2tiff <ширина_в_см> <файл.svg>"
+    echo "Пример: svg2tiff 15.5 maket.svg"
     exit 1
 fi
 
