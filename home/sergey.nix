@@ -177,6 +177,9 @@ in
     then lib.concatStringsSep "\n" [ i3ConfigBase i3ConfigLaptopExtra ]
     else i3ConfigBase;
 
+  home.sessionVariables = {
+    ICC = "$HOME/nixos-config/home/modules/preprint/icc";
+  };
   
   # ── Шрифты (fontconfig для пользователя) ──────────────────────────────────
   # Включает управление fontconfig в Home Manager: шрифты из home.packages
