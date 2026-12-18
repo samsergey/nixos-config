@@ -40,6 +40,8 @@ let
     exec --no-startup-id i3-battery-popup
   '';
 
+  preprint = pkgs.callPackage ./modules/preprint { };
+  
   minipc-programs = [];
 in
 {
@@ -129,6 +131,7 @@ in
     qview                        # Быстрый просмотрщик изображений
     scrot                        # Консольная утилита для создания скриншотов
     shutter                      # Инструмент для создания и редактирования скриншотов
+    preprint
 
     # ── Мультимедиа (аудио и видео) ──
     alsa-tools                   # Дополнительные утилиты ALSA
