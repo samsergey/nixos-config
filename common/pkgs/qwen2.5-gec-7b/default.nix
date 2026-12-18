@@ -4,15 +4,15 @@ let
   # Используйте fetchgit + fetchLFS для загрузки модели
   modelSrc = pkgs.fetchgit {
     url = "https://huggingface.co/p1746-lingua/qwen2.5-gec-7b";
-    rev = "a8e7baac6d46a894e8d71ee04cd753dec2d5091e";  # из вашего лога
-    hash = "sha256-ЗАМЕНИТЬ_НА_ХЕШ";
+    rev = "a8e7baac6d46a894e8d71ee04cd753dec2d5091e";
+    hash = "sha256-UGm+EWS3GyqUX2+BXwsqKc82op/VG2SXzEtanBdFpa4=";
     fetchLFS = true;  # ключевой параметр
   };
 
   llamaSrc = pkgs.fetchgit {
     url = "https://github.com/ggerganov/llama.cpp";
-    rev = "ЗАМЕНИТЬ_НА_АКТУАЛЬНЫЙ_REV";
-    hash = "sha256-ЗАМЕНИТЬ_НА_ХЕШ";
+    rev = "8142a9c76663bf117b3583eea5c25f170f9e47f6";
+    hash = "sha256-IDSqRb0JDGG9nQ+d2MmQJO3D5wZzUuuSBxDyn7eWevM=";
     fetchSubmodules = true;
   };
 
