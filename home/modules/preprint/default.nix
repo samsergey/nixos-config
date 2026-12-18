@@ -23,7 +23,7 @@ let
   batch_preprint = pkgs.writeShellApplication {
     name = "batch_preprint";
     runtimeEnv = {
-      ICC = "${HOME}/nixos-config/home/modules/preprint/icc";
+      ICC = "/home/sergey/nixos-config/home/modules/preprint/icc";
     };
     runtimeInputs = with pkgs; [
       inkscape
