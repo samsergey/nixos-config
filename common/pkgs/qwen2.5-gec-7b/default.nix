@@ -24,18 +24,39 @@ in
 pkgs.stdenv.mkDerivation {
   pname = "qwen2.5-gec-7b-gguf";
   version = "0.1.0";
-  dontBuild = true;
+
+  # Отключить автоматическую распаковку, избежать проблем с несколькими источниками
+  dontUnpack = true;
+
   srcs = [ modelSrc llamaSrc ];
-  sourceRoot = ".";
+
   nativeBuildInputs = [ pythonEnv pkgs.llama-cpp ];
 
   installPhase = ''
     mkdir -p $out/share/models
+
+    # Извлечь пути к двум источникам из $srcs
+    # $srcs — это список путей, разделённых пробелами
+    MODEL_DIR=$(echo $srcs | awk '{print $1}')
     LLAMA_DIR=$(echo $srcs | awk '{print $2}')
-    python $LLAMA_DIR/convert_hf_to_gguf.py $src \
-      --outfile $out/share/models/qwen2.5-gec-7b-f16.gguf
-    llama-quantize $out/share/models/qwen2.5-gec-7b-f16.gguf \
-      $out/share/models/qwen2.5-gec-7b.Q4_K_M.gguf Q4_K_M
-    rm $out/share/models/qwen2.5-gec-7b-f16.gguf
+
+    # Отладка: убедиться, что пути корректны (можно удалить после успешной сборки)
+    echo "MODEL_DIR=$MODEL_DIR"
+    echo "LLAMA_DIR=$LLAMA_DIR"
+    ls "$MODEL_DIR" | head -5
+
+    # Конвертировать в F16 GGUF
+    python "$LLAMA_DIR/convert_hf_to_gguf.py" \
+      "$MODEL_DIR" \
+      --outfile "$out/share/models/qwen2.5-gec-7b-f16.gguf"
+
+    # Квантовать до Q4_K_M
+    llama-quantize \
+      "$out/share/models/qwen2.5-gec-7b-f16.gguf" \
+      "$out/share/models/qwen2.5-gec-7b.Q4_K_M.gguf" \
+      Q4_K_M
+
+    # Удалить промежуточный F16
+    rm "$out/share/models/qwen2.5-gec-7b-f16.gguf"
   '';
 }
