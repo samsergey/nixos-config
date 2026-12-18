@@ -1,11 +1,12 @@
 { pkgs ? import <nixpkgs> {} }:
 
 let
-  modelSrc = pkgs.fetchFromHuggingFace {
-    repoId = "p1746-lingua/qwen2.5-gec-7b";
-    rev = "ЗАМЕНИТЬ";
-    backend = "lfs";
-    hash = "sha256-ЗАМЕНИТЬ";
+
+  modelSrc = pkgs.fetchgit {
+    url = "https://huggingface.co/p1746-lingua/qwen2.5-gec-7b";
+    rev = "ЗАМЕНИТЬ_НА_АКТУАЛЬНЫЙ_REV";
+    hash = "sha256-ЗАМЕНИТЬ_НА_ХЕШ";
+    fetchLFS = true;  # ключевой параметр: включить Git LFS
   };
 
   llamaSrc = pkgs.fetchgit {
