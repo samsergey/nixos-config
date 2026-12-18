@@ -120,7 +120,7 @@
 
 (use-package tex
   :ensure auctex
-  :mode ("\\.tex\\'" . latex-mode)
+  :mode ("\\.tex\\'" . LaTex-mode)
   :init
   ;; Базовые настройки парсинга для ускорения работы с файлами
   (setq TeX-auto-save t
@@ -244,23 +244,28 @@
   (ispell-valid-dictionary-list))
 
 ;; Локальная проверка текста через LanguageTool и Flycheck.
+;; Локальная проверка текста через LanguageTool и Flycheck.
 (use-package flycheck-languagetool
   :ensure nil
+  :demand t
   :init
-  ;; Указываем только URL существующего сервера, без пути /v2/check.
   (setq flycheck-languagetool-url "http://127.0.0.1:8081"
         flycheck-languagetool-language "ru-RU")
-
- :config
+  :config
   (flycheck-languagetool-setup)
-
-  ;; AUCTeX использует LaTeX-mode, а не latex-mode.
   (flycheck-add-mode 'languagetool 'LaTeX-mode)
 
-  (add-hook 'LaTeX-mode-hook
-            (lambda ()
-              (flycheck-mode 1)
-              (flycheck-select-checker 'languagetool)))
+  (defun my/latex-enable-languagetool ()
+    "Включить LanguageTool через Flycheck в буфере AUCTeX."
+    (condition-case err
+        (progn
+          (flycheck-mode 1)
+          (flycheck-select-checker 'languagetool))
+      (error
+       (message "LanguageTool: не удалось включить проверку: %s"
+                (error-message-string err)))))
+
+  (add-hook 'LaTeX-mode-hook #'my/latex-enable-languagetool))
 
   
 (use-package pandoc-mode
