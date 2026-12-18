@@ -141,13 +141,14 @@ CreateIPPPrinterQueues All
   };
 
   # configuration.nix (NixOS)
+
   services.llama-cpp = {
     enable = true;
-    package = pkgs.llama-cpp;  # или llama-cpp-vulkan
+    package = pkgs.llama-cpp;
     settings = {
       host = "127.0.0.1";
       port = 8080;
-       model ="${qwenGguf}/share/models/qwen2.5-gec-7b.Q4_K_M.gguf";
+      model = "${qwenGguf}/share/models/qwen2.5-gec-7b.Q4_K_M.gguf";
       ctx-size = 2048;
       temp = 0.2;
     };
