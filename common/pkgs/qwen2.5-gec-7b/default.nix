@@ -26,6 +26,7 @@ pkgs.stdenv.mkDerivation {
   version = "0.1.0";
   dontBuild = true;
   srcs = [ modelSrc llamaSrc ];
+  sourceRoot = ".";
   nativeBuildInputs = [ pythonEnv pkgs.llama-cpp ];
 
   installPhase = ''
