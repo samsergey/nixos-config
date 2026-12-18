@@ -17,7 +17,7 @@ let
   # Сборка Emacs для пользователя: emacsBuild.user — с полным набором пакетов
   # (программирование, LaTeX, Haskell и т.д.).
   # emacsBuild.system (базовая сборка для root) используется в common/default.nix.
-  emacsBuild = import ../modules/emacs.nix { inherit pkgs; };
+  emacsBuild = import ../common/modules/emacs.nix { inherit pkgs; };
 
   # Перемещение рабочих пространств для одного и двух мониторов
   monitor-scripts = pkgs.callPackage ./modules/i3/monitor-scripts { };
