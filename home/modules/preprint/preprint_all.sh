@@ -5,7 +5,8 @@
 set -u
 
 WIDTHS_FILE="${1:-widths.txt}"
-PREPRINT="../preprint.sh"
+SCRIPT_DIR="/etc/profiles/per-user/sergey/bin/"
+PREPRINT="$SCRIPT_DIR/preprint"
 
 # LaTeX-расширения (в нижнем регистре; сравнение будет регистронезависимым)
 EXTS=(jpg jpeg png svg)

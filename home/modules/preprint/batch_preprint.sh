@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-PREPRINT_SCRIPT="${SCRIPT_DIR}/preprint.sh"
+SCRIPT_DIR="/etc/profiles/per-user/sergey/bin/"
+PREPRINT_SCRIPT="${SCRIPT_DIR}/preprint"
 
 BASE_DIR="${2:-.}"
 REF_PDF_DIR="${BASE_DIR%/}/pdf"
