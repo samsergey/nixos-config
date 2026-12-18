@@ -146,6 +146,11 @@ in
     vivaldi                      # Браузер на базе Chromium с кастомизацией
     yandex-disk                  # Клиент синхронизации Облака Яндекса
     zoom-us                      # Клиент для видеоконференций Zoom
+
+    llama-cpp
+    curl
+    jq
+    
   ] ++ (if isLaptop then tuxedo-programs else minipc-programs);
 
   # ── Конфигурационные файлы ─────────────────────────────────────────────
@@ -169,6 +174,14 @@ in
     
   };
 
+  home.sessionVariables = {
+    LLAMA_CPP_BASE_URL = "http://127.0.0.1:8080";
+    LLAMA_CPP_MODEL = "qwen2.5-gec-7b";
+    # Если используется OpenAI-совместимый интерфейс
+    OPENAI_BASE_URL = "http://127.0.0.1:8080/v1";
+    OPENAI_API_KEY = "sk-local-no-key";
+  };
+  
   xdg.configFile."i3/config".text =
     if isLaptop
     then lib.concatStringsSep "\n" [ i3ConfigBase i3ConfigLaptopExtra ]
