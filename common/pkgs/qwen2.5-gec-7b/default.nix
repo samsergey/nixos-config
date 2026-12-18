@@ -33,6 +33,12 @@ pkgs.stdenv.mkDerivation {
   nativeBuildInputs = [ pythonEnv pkgs.llama-cpp ];
 
   installPhase = ''
+
+    echo "=== MODEL_DIR contents ==="
+    ls -la "$MODEL_DIR"
+    echo "=== check config.json ==="
+    cat "$MODEL_DIR/config.json" 2>/dev/null || echo "config.json NOT FOUND"
+
     mkdir -p $out/share/models
 
     # Извлечь пути к двум источникам из $srcs
