@@ -243,6 +243,24 @@
   (ispell-set-spellchecker-params)
   (ispell-valid-dictionary-list))
 
+;; Локальная проверка текста через LanguageTool и Flycheck.
+(use-package flycheck-languagetool
+  :ensure nil
+  :init
+  ;; Указываем только URL существующего сервера, без пути /v2/check.
+  (setq flycheck-languagetool-url "http://127.0.0.1:8081"
+        flycheck-languagetool-language "ru-RU")
+
+  :config
+  ;; Зарегистрировать проверку в Flycheck.
+  (flycheck-languagetool-setup)
+
+  ;; Включать проверку только в буферах AUCTeX.
+  (add-hook 'LaTeX-mode-hook
+            (lambda ()
+              (flycheck-mode 1)
+              (flycheck-select-checker 'languagetool))))
+
 (use-package pandoc-mode
   :ensure nil
   :config

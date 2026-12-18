@@ -73,6 +73,9 @@ in
     darkroom             # Режим «без отвлечений» для письма
     flx                  # Нечёткое сопоставление (для company)
     flyspell-correct-popup  # Исправление орфографии через всплывающее меню
+    flycheck
+    flycheck-languagetool
+    flyspell-correct-popup
     hl-todo              # Подсветка TODO/FIXME
     move-text            # Перемещение строк/регионов
     nerd-icons           # Иконки (Nerd Fonts)
