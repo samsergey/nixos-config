@@ -13,11 +13,11 @@ let
   # Сборка Emacs: emacsBuild.system — для системного профиля (root и все пользователи),
   # emacsBuild.user — для Home Manager (пользователь sergey).
   # Разделение позволяет root иметь базовый Emacs, а sergey — с полным набором пакетов.
-  emacsBuild = import ../modules/emacs.nix { inherit pkgs; };
+  emacsBuild = import ./modules/emacs.nix { inherit pkgs; };
 
   # FlClashX: деривация из .deb. Используется и в systemPackages, и в security.wrappers.
   # Определена в let, чтобы оба места ссылались на один и тот же путь в /nix/store.
-  flclashx = pkgs.callPackage ../pkgs/flclashx/flclashx.nix {};
+  flclashx = pkgs.callPackage ./pkgs/flclashx/flclashx.nix {};
 in
 {
   # ── Загрузчик ─────────────────────────────────────────────────────────────
