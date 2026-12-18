@@ -35,27 +35,33 @@ pkgs.stdenv.mkDerivation {
   nativeBuildInputs = [ pythonEnv pkgs.llama-cpp ];
 
   installPhase = ''
-    mkdir -p $out/share/models
+   # 1. Объединение LoRA с базовой моделью
+python -c "
+from transformers import AutoModelForCausalLM, AutoTokenizer
+from peft import PeftModel
+import torch
 
-    echo "MODEL_DIR=$MODEL_DIR"
-    echo "LLAMA_DIR=$LLAMA_DIR"
-    ls -la "$MODEL_DIR" | head -10
+base = '$BASE_MODEL_DIR'
+adapter = '$ADAPTER_DIR'
+out = '$TMPDIR/merged'
 
-    # Проверьте наличие config.json
-    if [ ! -f "$MODEL_DIR/config.json" ]; then
-      echo "ERROR: config.json not found in $MODEL_DIR"
-      exit 1
-    fi
+tokenizer = AutoTokenizer.from_pretrained(adapter)
+model = AutoModelForCausalLM.from_pretrained(base, torch_dtype=torch.float16, low_cpu_mem_usage=True)
+model = PeftModel.from_pretrained(model, adapter)
+model = model.merge_and_unload()
+model.save_pretrained(out, safe_serialization=True)
+tokenizer.save_pretrained(out)
+"
 
-    python "$LLAMA_DIR/convert_hf_to_gguf.py" \
-      "$MODEL_DIR" \
-      --outfile "$out/share/models/qwen2.5-gec-7b-f16.gguf"
+# 2. Конвертация объединённой модели в GGUF F16
+python "$LLAMA_DIR/convert_hf_to_gguf.py" \
+  "$TMPDIR/merged" \
+  --outfile "$TMPDIR/qwen2.5-gec-7b-f16.gguf"
 
-    llama-quantize \
-      "$out/share/models/qwen2.5-gec-7b-f16.gguf" \
-      "$out/share/models/qwen2.5-gec-7b.Q4_K_M.gguf" \
-      Q4_K_M
-
-    rm "$out/share/models/qwen2.5-gec-7b-f16.gguf"
+# 3. Квантование до Q4_K_M
+llama-quantize \
+  "$TMPDIR/qwen2.5-gec-7b-f16.gguf" \
+  "$out/share/models/qwen2.5-gec-7b.Q4_K_M.gguf" \
+  Q4_K_M
   '';
 }
