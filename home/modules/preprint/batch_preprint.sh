@@ -10,8 +10,7 @@ CONV_PDF_DIR="${BASE_DIR%/}/pdf-conv"
 
 if [ $# -lt 1 ]; then
     echo "Использование: batch_preprint <путь_к_новому_профилю.icc> [папка_с_изображениями]"
-    echo "Пример 1 (запуск из папки с оригиналами): batch_preprint .../icc/FOGRA47L_uncoated.icc"
-    echo "Пример 2 (указание папки явно):           batch_preprint .../icc/FOGRA47L_uncoated.icc ./figures"
+    echo "Пример (запуск из папки с оригиналами): batch_preprint $ICC/FOGRA47L_uncoated.icc"
     exit 1
 fi
 
