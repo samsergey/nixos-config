@@ -251,16 +251,18 @@
   (setq flycheck-languagetool-url "http://127.0.0.1:8081"
         flycheck-languagetool-language "ru-RU")
 
-  :config
-  ;; Зарегистрировать проверку в Flycheck.
+ :config
   (flycheck-languagetool-setup)
 
-  ;; Включать проверку только в буферах AUCTeX.
+  ;; AUCTeX использует LaTeX-mode, а не latex-mode.
+  (flycheck-add-mode 'languagetool 'LaTeX-mode)
+
   (add-hook 'LaTeX-mode-hook
             (lambda ()
               (flycheck-mode 1)
-              (flycheck-select-checker 'languagetool))))
+              (flycheck-select-checker 'languagetool)))
 
+  
 (use-package pandoc-mode
   :ensure nil
   :config
