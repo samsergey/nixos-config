@@ -137,6 +137,12 @@ CreateIPPPrinterQueues All
     # Avahi (mDNS/DNS-SD) — обнаружение сетевых принтеров и сервисов.
     avahi.enable = true;
     avahi.nssmdns4 = true;
+
+    languagetool = {
+      enable = true;
+      port = 8081;
+      public = false;
+    };
   };
  
   
