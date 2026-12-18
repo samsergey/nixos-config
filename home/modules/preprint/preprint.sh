@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-RGB2CMYK_SCRIPT="rgb2cmyk"
+SCRIPT_DIR="/etc/profiles/per-user/sergey/bin/"
+RGB2CMYK_SCRIPT="$SCRIPT_DIR/rgb2cmyk"
 
 WIDTH_CM=""
 WIDTH_PX=""
