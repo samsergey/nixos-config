@@ -6,38 +6,50 @@
 
 ```
 ~/nixos-config/
-├── flake.nix                    # Определяет хосты: laptop и minipc
-├── flake.lock                   # Зафиксированные версии зависимостей
-├── README.md                    # Этот файл
+├── flake.nix # Входы: nixpkgs 26.05, home-manager release-26.05
+├── flake.lock # Зафиксированные ревизии зависимостей
+├── README.md # Документация структуры и workflow
 │
 ├── common/
-│   ├── default.nix              # Общая системная конфигурация (сеть, пользователи, TLP и т.д.)
-│   └── syncthing.nix            # Конфигурация Syncthing (общая для обоих хостов)
+│ └── default.nix # Общая системная конфигурация (сеть, X11/i3, TLP, пакеты)
 │
 ├── hosts/
-│   ├── tuxedo/
-│   │   ├── modules              # Конфигурация отдельных программ и настроек
-│   │   ├── default.nix          # Импортирует common + ноутбучное (hostName, resume, сетевые профили)
-│   │   └── hardware-configuration.nix  # Генерируется на ноутбуке, не шарится
-│   └── minipc/
-│       ├── default.nix          # Импортирует common + мини-ПК-специфичное
-│       └── hardware-configuration.nix  # Генерируется на мини-ПК, не шарится
-│
-├── modules/
-│   ├── emacs.nix                # Сборка Emacs (system и user)
-│   ├── emacs/global.nix         # Глобальные настройки Emacs для root
-│   ├── git.nix                  # Настройки Git (Home Manager)
-│   ├── haskell.nix              # Пакеты Haskell (Home Manager)
-│   ├── latex.nix                # Пакеты TeX Live и шрифты (Home Manager)
-│   └── mime.nix                 # MIME-ассоциации (Home Manager)
+│ └── tuxedo/
+│ ├── default.nix # Ноутбучное: hostName, timeZone, resume, крышка, тачпад, TLP, сеть
+│ └── hardware-configuration.nix # Сгенерирован на tuxedo (не шарится)
 │
 ├── home/
-│   └── sergey.nix               # Общая конфигурация Home Manager для пользователя sergey
+│ ├── sergey.nix # Конфигурация Home Manager для sergey
+│ ├── configs/ # Конфигурационные файлы (симлинки через home.file)
+│ │ ├── emacs/init.el
+│ │ ├── fish/
+│ │ ├── haskell/
+│ │ ├── i3/
+│ │ ├── i3blocks/
+│ │ ├── i3status/
+│ │ └── lxterminal/
+│ ├── modules/ # Модули Home Manager
+│ │ ├── git.nix # Git: SSH, insteadOf, LFS
+│ │ ├── haskell.nix # Haskell: ghc, cabal, stack, HLS, hlint, hpack
+│ │ ├── latex.nix # TeX Live + printcolormanager + шрифты
+│ │ ├── mime.nix # MIME-ассоциации
+│ │ └── i3/
+│ │ ├── i3-battery-popup/ # Пакет: предупреждение о разряде батареи
+│ │ └── monitor-scripts/ # Пакет: скрипты для 1/2 мониторов
+│ └── pkgs/
+│ └── printcolormanager.nix # Кастомный TeX-пакет (outputs = [ "tex" ], preHook)
+│
+├── modules/
+│ ├── emacs.nix # Сборки Emacs: system (root) и user (sergey)
+│ └── emacs/site-start.el # Глобальные настройки Emacs для root
 │
 └── pkgs/
-    ├── flclashx/
-    │   └── flclashx.nix         # Деривация FlClashX (из .deb)
-    └── printcolormanager.nix    # Деривация printcolormanager (TeX)
+├── elegant-emacs.nix # Деривация локального Emacs-пакета
+├── elegant-emacs/ # Исходники elegant-emacs (LICENSE, README, .el, data/)
+└── flclashx/
+├── flclashx.nix # Деривация FlClashX из .deb
+├── FlClashX-linux-amd64.deb # Исходный .deb
+└── FlClashX-linux-amd64.AppImage
 ```
 
 ### Ключевые принципы
