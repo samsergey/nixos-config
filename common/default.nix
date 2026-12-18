@@ -192,6 +192,7 @@ CreateIPPPrinterQueues All
       unrar
       unzip
       usbutils
+      inxi
 
       # XFCE-компоненты (панель, настройки, менеджер питания)
       xfconf

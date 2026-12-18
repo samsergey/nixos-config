@@ -101,8 +101,6 @@ in
     paper-icon-theme
     elementary-xfce-icon-theme
 
-
-
     # ── Разработка и программирование ──
     cmake                        # Система автоматизации сборки проектов
     darcs                        # Система контроля версий
