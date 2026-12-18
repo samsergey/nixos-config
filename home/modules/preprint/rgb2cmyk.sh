@@ -117,8 +117,8 @@ if [[ "${FILENAME,,}" == *_100k ]]; then
     IS_MONO=true
     echo "Файл: '$INPUT' -> Режим монохромной печати (100% K / DeviceGray)"
 else
-    COLORSPACE=$(magick identify -format "%[colorspace]" "$INPUT[0]" 2>/dev/null || true)
-    HAS_PROFILE=$(magick identify -format "%[profile:icc]" "$INPUT[0]" 2>/dev/null || true)
+    COLORSPACE=$(magick identify -format "%[colorspace]" "${INPUT[0]}" 2>/dev/null || true)
+    HAS_PROFILE=$(magick identify -format "%[profile:icc]" "${INPUT[0]}" 2>/dev/null || true)
     echo "Файл: '$INPUT' (Пространство: ${COLORSPACE:-неизвестно}, Профиль: ${HAS_PROFILE:-нет})"
 
     if [ "$COLORSPACE" = "CMYK" ]; then
@@ -141,7 +141,7 @@ TMP_PDF=$(mktemp --suffix=.pdf)
 trap 'rm -f "$TMP_TIFF" "$TMP_PDF"' EXIT
 
 if [ "$IS_MONO" = true ]; then
-    magick "$INPUT[0]" \
+    magick "${INPUT[0]}" \
         -background white \
         -alpha remove \
         -alpha off \
@@ -151,7 +151,7 @@ if [ "$IS_MONO" = true ]; then
         -compress LZW \
         "$TMP_TIFF"
 else
-    magick "$INPUT[0]" \
+    magick "${INPUT[0]}" \
         -background white \
         -alpha remove \
         -alpha off \
