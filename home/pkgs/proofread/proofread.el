@@ -34,6 +34,7 @@
   "Режим просмотра ответа LLM на запрос редактуры."
   (visual-line-mode 1)
   (text-scale-set -1)
+  (markdown-toggle-markup-hiding)
   (setq buffer-read-only t))
 
 (define-key proofread-mode-map (kbd "s") #'gptel-abort)
@@ -66,7 +67,7 @@
       (with-current-buffer output
 	(proofread-mode)
 	(let ((inhibit-read-only t))
-	  (insert (format "Источник: %s\nИнструкция: %s\n\nОжидание ответа модели…\n\n"
+	  (insert (format "Источник: %s\nИнструкция: %s\n\n### Ожидание ответа модели…\n\n"
 			  source file))))
       (display-buffer output)
       (gptel-request text
