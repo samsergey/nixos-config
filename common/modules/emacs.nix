@@ -43,6 +43,10 @@ let
 
   elegant-emacs = pkgs.callPackage ../../home/pkgs/elegant-emacs.nix {};
 
+  proofread = pkgs.callPackage ../../home/pkgs/proofread {
+    emacsPackages = epkgs;
+  };
+
   # ── Функция сборки Emacs с пакетами ───────────────────────────────────────
   # Принимает функцию extraPackages, которая получает набор epkgs и возвращает
   # список дополнительных пакетов. Общие пакеты добавляются автоматически.
@@ -51,8 +55,6 @@ let
       commonPackages epkgs
       ++ extraPackages epkgs
     );
-  
-  proofread = (import ../../home/pkgs/proofread { emacsPackages = epkgs; })
 in
 {
   # ── Emacs для systemPackages и root ───────────────────────────────────────
