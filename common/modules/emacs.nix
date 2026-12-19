@@ -51,7 +51,8 @@ let
       commonPackages epkgs
       ++ extraPackages epkgs
     );
-
+  
+  proofread = (import ../../home/pkgs/proofread { emacsPackages = epkgs; })
 in
 {
   # ── Emacs для systemPackages и root ───────────────────────────────────────
@@ -101,5 +102,6 @@ in
 
     # ── LLM ──
     gptel
+    proofread
   ]);
 }
