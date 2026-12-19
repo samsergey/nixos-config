@@ -11,7 +11,7 @@
 (require 'markdown-mode)
 (require 'subr-x)
 
-(defun my/llm-proofread-callback (response info)
+(defun proofread-callback (response info)
   "Поместить RESPONSE в отдельный буфер, указанный в INFO."
   (let ((buffer (plist-get info :context)))
     (when (buffer-live-p buffer)
@@ -27,29 +27,29 @@
            ((eq response 'abort)
             (insert "\nЗапрос отменён.\n"))))))))
 
-(defvar my/llm-proofread-prompt-file nil
+(defvar proofread-prompt-file nil
   "Путь к файлу системной инструкции для редактуры.")
 
-(define-derived-mode my/llm-proofread-mode markdown-mode "LLM-редактура"
+(define-derived-mode proofread-mode markdown-mode "LLM-редактура"
   "Режим просмотра ответа LLM на запрос редактуры."
   (visual-line-mode 1)
   (text-scale-set -1)
   (setq buffer-read-only t))
 
-(define-key my/llm-proofread-mode-map (kbd "s") #'gptel-abort)
-(define-key my/llm-proofread-mode-map (kbd "q") #'delete-window)
+(define-key proofread-mode-map (kbd "s") #'gptel-abort)
+(define-key proofread-mode-map (kbd "q") #'delete-window)
 
-(defun my/llm-proofread-region (beg end)
+(defun proofread-region (beg end)
   "Проверить выделенный текст с инструкцией из отдельного файла."
   (interactive
    (if (use-region-p)
        (list (region-beginning) (region-end))
      (user-error "Сначала выделите фрагмент текста")))
   (require 'gptel)
-  (unless (and (stringp my/llm-proofread-prompt-file)
-		      (not (string-empty-p my/llm-proofread-prompt-file)))
-	   (user-error "Не задан my/llm-proofread-prompt-file"))
-  (let* ((file (expand-file-name my/llm-proofread-prompt-file))
+  (unless (and (stringp proofread-prompt-file)
+		      (not (string-empty-p proofread-prompt-file)))
+	   (user-error "Не задан proofread-prompt-file"))
+  (let* ((file (expand-file-name proofread-prompt-file))
          (source (buffer-name))
          (text (buffer-substring-no-properties beg end))
          (prompt
@@ -64,7 +64,7 @@
       (user-error "Файл инструкции пуст: %s" file))
     (let ((output (generate-new-buffer "*LLM-редактура*")))
       (with-current-buffer output
-	(my/llm-proofread-mode)
+	(proofread-mode)
 	(let ((inhibit-read-only t))
 	  (insert (format "Источник: %s\nИнструкция: %s\n\nОжидание ответа модели…\n\n"
 			  source file))))
@@ -74,9 +74,9 @@
         :system prompt
         :stream nil
         :context output
-        :callback #'my/llm-proofread-callback))))
+        :callback #'proofread-callback))))
 
-(defun my/llm-proofread-paragraph ()
+(defun proofread-paragraph ()
   "Проверить TeX-параграф, в котором находится точка.
 
 Параграфом считаются строки между пустыми строками.
@@ -99,7 +99,7 @@
                          (not (looking-at-p "[ \t]*$")))
                (forward-line 1))
              (cons beg (point))))))
-    (my/llm-proofread-region (car bounds) (cdr bounds))))
+    (proofread-region (car bounds) (cdr bounds))))
 
 (provide 'proofread)
 ;;; proofread.el ends here
