@@ -15,6 +15,7 @@
   # `nixos-generate-config --show-hardware-config` и НИКОГДА не шарится
   # между хостами (описывает конкретное железо).
   imports = [
+    ./module/llama-cpp.nix
     ./hardware-configuration.nix
   ];
 

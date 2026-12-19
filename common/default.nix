@@ -258,3 +258,4 @@ CreateIPPPrinterQueues All
   # Для сохранения именованного поколения и защиты от сборщика мусора:
   #   sudo nix-env -p /nix/var/nix/profiles/{name} --set /nix/var/nix/profiles/system
 }
+
