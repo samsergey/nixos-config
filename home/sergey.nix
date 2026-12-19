@@ -67,8 +67,12 @@ in
   };
   programs.fish = {
     enable = true;
+    shellAliases = {
+      llama-start  = "sudo systemctl start llama-cpp";
+      llama-stop   = "sudo systemctl stop llama-cpp";
+      llama-status = "systemctl status llama-cpp --no-pager";
+    };
   };
-
   
   # ── Пользовательские пакеты ───────────────────────────────────────────────
   # Устанавливаются в профиль пользователя sergey (не видны root и другим).
