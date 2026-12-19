@@ -243,7 +243,37 @@
   (ispell-set-spellchecker-params)
   (ispell-valid-dictionary-list))
 
-;; Локальная проверка текста через LanguageTool и Flycheck.
+; --------------------------------------------------
+
+(defun my/flycheck-inside-simple-index-p (pos)
+  "Находится ли POS внутри простой однострочной команды \\index{...}?"
+  (save-excursion
+    (save-restriction
+      (widen)
+      (goto-char pos)
+      (let ((line-end (line-end-position))
+            found)
+        (beginning-of-line)
+        (while (and (not found)
+                    (re-search-forward
+                     "\\\\index{[^{}\n]*}" line-end t))
+          (when (and (<= (match-beginning 0) pos)
+                     (< pos (match-end 0)))
+            (setq found t)))
+        found))))
+
+(defun my/flycheck-ignore-languagetool-in-index (err)
+  "Скрыть замечание LanguageTool внутри простой команды \\index."
+  (when (and (eq (flycheck-error-checker err) 'languagetool)
+             (flycheck-error-pos err)
+             (my/flycheck-inside-simple-index-p
+              (flycheck-error-pos err)))
+    ;; Удаляем замечание из списка и не создаём для него подсветку.
+    (setq flycheck-current-errors
+          (delq err flycheck-current-errors))
+    t))
+
+
 ;; Локальная проверка текста через LanguageTool и Flycheck.
 (use-package flycheck-languagetool
   :ensure nil
@@ -259,6 +289,9 @@
     "Включить LanguageTool через Flycheck в буфере AUCTeX."
     (condition-case err
         (progn
+	  (add-hook 'flycheck-process-error-functions
+		    #'my/flycheck-ignore-languagetool-in-index
+		    nil t)
           (flycheck-mode 1)
           (flycheck-select-checker 'languagetool))
       (error
