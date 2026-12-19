@@ -273,6 +273,27 @@
           (delq err flycheck-current-errors))
     t))
 
+(defun my/flycheck-ignore-languagetool-indentation (err)
+  "Скрыть замечание LanguageTool о пробелах в начале строки."
+  (let* ((id (flycheck-error-id err))
+         ;; В разных версиях ID может быть строкой или парой (ID . subID).
+         (rule-id (if (consp id) (car id) id))
+         (pos (flycheck-error-pos err)))
+    (when (and (eq (flycheck-error-checker err) 'languagetool)
+               (equal rule-id "WHITESPACE_RULE")
+               pos
+               (save-excursion
+                 (save-restriction
+                   (widen)
+                   (goto-char pos)
+                   (let ((error-pos (point)))
+                     (beginning-of-line)
+                     (skip-chars-forward " \t")
+                     ;; Начало замечания должно быть внутри отступа.
+                     (< error-pos (point))))))
+      (setq flycheck-current-errors
+            (delq err flycheck-current-errors))
+      t)))
 
 ;; Локальная проверка текста через LanguageTool и Flycheck.
 (use-package flycheck-languagetool
@@ -291,6 +312,9 @@
         (progn
 	  (add-hook 'flycheck-process-error-functions
 		    #'my/flycheck-ignore-languagetool-in-index
+		    nil t)
+	  (add-hook 'flycheck-process-error-functions
+		    #'my/flycheck-ignore-languagetool-indentation
 		    nil t)
           (flycheck-mode 1)
           (flycheck-select-checker 'languagetool))
