@@ -96,6 +96,10 @@ in
     # ── Документы ──
     pandoc-mode          # Режим для Pandoc
 
+    # ── Тема и оформление ──
     elegant-emacs
+
+    # ── LLM ──
+    gptel
   ]);
 }
