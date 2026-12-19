@@ -1,6 +1,10 @@
 { lib, ... }:
 
 {
+  environment.systemPackages = with pkgs; [
+    jq
+  ]
+  
   services.llama-cpp = {
     enable = true;
 
