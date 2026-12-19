@@ -517,48 +517,70 @@
           :stream t
           :models '(Qwen3.5-35B-A3B-UD-Q4_K_XL.gguf))))
 
-(defvar my/llm-proofread-prompt
-  "Проверь фрагмент русского текста на грамматические ошибки и неясные формулировки.
-Перечисли замечания; исходный текст не переписывай.
-Учитывай, что это LaTeX и команды не являются прозой."
-  "Временная инструкция для проверки текста локальной LLM.")
-
 (defun my/llm-proofread-callback (response info)
   "Поместить RESPONSE в отдельный буфер, указанный в INFO."
   (let ((buffer (plist-get info :context)))
     (when (buffer-live-p buffer)
       (with-current-buffer buffer
-        (goto-char (point-max))
-        (cond
-         ((stringp response)
-          (insert response))
-         ((null response)
-          (insert (format "\nОшибка запроса: %s\n"
-                          (plist-get info :status))))
-         ((eq response 'abort)
-          (insert "\nЗапрос отменён.\n")))))))
+        (let ((inhibit-read-only t))
+          (goto-char (point-max))
+          (cond
+           ((stringp response)
+            (insert response))
+           ((null response)
+            (insert (format "\nОшибка запроса: %s\n"
+                            (plist-get info :status))))
+           ((eq response 'abort)
+            (insert "\nЗапрос отменён.\n"))))))))
+
+(defvar my/llm-proofread-prompt-file
+  (expand-file-name "~/proofread/contexts/v2.txt")
+  "Файл системной инструкции для редактуры текста.")
+
+(require 'markdown-mode)
+
+(define-derived-mode my/llm-proofread-mode markdown-mode "LLM-редактура"
+  "Режим просмотра ответа LLM на запрос редактуры."
+  (visual-line-mode 1)
+  (text-scale-set -1)
+  (setq buffer-read-only t))
+
+(define-key my/llm-proofread-mode-map (kbd "s") #'gptel-abort)
+(define-key my/llm-proofread-mode-map (kbd "q") #'delete-window)
 
 (defun my/llm-proofread-region (beg end)
-  "Отправить выделенный текст на проверку и показать ответ отдельно."
+  "Проверить выделенный текст с инструкцией из отдельного файла."
   (interactive
    (if (use-region-p)
        (list (region-beginning) (region-end))
      (user-error "Сначала выделите фрагмент текста")))
   (require 'gptel)
-  (let* ((source (buffer-name))
+  (let* ((file (expand-file-name my/llm-proofread-prompt-file))
+         (source (buffer-name))
          (text (buffer-substring-no-properties beg end))
-         (output (generate-new-buffer "*LLM-редактура*")))
-    (with-current-buffer output
-      (text-mode)
-      (insert (format "Источник: %s\n\nОжидание ответа модели…\n\n"
-                      source)))
-    (display-buffer output)
-    (gptel-request
-        (concat my/llm-proofread-prompt "\n\n" text)
-      :stream nil
-      :context output
-      :callback #'my/llm-proofread-callback)))
-
+         (prompt
+          (progn
+            (unless (file-readable-p file)
+              (user-error "Не удаётся прочитать файл инструкции: %s" file))
+            (with-temp-buffer
+              (let ((coding-system-for-read 'utf-8))
+                (insert-file-contents file))
+              (buffer-string)))))
+    (when (string-match-p "\\`[ \t\n\r]*\\'" prompt)
+      (user-error "Файл инструкции пуст: %s" file))
+    (let ((output (generate-new-buffer "*LLM-редактура*")))
+      (with-current-buffer output
+	(my/llm-proofread-mode)
+	(let ((inhibit-read-only t))
+	  (insert (format "Источник: %s\nИнструкция: %s\n\nОжидание ответа модели…\n\n"
+			  source file))))
+      (display-buffer output)
+      (gptel-request text
+	:buffer output
+        :system prompt
+        :stream nil
+        :context output
+        :callback #'my/llm-proofread-callback))))
 ;; ======================================================================
 (message "init.el загружен")
 ;; ======================================================================
