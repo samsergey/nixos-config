@@ -44,7 +44,7 @@ let
   elegant-emacs = pkgs.callPackage ../../home/pkgs/elegant-emacs.nix {};
 
   proofread = pkgs.callPackage ../../home/pkgs/proofread {
-    emacsPackages = epkgs;
+    inherit emacsPackages;
   };
 
   # ── Функция сборки Emacs с пакетами ───────────────────────────────────────
