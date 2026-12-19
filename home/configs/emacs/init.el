@@ -519,7 +519,7 @@
 
 (require 'proofread)
 
-(setq my/llm-proofread-prompt-file
+(setq proofread-prompt-file
       (expand-file-name "~/proofread/contexts/v2.txt"))
 
 ;; ======================================================================
