@@ -517,6 +517,48 @@
           :stream t
           :models '(Qwen3.5-35B-A3B-UD-Q4_K_XL.gguf))))
 
+(defvar my/llm-proofread-prompt
+  "Проверь фрагмент русского текста на грамматические ошибки и неясные формулировки.
+Перечисли замечания; исходный текст не переписывай.
+Учитывай, что это LaTeX и команды не являются прозой."
+  "Временная инструкция для проверки текста локальной LLM.")
+
+(defun my/llm-proofread-callback (response info)
+  "Поместить RESPONSE в отдельный буфер, указанный в INFO."
+  (let ((buffer (plist-get info :context)))
+    (when (buffer-live-p buffer)
+      (with-current-buffer buffer
+        (goto-char (point-max))
+        (cond
+         ((stringp response)
+          (insert response))
+         ((null response)
+          (insert (format "\nОшибка запроса: %s\n"
+                          (plist-get info :status))))
+         ((eq response 'abort)
+          (insert "\nЗапрос отменён.\n")))))))
+
+(defun my/llm-proofread-region (beg end)
+  "Отправить выделенный текст на проверку и показать ответ отдельно."
+  (interactive
+   (if (use-region-p)
+       (list (region-beginning) (region-end))
+     (user-error "Сначала выделите фрагмент текста")))
+  (require 'gptel)
+  (let* ((source (buffer-name))
+         (text (buffer-substring-no-properties beg end))
+         (output (generate-new-buffer "*LLM-редактура*")))
+    (with-current-buffer output
+      (text-mode)
+      (insert (format "Источник: %s\n\nОжидание ответа модели…\n\n"
+                      source)))
+    (display-buffer output)
+    (gptel-request
+        (concat my/llm-proofread-prompt "\n\n" text)
+      :stream nil
+      :context output
+      :callback #'my/llm-proofread-callback)))
+
 ;; ======================================================================
 (message "init.el загружен")
 ;; ======================================================================
