@@ -200,6 +200,7 @@ CreateIPPPrinterQueues All
       usbutils
       inxi
       pciutils
+      restic
 
       # XFCE-компоненты (панель, настройки, менеджер питания)
       xfconf
