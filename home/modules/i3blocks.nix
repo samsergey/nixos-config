@@ -1,6 +1,20 @@
 { ... }:
 
 {
+  xsession.windowManager.i3 = {
+    enable = true;
+    config = {
+      bars = [
+        {
+          position = "top";
+          statusCommand = "${pkgs.i3blocks}/bin/i3blocks -c ~/.config/i3blocks/config";
+          # или используйте i3status:
+          # statusCommand = "${pkgs.i3status}/bin/i3status -c ~/.config/i3status/config";
+        }
+      ];
+    };
+  };
+  
   programs.i3blocks = {
     enable = true;
 
