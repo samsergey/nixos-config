@@ -7,7 +7,7 @@
       bars = [
         {
           position = "top";
-          statusCommand = "${pkgs.i3blocks}/bin/i3blocks -c ~/.config/i3blocks/conf";
+          statusCommand = "${pkgs.i3blocks}/bin/i3blocks -c ~/.config/i3blocks/top";
           # или используйте i3status:
           # statusCommand = "${pkgs.i3status}/bin/i3status -c ~/.config/i3status/config";
         }
@@ -19,7 +19,7 @@
     enable = true;
 
     bars = {
-      conf = {
+      top = {
         # Имя бара произвольно, оно определяет имя файла в ~/.config/i3blocks/
         main = {
           # Глобальные настройки (соответствуют верхнему уровню вашего исходного файла)
