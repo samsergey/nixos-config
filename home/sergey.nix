@@ -52,7 +52,8 @@ in
     ./modules/haskell.nix    # Пакеты Haskell (ghc, cabal, stack, HLS и т.д.)
     ./modules/latex.nix      # TeX Live и шрифты для LaTeX
     ./modules/mime.nix       # MIME-ассоциации (какие приложения открывают файлы)
-    ./modules/i3.nix       # Конфигурация оконного менеджера
+    ./modules/i3.nix        # Конфигурация оконного менеджера
+    ./modules/fish.nix       # Конфигурация оконного менеджера
   ];
 
   # Версия состояния Home Manager.
@@ -68,15 +69,6 @@ in
       package = emacsBuild.user;
     };
     
-    fish = {
-      enable = true;
-      shellAliases = {
-        llama-start  = "sudo systemctl start llama-cpp";
-        llama-stop   = "sudo systemctl stop llama-cpp";
-        llama-status = "systemctl status llama-cpp --no-pager";
-      };
-    };
-
     feh = {
       enable = true;
     };
