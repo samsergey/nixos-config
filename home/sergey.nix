@@ -52,6 +52,7 @@ in
     ./modules/haskell.nix    # Пакеты Haskell (ghc, cabal, stack, HLS и т.д.)
     ./modules/latex.nix      # TeX Live и шрифты для LaTeX
     ./modules/mime.nix       # MIME-ассоциации (какие приложения открывают файлы)
+    ./modules/i3blocks.nix       # MIME-ассоциации (какие приложения открывают файлы)
   ];
 
   # Версия состояния Home Manager.
@@ -61,16 +62,23 @@ in
   # ── Emacs ─────────────────────────────────────────────────────────────────
   # programs.emacs — модуль Home Manager. Устанавливает Emacs с пакетами
   # из emacsBuild.user и генерирует конфигурацию.
-  programs.emacs = {
-    enable = true;
-    package = emacsBuild.user;
-  };
-  programs.fish = {
-    enable = true;
-    shellAliases = {
-      llama-start  = "sudo systemctl start llama-cpp";
-      llama-stop   = "sudo systemctl stop llama-cpp";
-      llama-status = "systemctl status llama-cpp --no-pager";
+  programs = {
+    emacs = {
+      enable = true;
+      package = emacsBuild.user;
+    };
+    
+    fish = {
+      enable = true;
+      shellAliases = {
+        llama-start  = "sudo systemctl start llama-cpp";
+        llama-stop   = "sudo systemctl stop llama-cpp";
+        llama-status = "systemctl status llama-cpp --no-pager";
+      };
+    };
+
+    feh = {
+      enable = true;
     };
   };
   
@@ -98,6 +106,7 @@ in
     rofi                         # Альтернативное графическое меню запуска приложений
     xkill                        # Принудительное закрытие окон мышкой
     xlayoutdisplay               # Управление конфигурацией мониторов
+    xtitle
 
     # ── Темы оформления ──
     numix-icon-theme-circle      # Круглые значки Numix Circle
@@ -129,7 +138,6 @@ in
     hasklig                      # Шрифт с лигатурами для Haskell
 
     # ── Графика ──
-    feh                          # Просмотрщик изображений и установщик обоев
     ghostscript                  # Интерпретатор PostScript и PDF
     gimp                         # Растровый графический редактор
     gnuplot                      # Построение графиков и визуализация данных
@@ -168,7 +176,7 @@ in
   home.file = {
     # Конфигурация i3wm
     ".config/i3/nixos-wp2.png".source = ./configs/i3/nixos-wp2.png;
-    ".config/i3blocks/conf".source = ./configs/i3blocks/conf;
+    # ".config/i3blocks/conf".source = ./configs/i3blocks/conf;
     ".config/i3status/conf".source = ./configs/i3status/conf;
 
     # Конфигурация Fish и терминала
