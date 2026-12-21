@@ -160,7 +160,7 @@ in
 
     # ── LLM ──
     llama-cpp
-    
+    jq
     
   ] ++ (if isLaptop then tuxedo-programs else minipc-programs);
 
