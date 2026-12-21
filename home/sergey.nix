@@ -90,7 +90,7 @@ in
     # ── Сеть и Wi-Fi ──
     networkmanagerapplet         # Индикатор сети в трее (nm-applet)
     wpa_supplicant_gui           # Графический интерфейс для управления Wi-Fi
-    blueman-applet
+    blueman
 
     # ── Окружение i3 WM и X11 ──
     automirror                   # Автоматическая настройка зеркал (опционально)
