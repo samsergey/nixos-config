@@ -62,7 +62,7 @@
       workspaceOutputAssign = [ ];  # при необходимости можно указать привязку к выходам
 
       # ── Строка состояния ────────────────────────────────────────────────
-      bars = [
+      bars.* = [
         {
           position = "top";
           statusCommand = "${pkgs.i3blocks}/bin/i3blocks -c ~/.config/i3blocks/top";
