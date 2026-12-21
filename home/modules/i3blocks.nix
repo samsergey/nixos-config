@@ -29,16 +29,12 @@
           interval = 1;
           color = "#5566aa";
         };
-
-        separator = { };
-        
+       
         time = {
           command = "echo \"$(date +'%H:%M')\"";
           interval = 1;
           color = "#33aa44";
         };
-
-        separator = { };
         
         battery = {
           command = "echo \"$(acpi -b | grep -E -o '[0-9][0-9]?[0-9]?%')\"";
