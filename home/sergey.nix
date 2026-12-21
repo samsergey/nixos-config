@@ -41,12 +41,15 @@ in
   # ── Импорты модулей ───────────────────────────────────────────────────────
   # Каждый модуль — отдельный .nix файл с настройками соответствующей области.
   imports = [
-    ./modules/git.nix        # Git: SSH-аутентификация, LFS, настройки
-    ./modules/haskell.nix    # Пакеты Haskell (ghc, cabal, stack, HLS и т.д.)
-    ./modules/latex.nix      # TeX Live и шрифты для LaTeX
-    ./modules/mime.nix       # MIME-ассоциации (какие приложения открывают файлы)
-    ./modules/i3.nix        # Конфигурация оконного менеджера
-    ./modules/fish.nix       # Конфигурация оконного менеджера
+    # Базовые
+    ./modules/git.nix
+    ./modules/mime.nix
+    # Окружение
+    ./modules/i3.nix
+    ./modules/fish.nix
+    # Научный стек (переопределяет пакеты)
+    ./modules/haskell.nix
+    ./modules/latex.nix
   ];
 
   # Версия состояния Home Manager.
@@ -68,7 +71,7 @@ in
 
     rofi = {
       enable = true;
-      theme = "fancy";
+      theme = "${pkgs.rofi}/share/rofi/themes/fancy.rasi";
     };
   };
 
