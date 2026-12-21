@@ -3,15 +3,226 @@
 {
   xsession.windowManager.i3 = {
     enable = true;
+    # package = pkgs.i3-gaps;  # если вы используете i3-gaps
+
     config = {
+      modifier = "Mod4";
+      terminal = "lxterminal";
+
+      # ── Шрифты ──────────────────────────────────────────────────────────
+      fonts = {
+        names = [ "SFNS Display" "FontAwesome" ];
+        size = 13.0;
+      };
+
+      # ── Цвета окон ──────────────────────────────────────────────────────
+      colors = {
+        focused = {
+          border = "#586e75";
+          background = "#dedede";
+          text = "#000000";
+          indicator = "#268bd2";
+          childBorder = "#586e75";
+        };
+        focusedInactive = {
+          border = "#073642";
+          background = "#ededed";
+          text = "#93a1a1";
+          indicator = "#002b36";
+          childBorder = "#073642";
+        };
+        unfocused = {
+          border = "#002b36";
+          background = "#002b36";
+          text = "#586e75";
+          indicator = "#002b36";
+          childBorder = "#002b36";
+        };
+        urgent = {
+          border = "#dc322f";
+          background = "#dc322f";
+          text = "#fdf6e3";
+          indicator = "#dc322f";
+          childBorder = "#dc322f";
+        };
+      };
+
+      # ── Правила окон ────────────────────────────────────────────────────
+      window = {
+        border = 1;
+        commands = [
+          {
+            criteria = { class = ".*"; };
+            command = "border pixel 1";
+          }
+        ];
+      };
+
+      # ── Рабочие пространства ────────────────────────────────────────────
+      workspaceOutputAssign = [ ];  # при необходимости можно указать привязку к выходам
+
+      # ── Строка состояния ────────────────────────────────────────────────
       bars = [
         {
           position = "top";
           statusCommand = "${pkgs.i3blocks}/bin/i3blocks -c ~/.config/i3blocks/top";
-          # или используйте i3status:
-          # statusCommand = "${pkgs.i3status}/bin/i3status -c ~/.config/i3status/config";
+          trayOutput = "primary";
+          i3barCommand = "i3bar --transparency";
+          modifier = "Mod4";
+          fonts = {
+            names = [ "SFNS Display" "FontAwesome" ];
+            size = 14.0;
+          };
+          colors = {
+            background = "#140010";
+            statusline = "#aaaaaa";
+            separator = "#ffffff";
+            focusedWorkspace = {
+              border = "#4c7899";
+              background = "#285577";
+              text = "#ffffff";
+            };
+            activeWorkspace = {
+              border = "#333333";
+              background = "#5f676a";
+              text = "#ffffff";
+            };
+            inactiveWorkspace = {
+              border = "#333333";
+              background = "#222222";
+              text = "#ff4500";
+            };
+            urgentWorkspace = {
+              border = "#2f343a";
+              background = "#900000";
+              text = "#ffffff";
+            };
+          };
         }
       ];
+
+      # ── Привязки клавиш ─────────────────────────────────────────────────
+      keybindings = {
+        # Перезагрузка/перезапуск
+        "Mod4+Shift+c" = "reload";
+        "Mod4+Shift+r" = "restart";
+
+        # Запуск приложений
+        "Mod4+Return" = "exec lxterminal";
+        "Mod4+w" = "exec vivaldi";
+        "Mod4+e" = "exec emacsclient -c";
+        "Mod4+Home" = "exec pcmanfm";
+        "Mod4+o" = "exec libreoffice";
+        "Mod4+m" = "exec wxmaxima";
+        "Print" = "exec scrot";
+        "Menu" = "exec rofi -show drun -lines 3 -width 20 -bw 1 -font 'SFNS Display 16'";
+        "Shift+Menu" = "exec rofi -show run -lines 3 -width 20 -bw 1 -font 'SFNS Display 16'";
+        "Mod4+d" = "exec rofi -show run -lines 3 -width 20 -bw 1 -font 'SFNS Display 16'";
+
+        # Фокус
+        "Mod4+Left" = "focus left";
+        "Mod4+Down" = "focus down";
+        "Mod4+Up" = "focus up";
+        "Mod4+Right" = "focus right";
+
+        # Перемещение окон
+        "Mod4+j" = "move left";
+        "Mod4+k" = "move down";
+        "Mod4+l" = "move up";
+        "Mod4+semicolon" = "move right";
+
+        # Разделение
+        "Mod4+h" = "split h";
+        "Mod4+v" = "split v";
+
+        # Полноэкранный режим
+        "Mod4+space" = "fullscreen toggle";
+
+        # Макет
+        "Mod4+Shift+s" = "layout stacking";
+        "Mod4+Shift+t" = "layout tabbed";
+        "Mod4+a" = "layout toggle split";
+
+        # Плавающий режим
+        "Mod4+Shift+space" = "floating toggle";
+        "Mod4+f" = "focus mode_toggle";
+
+        # Переключение рабочих пространств
+        "Mod4+Shift+Right" = "workspace next";
+        "Mod4+Shift+Left" = "workspace prev";
+        "Alt+Tab" = "focus next";
+
+        # Перемещение рабочих пространств между мониторами
+        "Mod4+Control+Right" = "move workspace to output right";
+        "Mod4+Control+Left" = "move workspace to output left";
+
+        # Переключение на рабочие пространства 1-10
+        "Mod4+1" = "workspace \" 1 \"";
+        "Mod4+2" = "workspace \" 2 \"";
+        "Mod4+3" = "workspace \" 3 \"";
+        "Mod4+4" = "workspace \" 4 \"";
+        "Mod4+5" = "workspace \" 5 \"";
+        "Mod4+6" = "workspace \" 6 \"";
+        "Mod4+7" = "workspace \" 7 \"";
+        "Mod4+8" = "workspace \" 8 \"";
+        "Mod4+9" = "workspace \" 9 \"";
+        "Mod4+0" = "workspace \" 0 \"";
+
+        # Перемещение контейнеров на рабочие пространства
+        "Mod4+Shift+1" = "move container to workspace \" 1 \"";
+        "Mod4+Shift+2" = "move container to workspace \" 2 \"";
+        "Mod4+Shift+3" = "move container to workspace \" 3 \"";
+        "Mod4+Shift+4" = "move container to workspace \" 4 \"";
+        "Mod4+Shift+5" = "move container to workspace \" 5 \"";
+        "Mod4+Shift+6" = "move container to workspace \" 6 \"";
+        "Mod4+Shift+7" = "move container to workspace \" 7 \"";
+        "Mod4+Shift+8" = "move container to workspace \" 8 \"";
+        "Mod4+Shift+9" = "move container to workspace \" 9 \"";
+        "Mod4+Shift+0" = "move container to workspace \" 0 \"";
+
+        # Выход
+        "Mod4+Shift+q" = "exec i3-nagbar -t warning -m 'You pressed the exit shortcut. Do you really want to exit i3? This will end your X session.' -b 'Yes, exit i3' 'i3-msg exit'";
+
+        # Режим изменения размера
+        "Mod4+r" = "mode \"resize\"";
+        "Mod4+s" = "exec shutter -f";
+        "Mod4+z" = "split toggle";
+      };
+
+      # ── Режимы ──────────────────────────────────────────────────────────
+      modes = {
+        resize = {
+          Left = "resize shrink width 1 px or 1 ppt";
+          Down = "resize grow height 1 px or 1 ppt";
+          Up = "resize shrink height 1 px or 1 ppt";
+          Right = "resize grow width 1 px or 1 ppt";
+          Return = "mode default";
+          Escape = "mode default";
+        };
+      };
+
+      # ── Автозапуск ──────────────────────────────────────────────────────
+      startup = [
+        { command = "compton -i0.9"; always = false; }
+        { command = "feh --bg-center -. /home/sergey/.config/i3/nixos-wp2.png"; always = false; }
+        { command = "xrandr --output HDMI-1 --left-of eDP-1"; always = false; }
+        { command = "nm-applet"; always = false; }
+        { command = "blueman-applet"; always = false; }
+        { command = "xfce4-power-manager"; always = false; }
+        { command = "autotiling --splitratio 1.61"; always = true; }
+        { command = "emacs --daemon"; always = false; }
+      ];
+
+      # ── Дополнительные команды, не выражаемые через структурированную конфигурацию ──
+      extraConfig = ''
+      popup_during_fullscreen smart
+
+      # Сохранение и восстановление раскладки для каждого окна
+      for_window [class=".*"] exec "setxkbmap -layout $(setxkbmap -query | grep layout | awk '{print $2}')"
+
+      # Переключение раскладки (пример)
+      exec_always --no-startup-id setxkbmap -option grp:alt_shift_toggle -layout us,ru
+    '';
     };
   };
   

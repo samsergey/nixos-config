@@ -33,12 +33,12 @@ let
     i3-battery-popup
   ];
 
-  i3ConfigBase = builtins.readFile ./configs/i3/config;
+  # i3ConfigBase = builtins.readFile ./configs/i3/config;
 
-  i3ConfigLaptopExtra = ''
-    # Предупреждение о разряженной батарее
-    exec --no-startup-id i3-battery-popup
-  '';
+  # i3ConfigLaptopExtra = ''
+  #   # Предупреждение о разряженной батарее
+  #   exec --no-startup-id i3-battery-popup
+  # '';
 
   preprint = pkgs.callPackage ./modules/preprint { };
   
@@ -193,10 +193,10 @@ in
     
   };
   
-  xdg.configFile."i3/config".text =
-    if isLaptop
-    then lib.concatStringsSep "\n" [ i3ConfigBase i3ConfigLaptopExtra ]
-    else i3ConfigBase;
+  # xdg.configFile."i3/config".text =
+  #   if isLaptop
+  #   then lib.concatStringsSep "\n" [ i3ConfigBase i3ConfigLaptopExtra ]
+  #   else i3ConfigBase;
 
   home.sessionVariables = {
     ICC = "$HOME/nixos-config/home/modules/preprint/icc";
