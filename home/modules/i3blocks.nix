@@ -17,11 +17,11 @@
         };
         
         title = {
-          min_width=100;
-          align = "left";
+          min_width = 100;
+          align = "center";
           command = "xtitle";
           interval = 1;
-          color = "#ff8844";
+          color =  "#696969" # "#ff8844";
         };
         
         separator = { };
