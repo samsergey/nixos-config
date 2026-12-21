@@ -199,7 +199,7 @@
       nixos-build = "sudo nixos-rebuild build --flake .#tuxedo";
       nixos-test = "sudo nixos-rebuild test --flake .#tuxedo";
       restic-update-home = "sudo restic -r $RESTIC_REPO backup /home/sergey --tag updated";
-      restic-snapshots = "set -l restic_bin (command -s restic); sudo \"$restic_bin\" -r \"$RESTIC_REPO\" snapshots";
+      restic-snapshots = "sudo restic -r $RESTIC_REPO snapshots";
     };
   };
   
