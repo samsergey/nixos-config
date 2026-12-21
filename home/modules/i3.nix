@@ -230,17 +230,17 @@
     bars = {
       top = {
         # Имя бара произвольно, оно определяет имя файла в ~/.config/i3blocks/
-        # main = {
-        #   # Глобальные настройки (соответствуют верхнему уровню вашего исходного файла)
-        #   markup = "pango";
-        #   full_text = "";
-        #   align = "center";
-        #   color = "#bada55";
-        #   separator_block_width = 5;
-        # };
+        main = {
+          markup = "pango";
+          full_text = "";
+          align = "center";
+          color = "#bada55";
+          separator=false;
+          separator_block_width = 5;
+        };
         
-        title = {
-#          min_width = 400;
+        title = lib.hm.dag.entryAfter [ "main" ] {
+          min_width = 400;
           align = "center";
           command = "xtitle";
           interval = 1;
