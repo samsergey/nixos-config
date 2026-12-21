@@ -10,7 +10,7 @@
 { config, pkgs, ... }:
 
 let
-  RESTIC_REPO = "/run/media/sergey/TOSHIBA EXT/restic-tuxedo"
+  RESTIC_REPO = "/run/media/sergey/TOSHIBA EXT/restic-tuxedo";
 in 
 {
   # ── Импорты ───────────────────────────────────────────────────────────────
