@@ -21,7 +21,7 @@
           align = "center";
           command = "xtitle";
           interval = 1;
-          color =  "#696969" # "#ff8844";
+          color =  "#696969"; # "#ff8844";
         };
         
         separator = { };
