@@ -75,7 +75,7 @@ in
   services = {
     network-manager-applet.enable = false;
     blueman-applet.enable = false;
-  }
+  };
   
   # ── Пользовательские пакеты ───────────────────────────────────────────────
   # Устанавливаются в профиль пользователя sergey (не видны root и другим).
