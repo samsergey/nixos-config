@@ -247,21 +247,28 @@
           color = "#ff8844";
         };
         
-        separator = lib.hm.dag.entryAfter [ "title" ] { };
+        separator1 = lib.hm.dag.entryAfter [ "title" ] {
+          separator=false;
+          separator_block_width = 5;
+        };
         
-        date = lib.hm.dag.entryAfter [ "separator" ] {
+        date = lib.hm.dag.entryAfter [ "separator1" ] {
           command = "echo \"$(date +'%a %d %b')\"";
           interval = 1;
           color = "#5566aa";
         };
+
+        separator2 = lib.hm.dag.entryAfter [ "date" ] { };
         
-        time = lib.hm.dag.entryAfter [ "date" ] {
+        time = lib.hm.dag.entryAfter [ "separator2" ] {
           command = "echo \"$(date +'%H:%M')\"";
           interval = 1;
           color = "#33aa44";
         };
+
+        separator3 = lib.hm.dag.entryAfter [ "time" ] { };
         
-        battery = lib.hm.dag.entryAfter [ "time" ] {
+        battery = lib.hm.dag.entryAfter [ "separator3" ] {
           command = "echo \"$(acpi -b | grep -E -o '[0-9][0-9]?[0-9]?%')\"";
           label = "⚡";
           interval = 30;
