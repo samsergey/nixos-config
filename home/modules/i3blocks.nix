@@ -13,11 +13,11 @@
           full_text = "";
           align = "left";
           color = "#bada55";
-          #        separator = false;
           separator_block_width = 5;
         };
         
         title = {
+          min_width=100
           align = "left";
           command = "xtitle";
           interval = 1;
