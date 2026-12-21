@@ -21,8 +21,8 @@
           interval = 1;
           color = "#ff8844";
         };
-        р
-          separator = { };
+        
+        separator = { };
 
         date = {
           command = "echo \"$(date +'%a %d %b')\"";
