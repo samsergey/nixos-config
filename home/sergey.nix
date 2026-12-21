@@ -52,7 +52,7 @@ in
     ./modules/haskell.nix    # Пакеты Haskell (ghc, cabal, stack, HLS и т.д.)
     ./modules/latex.nix      # TeX Live и шрифты для LaTeX
     ./modules/mime.nix       # MIME-ассоциации (какие приложения открывают файлы)
-    ./modules/i3.nix       # MIME-ассоциации (какие приложения открывают файлы)
+    ./modules/i3.nix       # Конфигурация оконного менеджера
   ];
 
   # Версия состояния Home Manager.
@@ -176,7 +176,7 @@ in
   home.file = {
     # Конфигурация i3wm
     #    ".config/i3/config".source = ./configs/i3/config;
-    ".config/i3/nixos-wp2.png".source = ./configs/i3/nixos-wp2.png;
+    # ".config/i3/nixos-wp2.png".source = ./configs/i3/nixos-wp2.png;
     # ".config/i3blocks/conf".source = ./configs/i3blocks/conf;
     # ".config/i3status/conf".source = ./configs/i3status/conf;
 

@@ -203,7 +203,8 @@
       # ── Автозапуск ──────────────────────────────────────────────────────
       startup = [
         { command = "compton -i0.9"; always = false; }
-        { command = "feh --bg-center -. /home/sergey/.config/i3/nixos-wp2.png"; always = false; }
+        { command = "feh --bg-center -. /home/sergey/nixos-config/home/modules/i3/nixos-wp2.png";
+          always = false; }
         { command = "xrandr --output HDMI-1 --left-of eDP-1"; always = false; }
         { command = "nm-applet"; always = false; }
         { command = "blueman-applet"; always = false; }
@@ -268,41 +269,41 @@
     };
   };
 
-  programs.i3status = {
-    enable = true;
+  # programs.i3status = {
+  #   enable = true;
 
-    general = {
-      output_format = "i3bar";
-      separator = " ";
-      colors = true;
-      interval = 1;
-    };
+  #   general = {
+  #     output_format = "i3bar";
+  #     separator = " ";
+  #     colors = true;
+  #     interval = 1;
+  #   };
 
-    modules = {
-      "wireless wlan0" = {
-        position = 1;
-        settings = {
-          format_up = "W: (%quality at %essid) %ip";
-          format_down = "W: down";
-        };
-      };
+  #   modules = {
+  #     "wireless wlan0" = {
+  #       position = 1;
+  #       settings = {
+  #         format_up = "W: (%quality at %essid) %ip";
+  #         format_down = "W: down";
+  #       };
+  #     };
 
-      "time" = {
-        position = 2;
-        settings = {
-          format = "  %d.%m.%y  %H:%M";
-        };
-      };
+  #     "time" = {
+  #       position = 2;
+  #       settings = {
+  #         format = "  %d.%m.%y  %H:%M";
+  #       };
+  #     };
 
-      "volume master" = {
-        position = 1;
-        settings = {
-          device = "pulse:1";
-          format = "♪ %volume";
-          format_muted = "♪ muted (%volume)";
-        };
-      };
-    };
-  };
+  #     "volume master" = {
+  #       position = 1;
+  #       settings = {
+  #         device = "pulse:1";
+  #         format = "♪ %volume";
+  #         format_muted = "♪ muted (%volume)";
+  #       };
+  #     };
+  #   };
+  # };
 }
 
