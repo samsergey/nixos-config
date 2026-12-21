@@ -1,7 +1,7 @@
 { ... }:
 
 {
-  program.fish = {
+  programs.fish = {
     enable = true;
 
     shellAliases = {
@@ -10,8 +10,8 @@
       llama-status = "systemctl status llama-cpp --no-pager";
     };
     
-    functions."fish_prompt" ={
-      body = ''test $SSH_TTY
+    functions = {
+      fish_prompt = ''test $SSH_TTY
     and printf (set_color red)$USER(set_color brwhite)'@'(set_color yellow)(prompt_hostname)' '
     test "$USER" = 'root'
     and echo (set_color red)"#"
