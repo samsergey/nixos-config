@@ -10,7 +10,7 @@
         # Глобальные настройки (соответствуют верхнему уровню вашего исходного файла)
         markup = "pango";
         full_text = "";
-        align = "center";
+ #       align = "center";
         color = "#bada55";
 #        separator = false;
         separator_block_width = 5;
