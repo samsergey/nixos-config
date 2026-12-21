@@ -72,6 +72,15 @@
           format = "  %d.%m.%y  %H:%M";
         };
       };
+
+      "volume master" = {
+        position = 1;
+        settings = {
+          device = "pulse:1";
+          format = "♪ %volume";
+          format_muted = "♪ muted (%volume)";
+        };
+      };
     };
   };
 }
