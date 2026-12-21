@@ -232,7 +232,7 @@ bar {
         urgent_workspace   #2f343a #900000 #ffffff
     }
   
-	status_command i3blocks -c ~/.config/i3blocks/conf
+	status_command i3blocks -c ~/.config/i3blocks/top
 	tray_output primary
 	i3bar_command i3bar --transparency
 	#mode hide
