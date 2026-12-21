@@ -129,7 +129,7 @@
         ipv4 = {
           method = "auto";
         };
-      }; 
+      };
       
       environmentFiles = [ "/etc/nixos/secrets/wifi.env" ];
 

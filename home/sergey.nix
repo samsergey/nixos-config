@@ -158,8 +158,9 @@ in
     yandex-disk                  # Клиент синхронизации Облака Яндекса
     zoom-us                      # Клиент для видеоконференций Zoom
 
-    # ── LLN ──
-
+    # ── LLM ──
+    llama-cpp
+    
     
   ] ++ (if isLaptop then tuxedo-programs else minipc-programs);
 
