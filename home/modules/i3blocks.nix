@@ -12,7 +12,7 @@
           markup = "pango";
           full_text = "";
           align = "left";
-          color = "#bada55";
+          color = "#696969"; #"#bada55";
           separator_block_width = 5;
         };
         
