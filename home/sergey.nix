@@ -93,7 +93,6 @@ in
     #i3blocks                     # Настраиваемая статус-бар панель для i3
     lxappearance                 # Настройка тем оформления GTK, значков и шрифтов
     lxqt.lxqt-policykit          # Агент аутентификации Polkit для графических сессий
-#    rofi                         # Альтернативное графическое меню запуска приложений
     xkill                        # Принудительное закрытие окон мышкой
     xlayoutdisplay               # Управление конфигурацией мониторов
     xtitle
@@ -188,11 +187,19 @@ in
   # lock-screen-suspend-hibernate = false: xfce4-power-manager не пытается
   #   блокировать экран при suspend/hibernate (устраняет предупреждение
   #   «Ни один из инструментов блокировки экрана не был запущен»).
-  xfconf.settings.xfce4-power-manager = {
-    "xfce4-power-manager/logind-handle-lid-switch" = true;
-    "xfce4-power-manager/lock-screen-suspend-hibernate" = false;
-  };
+  xfconf.settings = {
+    xfce4-power-manager = {
+      "xfce4-power-manager/logind-handle-lid-switch" = true;
+      "xfce4-power-manager/lock-screen-suspend-hibernate" = false;
+    };
 
+    xsettings = {
+      "Net/ThemeName" = "Adwaita-dark";
+      "Net/IconThemeName" = "elementary-Xfce-dark";
+      "Gtk/CursorThemeName" = "Paper";
+    };
+  };
+  
   nix = {
     settings.experimental-features = [ "nix-command" "flakes" ];
   };
