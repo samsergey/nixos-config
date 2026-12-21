@@ -182,10 +182,10 @@ in
 
     # Конфигурация Fish и терминала
     # ".config/fish/config.fish".source = ./configs/fish/config.fish;
-    ".config/fish/conf.d/fish_frozen_key_bindings.fish".source = ./configs/fish/conf.d/fish_frozen_key_bindings.fish;
-    ".config/fish/conf.d/fish_frozen_theme.fish".source = ./configs/fish/conf.d/fish_frozen_theme.fish;
-    ".config/fish/functions/fish_prompt.fish".source = ./configs/fish/functions/fish_prompt.fish;
-    ".config/fish/functions/fish_prompt_original.fish".source = ./configs/fish/functions/fish_prompt_original.fish;
+    # ".config/fish/conf.d/fish_frozen_key_bindings.fish".source = ./configs/fish/conf.d/fish_frozen_key_bindings.fish;
+    # ".config/fish/conf.d/fish_frozen_theme.fish".source = ./configs/fish/conf.d/fish_frozen_theme.fish;
+    # ".config/fish/functions/fish_prompt.fish".source = ./configs/fish/functions/fish_prompt.fish;
+    # ".config/fish/functions/fish_prompt_original.fish".source = ./configs/fish/functions/fish_prompt_original.fish;
     ".config/lxterminal/lxterminal.conf".source = ./configs/lxterminal/lxterminal.conf;
 
     # Конфигурация Emacs
