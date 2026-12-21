@@ -17,7 +17,7 @@
         };
         
         title = {
-          min_width=100
+          min_width=100;
           align = "left";
           command = "xtitle";
           interval = 1;
