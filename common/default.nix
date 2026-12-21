@@ -250,6 +250,8 @@ CreateIPPPrinterQueues All
     shell = "/run/current-system/sw/bin/fish";
   };
 
+  home-manager.backupFileExtension = "hmbck";
+  
   # ── Версия состояния ──────────────────────────────────────────────────────
   # НЕ менять: определяет совместимость с данными, созданными при первой установке.
   system.stateVersion = "21.11";
