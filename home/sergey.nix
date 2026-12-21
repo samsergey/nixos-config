@@ -33,13 +33,6 @@ let
     i3-battery-popup
   ];
 
-  # i3ConfigBase = builtins.readFile ./configs/i3/config;
-
-  # i3ConfigLaptopExtra = ''
-  #   # Предупреждение о разряженной батарее
-  #   exec --no-startup-id i3-battery-popup
-  # '';
-
   preprint = pkgs.callPackage ./modules/preprint { };
   
   minipc-programs = [];
@@ -70,6 +63,14 @@ in
     };
     
     feh = {
+      enable = true;
+    };
+
+    libreoffice = {
+      enable = true;
+    };
+
+    evince = {
       enable = true;
     };
   };
@@ -118,7 +119,7 @@ in
     # ── Работа с текстом и документами ──
     evince                       # Просмотрщик документов PDF, PostScript и др.
     qpdf                         # Обработка PDF в CLI
-    libreoffice                  # Полноценный офисный пакет (документы, таблицы)
+#    libreoffice                  # Полноценный офисный пакет (документы, таблицы)
     hunspell                     # Проверка орфографии
     hunspellDicts.ru-ru          # Русский словарь Hunspell
     hunspellDicts.en-us          # Английский словарь Hunspell
@@ -166,18 +167,6 @@ in
 
   # ── Конфигурационные файлы ─────────────────────────────────────────────
   home.file = {
-    # Конфигурация i3wm
-    #    ".config/i3/config".source = ./configs/i3/config;
-    # ".config/i3/nixos-wp2.png".source = ./configs/i3/nixos-wp2.png;
-    # ".config/i3blocks/conf".source = ./configs/i3blocks/conf;
-    # ".config/i3status/conf".source = ./configs/i3status/conf;
-
-    # Конфигурация Fish и терминала
-    # ".config/fish/config.fish".source = ./configs/fish/config.fish;
-    # ".config/fish/conf.d/fish_frozen_key_bindings.fish".source = ./configs/fish/conf.d/fish_frozen_key_bindings.fish;
-    # ".config/fish/conf.d/fish_frozen_theme.fish".source = ./configs/fish/conf.d/fish_frozen_theme.fish;
-    # ".config/fish/functions/fish_prompt.fish".source = ./configs/fish/functions/fish_prompt.fish;
-    # ".config/fish/functions/fish_prompt_original.fish".source = ./configs/fish/functions/fish_prompt_original.fish;
     ".config/lxterminal/lxterminal.conf".source = ./configs/lxterminal/lxterminal.conf;
 
     # Конфигурация Emacs
@@ -185,11 +174,6 @@ in
     
   };
   
-  # xdg.configFile."i3/config".text =
-  #   if isLaptop
-  #   then lib.concatStringsSep "\n" [ i3ConfigBase i3ConfigLaptopExtra ]
-  #   else i3ConfigBase;
-
   home.sessionVariables = {
     ICC = "$HOME/nixos-config/home/modules/preprint/icc";
   };

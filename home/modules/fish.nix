@@ -2,7 +2,6 @@
 
 {
   programs.fish = {
-    enable = true;
 
     shellAliases = {
       llama-start  = "sudo systemctl start llama-cpp";
