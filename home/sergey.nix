@@ -202,12 +202,16 @@ in
 
   gtk = {
     enable = true;
+
     theme = {
       name = "Adwaita-dark";
     };
+    
     iconTheme = {
       name = "elementary-Xfce-dark";
     };
+    
+    gtk4.theme = null;
   };
   
   nix = {
