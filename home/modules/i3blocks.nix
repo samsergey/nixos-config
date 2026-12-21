@@ -11,14 +11,14 @@
           # Глобальные настройки (соответствуют верхнему уровню вашего исходного файла)
           markup = "pango";
           full_text = "";
-          align = "center";
+          align = "left";
           color = "#bada55";
           #        separator = false;
           separator_block_width = 5;
         };
         
         title = {
-          align = "center";
+          align = "left";
           command = "xtitle";
           interval = 1;
           color = "#ff8844";
