@@ -175,7 +175,7 @@ in
   # ── Конфигурационные файлы ─────────────────────────────────────────────
   home.file = {
     # Конфигурация i3wm
-    ".config/i3/config".source = ./configs/i3/config;
+    #    ".config/i3/config".source = ./configs/i3/config;
     ".config/i3/nixos-wp2.png".source = ./configs/i3/nixos-wp2.png;
     # ".config/i3blocks/conf".source = ./configs/i3blocks/conf;
     # ".config/i3status/conf".source = ./configs/i3status/conf;
