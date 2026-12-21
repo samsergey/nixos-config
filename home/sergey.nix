@@ -199,6 +199,16 @@ in
       "Gtk/CursorThemeName" = "Paper";
     };
   };
+
+  gtk = {
+    enable = true;
+    theme = {
+      name = "Adwaita-dark";
+    };
+    iconTheme = {
+      name = "elementary-Xfce-dark";
+    };
+  };
   
   nix = {
     settings.experimental-features = [ "nix-command" "flakes" ];
