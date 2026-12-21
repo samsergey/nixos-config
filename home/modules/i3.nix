@@ -239,7 +239,7 @@
           separator_block_width = 5;
         };
         
-        title = {
+        title = lib.hm.dag.entryAfter [ "main" ] {
           min_width = 100;
           align = "center";
           command = "xtitle";
@@ -247,21 +247,21 @@
           color = "#ff8844";
         };
         
-        separator = { };
+        separator = lib.hm.dag.entryAfter [ "title" ] { };
         
-        date = {
+        date = lib.hm.dag.entryAfter [ "separator" ] {
           command = "echo \"$(date +'%a %d %b')\"";
           interval = 1;
           color = "#5566aa";
         };
         
-        time = {
+        time = lib.hm.dag.entryAfter [ "date" ] {
           command = "echo \"$(date +'%H:%M')\"";
           interval = 1;
           color = "#33aa44";
         };
         
-        battery = {
+        battery = lib.hm.dag.entryAfter [ "time" ] {
           command = "echo \"$(acpi -b | grep -E -o '[0-9][0-9]?[0-9]?%')\"";
           label = "⚡";
           interval = 30;
