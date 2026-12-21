@@ -72,8 +72,10 @@ in
     };
   };
 
-  services.network-manager-applet.enable = true;
-  services.blueman-applet.enable = true;
+  services = {
+    network-manager-applet.enable = false;
+    blueman-applet.enable = false;
+  }
   
   # ── Пользовательские пакеты ───────────────────────────────────────────────
   # Устанавливаются в профиль пользователя sergey (не видны root и другим).
@@ -86,8 +88,9 @@ in
     xarchiver                    # Графический интерфейс для работы с архивами
 
     # ── Сеть и Wi-Fi ──
-    # networkmanagerapplet         # Индикатор сети в трее (nm-applet)
+    networkmanagerapplet         # Индикатор сети в трее (nm-applet)
     wpa_supplicant_gui           # Графический интерфейс для управления Wi-Fi
+    blueman-applet
 
     # ── Окружение i3 WM и X11 ──
     automirror                   # Автоматическая настройка зеркал (опционально)

@@ -202,6 +202,8 @@
 
       # ── Автозапуск ──────────────────────────────────────────────────────
       startup = [
+        { command = "nm-applet"; always = false; }
+        { command = "blueman-applet"; always = false; }
         { command = "compton -i0.9"; always = false; }
         { command = "feh --bg-center -. /home/sergey/nixos-config/home/modules/i3/nixos-wp2.png";
           always = false; }
