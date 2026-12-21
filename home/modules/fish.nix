@@ -10,7 +10,7 @@
     };
     
     functions = {
-      fish_prompt = ''echo
+      "fish_prompt".body = ''echo
     test $SSH_TTY
     and printf (set_color red)$USER(set_color brwhite)'@'(set_color yellow)(prompt_hostname)' '
     test "$USER" = 'root'
