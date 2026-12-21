@@ -184,7 +184,7 @@
     };
   };
 
-  environment.variables = {
+  environment.sessionVariables = {
     RESTIC_REPO = "/run/media/sergey/TOSHIBA EXT/restic-tuxedo";
   };
   
