@@ -240,7 +240,7 @@
         };
         
         title = lib.hm.dag.entryAfter [ "main" ] {
-          min_width = 100;
+          min_width = 400;
           align = "center";
           command = "xtitle";
           interval = 1;
