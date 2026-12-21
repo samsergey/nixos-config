@@ -12,7 +12,7 @@
           markup = "pango";
           full_text = "";
           align = "left";
-          color = "#696969"; #"#bada55";
+          color = "#bada55";
           separator_block_width = 5;
         };
         
@@ -21,7 +21,7 @@
           align = "center";
           command = "xtitle";
           interval = 1;
-          color =  "#696969"; # "#ff8844";
+          color = "#ff8844";
         };
         
         separator = { };
@@ -42,6 +42,34 @@
           command = "echo \"$(acpi -b | grep -E -o '[0-9][0-9]?[0-9]?%')\"";
           label = "⚡";
           interval = 30;
+        };
+      };
+    };
+  };
+
+  programs.i3status = {
+    enable = true;
+
+    general = {
+      output_format = "i3bar";
+      separator = " ";
+      colors = true;
+      interval = 1;
+    };
+
+    modules = {
+      "wireless wlan0" = {
+        position = 1;
+        settings = {
+          format_up = "W: (%quality at %essid) %ip";
+          format_down = "W: down";
+        };
+      };
+
+      "time" = {
+        position = 2;
+        settings = {
+          format = "  %d.%m.%y  %H:%M";
         };
       };
     };
