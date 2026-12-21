@@ -212,9 +212,9 @@
         { command = "autotiling --splitratio 1.61"; always = true; }
         { command = "emacs --daemon"; always = false; }
       ];
-
-      # ── Дополнительные команды, не выражаемые через структурированную конфигурацию ──
-      extraConfig = ''
+    };
+    # ── Дополнительные команды, не выражаемые через структурированную конфигурацию ──
+    extraConfig = ''
       popup_during_fullscreen smart
 
       # Сохранение и восстановление раскладки для каждого окна
@@ -223,7 +223,6 @@
       # Переключение раскладки (пример)
       exec_always --no-startup-id setxkbmap -option grp:alt_shift_toggle -layout us,ru
     '';
-    };
   };
   
   programs.i3blocks = {
