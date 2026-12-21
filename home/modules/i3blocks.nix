@@ -1,4 +1,4 @@
-{ ... }:
+{ pkgs, ... }:
 
 {
   xsession.windowManager.i3 = {
@@ -7,7 +7,7 @@
       bars = [
         {
           position = "top";
-          statusCommand = "${pkgs.i3blocks}/bin/i3blocks -c ~/.config/i3blocks/config";
+          statusCommand = "${pkgs.i3blocks}/bin/i3blocks -c ~/.config/i3blocks/conf";
           # или используйте i3status:
           # statusCommand = "${pkgs.i3status}/bin/i3status -c ~/.config/i3status/config";
         }
