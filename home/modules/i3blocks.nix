@@ -18,7 +18,7 @@
         };
         
         title = {
-          align = "left";
+          align = "center";
           command = "xtitle";
           interval = 1;
           color = "#ff8844";
