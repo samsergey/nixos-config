@@ -100,33 +100,87 @@
   # Декларативное описание профилей подключения.
   # NetworkManager включён в common/default.nix, здесь — только конкретные
   # профили для этой машины.
-  networking.networkmanager.ensureProfiles.profiles = {
-    # Проводное соединение со статическим IP.
-    "wired-static" = {
-      connection = {
-        id = "wired-static";
-        type = "ethernet";
-        interface-name = "eno1";       # имя проводного интерфейса
+  networking.networkmanager.ensureProfiles = {
+    profiles = {
+      # Проводное соединение со статическим IP.
+      "wired-static" = {
+        connection = {
+          id = "wired-static";
+          type = "ethernet";
+          interface-name = "eno1";       # имя проводного интерфейса
+        };
+        ipv4 = {
+          method = "manual";
+          address1 = "10.5.0.206/24,10.5.0.1";  # IP/префикс,шлюз
+          dns = "1.1.1.1;8.8.8.8;";             # DNS-серверы (через точку с запятой)
+        };
+        ipv6 = {
+          method = "disabled";
+        };
       };
-      ipv4 = {
-        method = "manual";
-        address1 = "10.5.0.206/24,10.5.0.1";  # IP/префикс,шлюз
-        dns = "1.1.1.1;8.8.8.8;";             # DNS-серверы (через точку с запятой)
-      };
-      ipv6 = {
-        method = "disabled";
-      };
-    };
+      
+      # Беспроводное соединение по DHCP.
+      "wifi-dhcp" = {
+        connection = {
+          id = "wifi-dhcp";
+          type = "wifi";
+          interface-name = "wlp1s0";     # имя Wi-Fi интерфейса
+        };
+        ipv4 = {
+          method = "auto";
+        };
+      }; 
+      
+      environmentFiles = [ "/etc/nixos/secrets/wifi.env" ];
 
-    # Беспроводное соединение по DHCP.
-    "wifi-dhcp" = {
-      connection = {
-        id = "wifi-dhcp";
-        type = "wifi";
-        interface-name = "wlp1s0";     # имя Wi-Fi интерфейса
-      };
-      ipv4 = {
-        method = "auto";
+      profiles = {
+        "Redmi Note 12S" = {
+          connection = { id = "Redmi Note 12S"; type = "wifi"; };
+          wifi = { mode = "infrastructure"; ssid = "Redmi Note 12S"; };
+          wifi-security = { key-mgmt = "wpa-psk"; psk = "$PSK_REDMI"; };
+          ipv4.method = "auto";
+          ipv6.method = "auto";
+        };
+
+        "Oecumene" = {
+          connection = { id = "Oecumene"; type = "wifi"; };
+          wifi = { mode = "infrastructure"; ssid = "Oecumene"; };
+          wifi-security = { key-mgmt = "wpa-psk"; psk = "$PSK_OECUMENE"; };
+          ipv4.method = "auto";
+          ipv6.method = "auto";
+        };
+
+        "DIR-620 1" = {
+          connection = { id = "DIR-620 1"; type = "wifi"; };
+          wifi = { mode = "infrastructure"; ssid = "DIR-620 1"; };
+          wifi-security = { key-mgmt = "wpa-psk"; psk = "$PSK_DIR620"; };
+          ipv4.method = "auto";
+          ipv6.method = "auto";
+        };
+
+        "AntiRetreat_Smart" = {
+          connection = { id = "AntiRetreat_Smart"; type = "wifi"; };
+          wifi = { mode = "infrastructure"; ssid = "AntiRetreat_Smart"; };
+          wifi-security = { key-mgmt = "wpa-psk"; psk = "$PSK_ANTIRETREAT"; };
+          ipv4.method = "auto";
+          ipv6.method = "auto";
+        };
+
+        "Vulcanarium_cafe" = {
+          connection = { id = "Vulcanarium_cafe"; type = "wifi"; };
+          wifi = { mode = "infrastructure"; ssid = "Vulcanarium_cafe"; };
+          wifi-security = { key-mgmt = "wpa-psk"; psk = "$PSK_VULCANARIUM"; };
+          ipv4.method = "auto";
+          ipv6.method = "auto";
+        };
+
+        "Vulkan41" = {
+          connection = { id = "Vulkan41"; type = "wifi"; };
+          wifi = { mode = "infrastructure"; ssid = "Vulkan41"; };
+          wifi-security = { key-mgmt = "wpa-psk"; psk = "$PSK_VULKAN41"; };
+          ipv4.method = "auto";
+          ipv6.method = "auto";
+        };
       };
     };
   };
