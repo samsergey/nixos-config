@@ -12,7 +12,7 @@
         full_text = "";
         align = "center";
         color = "#bada55";
-        separator = false;
+#        separator = false;
         separator_block_width = 5;
 
         title = {
