@@ -187,12 +187,7 @@ in
     };
   };
   
-  programs.fish= {
-
-    shellInit = ''
-    set -gx $RESTIC_REPO "/run/media/sergey/TOSHIBA EXT/restic-tuxedo"
-  '';
-    
+  programs.fish= {    
     shellAliases = {
       nixos-switch = "sudo nixos-rebuild switch --flake .#tuxedo";
       nixos-build = "sudo nixos-rebuild build --flake .#tuxedo";
@@ -201,5 +196,4 @@ in
       restic-snapshots = "sudo restic -r ${RESTIC_REPO} snapshots";
     };
   };
-  
 }
