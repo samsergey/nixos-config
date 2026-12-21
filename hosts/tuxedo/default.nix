@@ -192,8 +192,9 @@ in
       nixos-switch = "sudo nixos-rebuild switch --flake .#tuxedo";
       nixos-build = "sudo nixos-rebuild build --flake .#tuxedo";
       nixos-test = "sudo nixos-rebuild test --flake .#tuxedo";
-      restic-update-home = "sudo restic -r \"${RESTIC_REPO}\" backup /home/sergey --tag updated";
+      restic-home-update = "sudo restic -r \"${RESTIC_REPO}\" backup /home/sergey --tag updated";
       restic-snapshots = "sudo restic -r \"${RESTIC_REPO}\" snapshots";
+      restic-home = "sudo restic -r \"${RESTIC_REPO}\"";
     };
   };
 }
