@@ -68,7 +68,6 @@
           statusCommand = "${pkgs.i3blocks}/bin/i3blocks -c ~/.config/i3blocks/top";
           trayOutput = "primary";
           # i3barCommand = "i3bar --transparency";
-          modifier = "Mod4";
           fonts = {
             names = [ "SFNS Display" "FontAwesome" ];
             size = 14.0;
