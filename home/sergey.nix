@@ -71,6 +71,9 @@ in
       theme = "fancy";
     };
   };
+
+  services.network-manager-applet.enable = true;
+  services.blueman-applet.enable = true;g
   
   # ── Пользовательские пакеты ───────────────────────────────────────────────
   # Устанавливаются в профиль пользователя sergey (не видны root и другим).
@@ -83,7 +86,7 @@ in
     xarchiver                    # Графический интерфейс для работы с архивами
 
     # ── Сеть и Wi-Fi ──
-    networkmanagerapplet         # Индикатор сети в трее (nm-applet)
+    # networkmanagerapplet         # Индикатор сети в трее (nm-applet)
     wpa_supplicant_gui           # Графический интерфейс для управления Wi-Fi
 
     # ── Окружение i3 WM и X11 ──
@@ -91,7 +94,7 @@ in
     autotiling                   # Автоматическое чередование окон в i3
     dmenu                        # Динамическое меню/запускальщик для i3
     #i3blocks                     # Настраиваемая статус-бар панель для i3
-    lxappearance                 # Настройка тем оформления GTK, значков и шрифтов
+    # lxappearance                 # Настройка тем оформления GTK, значков и шрифтов
     lxqt.lxqt-policykit          # Агент аутентификации Polkit для графических сессий
     xkill                        # Принудительное закрытие окон мышкой
     xlayoutdisplay               # Управление конфигурацией мониторов
