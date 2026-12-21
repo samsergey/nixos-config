@@ -101,6 +101,9 @@
   # NetworkManager включён в common/default.nix, здесь — только конкретные
   # профили для этой машины.
   networking.networkmanager.ensureProfiles = {
+    
+    environmentFiles = [ "/etc/nixos/secrets/wifi.env" ];
+
     profiles = {
       # Проводное соединение со статическим IP.
       "wired-static" = {
@@ -131,56 +134,52 @@
         };
       };
       
-      environmentFiles = [ "/etc/nixos/secrets/wifi.env" ];
-
-      profiles = {
-        "Redmi Note 12S" = {
-          connection = { id = "Redmi Note 12S"; type = "wifi"; };
-          wifi = { mode = "infrastructure"; ssid = "Redmi Note 12S"; };
-          wifi-security = { key-mgmt = "wpa-psk"; psk = "$PSK_REDMI"; };
-          ipv4.method = "auto";
-          ipv6.method = "auto";
-        };
-
-        "Oecumene" = {
-          connection = { id = "Oecumene"; type = "wifi"; };
-          wifi = { mode = "infrastructure"; ssid = "Oecumene"; };
-          wifi-security = { key-mgmt = "wpa-psk"; psk = "$PSK_OECUMENE"; };
-          ipv4.method = "auto";
-          ipv6.method = "auto";
-        };
-
-        "DIR-620 1" = {
-          connection = { id = "DIR-620 1"; type = "wifi"; };
-          wifi = { mode = "infrastructure"; ssid = "DIR-620 1"; };
-          wifi-security = { key-mgmt = "wpa-psk"; psk = "$PSK_DIR620"; };
-          ipv4.method = "auto";
-          ipv6.method = "auto";
-        };
-
-        "AntiRetreat_Smart" = {
-          connection = { id = "AntiRetreat_Smart"; type = "wifi"; };
-          wifi = { mode = "infrastructure"; ssid = "AntiRetreat_Smart"; };
-          wifi-security = { key-mgmt = "wpa-psk"; psk = "$PSK_ANTIRETREAT"; };
-          ipv4.method = "auto";
-          ipv6.method = "auto";
-        };
-
-        "Vulcanarium_cafe" = {
-          connection = { id = "Vulcanarium_cafe"; type = "wifi"; };
-          wifi = { mode = "infrastructure"; ssid = "Vulcanarium_cafe"; };
-          wifi-security = { key-mgmt = "wpa-psk"; psk = "$PSK_VULCANARIUM"; };
-          ipv4.method = "auto";
-          ipv6.method = "auto";
-        };
-
-        "Vulkan41" = {
-          connection = { id = "Vulkan41"; type = "wifi"; };
-          wifi = { mode = "infrastructure"; ssid = "Vulkan41"; };
-          wifi-security = { key-mgmt = "wpa-psk"; psk = "$PSK_VULKAN41"; };
-          ipv4.method = "auto";
-          ipv6.method = "auto";
-        };
+      "Redmi Note 12S" = {
+        connection = { id = "Redmi Note 12S"; type = "wifi"; };
+        wifi = { mode = "infrastructure"; ssid = "Redmi Note 12S"; };
+        wifi-security = { key-mgmt = "wpa-psk"; psk = "$PSK_REDMI"; };
+        ipv4.method = "auto";
+        ipv6.method = "auto";
+      };
+      
+      "Oecumene" = {
+        connection = { id = "Oecumene"; type = "wifi"; };
+        wifi = { mode = "infrastructure"; ssid = "Oecumene"; };
+        wifi-security = { key-mgmt = "wpa-psk"; psk = "$PSK_OECUMENE"; };
+        ipv4.method = "auto";
+        ipv6.method = "auto";
+      };
+      
+      "DIR-620 1" = {
+        connection = { id = "DIR-620 1"; type = "wifi"; };
+        wifi = { mode = "infrastructure"; ssid = "DIR-620 1"; };
+        wifi-security = { key-mgmt = "wpa-psk"; psk = "$PSK_DIR620"; };
+        ipv4.method = "auto";
+        ipv6.method = "auto";
+      };
+      
+      "AntiRetreat_Smart" = {
+        connection = { id = "AntiRetreat_Smart"; type = "wifi"; };
+        wifi = { mode = "infrastructure"; ssid = "AntiRetreat_Smart"; };
+        wifi-security = { key-mgmt = "wpa-psk"; psk = "$PSK_ANTIRETREAT"; };
+        ipv4.method = "auto";
+        ipv6.method = "auto";
+      };
+      
+      "Vulcanarium_cafe" = {
+        connection = { id = "Vulcanarium_cafe"; type = "wifi"; };
+        wifi = { mode = "infrastructure"; ssid = "Vulcanarium_cafe"; };
+        wifi-security = { key-mgmt = "wpa-psk"; psk = "$PSK_VULCANARIUM"; };
+        ipv4.method = "auto";
+        ipv6.method = "auto";
+      };
+      
+      "Vulkan41" = {
+        connection = { id = "Vulkan41"; type = "wifi"; };
+        wifi = { mode = "infrastructure"; ssid = "Vulkan41"; };
+        wifi-security = { key-mgmt = "wpa-psk"; psk = "$PSK_VULKAN41"; };
+        ipv4.method = "auto";
+        ipv6.method = "auto";
       };
     };
   };
