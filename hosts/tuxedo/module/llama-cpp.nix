@@ -16,13 +16,13 @@
     port = 8080;
     openFirewall = false;
 
-    settings = [
+    settings = {
       threads=8;
       ctx-size=8192;
       parallel=1;
       n-gpu-layers=0;
       reasoning=off;
-    ];
+    };
   };
 
   # Убираем запуск при загрузке; служба запускается вручную.
