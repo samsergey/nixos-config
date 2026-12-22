@@ -272,41 +272,38 @@
     };
   };
 
-  # programs.i3status = {
-  #   enable = true;
+  services.screen-locker = {
+    enable = true;
 
-  #   general = {
-  #     output_format = "i3bar";
-  #     separator = " ";
-  #     colors = true;
-  #     interval = 1;
-  #   };
+    # Команда блокировки. -n оставляет i3lock на переднем плане.
+    lockCmd = lib.concatStringsSep " " [
+  "${pkgs.i3lock-color}/bin/i3lock-color"
+  "--nofork"
+  "--color=002b36"
 
-  #   modules = {
-  #     "wireless wlan0" = {
-  #       position = 1;
-  #       settings = {
-  #         format_up = "W: (%quality at %essid) %ip";
-  #         format_down = "W: down";
-  #       };
-  #     };
+  "--clock"
+  "--indicator"
+  "--radius=100"
+  "--ring-width=8"
 
-  #     "time" = {
-  #       position = 2;
-  #       settings = {
-  #         format = "  %d.%m.%y  %H:%M";
-  #       };
-  #     };
+  "--inside-color=002b36ff"
+  "--ring-color=268bd2ff"
+  "--line-uses-inside"
+  "--keyhl-color=2aa198ff"
+  "--bshl-color=dc322fff"
 
-  #     "volume master" = {
-  #       position = 1;
-  #       settings = {
-  #         device = "pulse:1";
-  #         format = "♪ %volume";
-  #         format_muted = "♪ muted (%volume)";
-  #       };
-  #     };
-  #   };
-  # };
+  "--insidever-color=002b36ff"
+  "--ringver-color=b58900ff"
+  "--insidewrong-color=002b36ff"
+  "--ringwrong-color=dc322fff"
+
+  "--time-color=eee8d5ff"
+  "--date-color=93a1a1ff"
+  "--verif-color=eee8d5ff"
+  "--wrong-color=dc322fff"
+    ];
+    # Передать блокировщику задержку перехода в suspend.
+    xss-lock.extraOptions = [ "--transfer-sleep-lock" ];
+  };
 }
 

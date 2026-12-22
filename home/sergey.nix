@@ -78,45 +78,6 @@ in
   services = {
     network-manager-applet.enable = false;
     blueman-applet.enable = false;
-
-    screen-locker = {
-      enable = true;
-
-      # Команда блокировки. -n оставляет i3lock на переднем плане.
-      lockCmd = lib.concatStringsSep " " [
-  "${pkgs.i3lock-color}/bin/i3lock-color"
-  "--nofork"
-  "--color=002b36"
-
-  "--clock"
-  "--indicator"
-  "--radius=100"
-  "--ring-width=8"
-
-  "--inside-color=002b36ff"
-  "--ring-color=268bd2ff"
-  "--line-uses-inside"
-  "--keyhl-color=2aa198ff"
-  "--bshl-color=dc322fff"
-
-  "--insidever-color=002b36ff"
-  "--ringver-color=b58900ff"
-  "--insidewrong-color=002b36ff"
-  "--ringwrong-color=dc322fff"
-
-  "--time-color=eee8d5ff"
-  "--date-color=93a1a1ff"
-  "--verif-color=eee8d5ff"
-  "--wrong-color=dc322fff"
-      ];
-      
-      # Передать блокировщику задержку перехода в suspend.
-      xss-lock.extraOptions = [ "--transfer-sleep-lock" ];
-      
-      # Автоматическая блокировка после бездействия.
-      #xautolock.enable = true;
-      #inactiveInterval = 15; # минут
-    };
   };
   
   # ── Пользовательские пакеты ───────────────────────────────────────────────
