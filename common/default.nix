@@ -236,7 +236,7 @@ CreateIPPPrinterQueues All
   nixpkgs = {
     config = {
       allowBroken = false;
-      allowUnfree = false;
+      allowUnfree = true;
       # openssl-1.1.1w требуется некоторыми старыми пакетами (например, zoom-us).
       permittedInsecurePackages = [ "openssl-1.1.1w" ];
     };
