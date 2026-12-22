@@ -156,9 +156,9 @@ CreateIPPPrinterQueues All
       # должны быть в /etc/profiles/per-user/sergey/bin, но из-за конфликта
       # каталогов они оказались в /nix/var/nix/profiles/per-user/sergey/profile/bin.
       # fish_add_path не добавляет дубликаты при повторном вызове.
-      shellInit = ''
-        fish_add_path /nix/var/nix/profiles/per-user/sergey/profile/bin
-      '';
+      # shellInit = ''
+      #   fish_add_path /nix/var/nix/profiles/per-user/sergey/profile/bin
+      # '';
     };
 
     # Поддержка запуска бинарников, собранных для обычных дистрибутивов (FHS).
