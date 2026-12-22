@@ -16,7 +16,7 @@
     port = 8080;
     openFirewall = false;
 
-    extraFlags = [
+    settings = [
       "--threads" "8"
       "--ctx-size" "8192"
       "--parallel" "1"
