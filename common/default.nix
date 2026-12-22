@@ -17,7 +17,7 @@ let
 
   # FlClashX: деривация из .deb. Используется и в systemPackages, и в security.wrappers.
   # Определена в let, чтобы оба места ссылались на один и тот же путь в /nix/store.
-  flclashx = pkgs.callPackage ./pkgs/flclashx/flclashx.nix {};
+  # flclashx = pkgs.callPackage ./pkgs/flclashx/flclashx.nix {};
 in
 {
   # ── Загрузчик ─────────────────────────────────────────────────────────────
