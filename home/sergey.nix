@@ -201,6 +201,7 @@ in
       "Gtk/CursorThemeName" = "Paper";
       "Gtk/FontName" = "Noto Sans 13";
       "Gtk/MonospaceFontName" = "Source Code Pro 13";
+      "Xft/Antialias" = 1;
     };
   };
 
