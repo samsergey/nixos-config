@@ -205,4 +205,5 @@ in
     };
 
     dconf.enable = true;
+  };
 }
