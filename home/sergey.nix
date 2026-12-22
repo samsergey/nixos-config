@@ -215,6 +215,12 @@ in
     iconTheme = {
       name = "Numix";
     };
+
+    # Добавьте эту часть
+    font = {
+      name = "Noto Sans";      # название шрифта
+      size = 13;               # размер шрифта
+    };
     
     gtk4.theme = null;
   };
