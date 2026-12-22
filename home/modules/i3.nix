@@ -206,7 +206,7 @@
         { command = "nm-applet"; always = false; }
         { command = "blueman-applet"; always = false; }
         { command = "compton -i0.9"; always = false; }
-        { command = "feh --bg-center -. /home/sergey/nixos-config/home/modules/i3/nixos-wp2.png";
+        { command = "${pkgs.feh}/bin/feh --bg-center -. ${./i3/nixos-wp2.png}";
           always = false; }
         { command = "xrandr --output HDMI-1 --left-of eDP-1"; always = false; }
         { command = "nm-applet"; always = false; }

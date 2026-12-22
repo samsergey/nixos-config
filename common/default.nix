@@ -144,7 +144,6 @@ CreateIPPPrinterQueues All
       public = false;
     };
   };
- 
   
   # ── Программы ─────────────────────────────────────────────────────────────
   programs = {
