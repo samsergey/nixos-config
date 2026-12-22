@@ -9,11 +9,6 @@ stdenv.mkDerivation rec {
   src = ./FlClashX-linux-amd64.deb; # Путь к скачанному файлу
 
   nativeBuildInputs = [ makeBinaryWrapper ];
-
-  installPhase = ''
-    # ...
-  
-  '';
  
   buildInputs = [
     gtk3
