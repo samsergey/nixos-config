@@ -160,12 +160,7 @@ in
     chromium                     # Браузер с открытым исходным кодом
     vivaldi                      # Браузер на базе Chromium с кастомизацией
     yandex-disk                  # Клиент синхронизации Облака Яндекса
-    zoom-us                      # Клиент для видеоконференций Zoom
-
-    # # ── LLM ──
-    # llama-cpp
-    # jq
-    
+    zoom-us                      # Клиент для видеоконференций Zoom    
   ] ++ (if isLaptop then tuxedo-programs else minipc-programs);
 
   # ── Конфигурационные файлы ─────────────────────────────────────────────
