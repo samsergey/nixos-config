@@ -1,4 +1,4 @@
-{ lib, stdenv, fetchurl, dpkg, autoPatchelfHook, makeWrapper
+{ lib, stdenv, makeBinaryWrapper, fetchurl, dpkg, autoPatchelfHook, makeWrapper
 , gtk3, glib, libayatana-appindicator, keybinder3, webkitgtk_4_1, libnotify
 , alsa-lib, pulseaudio, jdk }:
 
@@ -8,7 +8,12 @@ stdenv.mkDerivation rec {
 
   src = ./FlClashX-linux-amd64.deb; # Путь к скачанному файлу
 
-  nativeBuildInputs = [ dpkg autoPatchelfHook makeWrapper ];
+  nativeBuildInputs = [ makeBinaryWrapper ];
+
+  installPhase = ''
+    # ...
+  
+  '';
  
   buildInputs = [
     gtk3
@@ -54,9 +59,12 @@ stdenv.mkDerivation rec {
         find $out/opt/flclashx -maxdepth 3 -type f -executable
         exit 1
       fi
-      
-      makeWrapper "$GUI_BINARY" $out/bin/flclashx \
-    --prefix LD_LIBRARY_PATH : "$out/opt/flclashx/FlClashX/lib:${lib.makeLibraryPath buildInputs}"
+
+      makeWrapper ${placeholder "out"}/bin/flclashx-real $out/bin/flclashx \
+      --set SOME_VAR "value"
+
+#      makeWrapper "$GUI_BINARY" $out/bin/flclashx \
+#    --prefix LD_LIBRARY_PATH : "$out/opt/flclashx/FlClashX/lib:${lib.makeLibraryPath buildInputs}"
   
     echo "=== Searching for binary ==="
     find $out/opt/flclashx -maxdepth 3 -type f -executable
