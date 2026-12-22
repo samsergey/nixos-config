@@ -542,7 +542,7 @@
 (require 'proofread)
 
 (setq proofread-prompt-file
-      (expand-file-name "~/proofread/contexts/v3.txt"))
+      (expand-file-name "~/proofread/contexts/v5.txt"))
 
 ;; ======================================================================
 (message "init.el загружен")
