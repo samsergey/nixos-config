@@ -219,12 +219,6 @@
     # ── Дополнительные команды, не выражаемые через структурированную конфигурацию ──
     extraConfig = ''
       popup_during_fullscreen smart
-
-      # Сохранение и восстановление раскладки для каждого окна
-      for_window [class=".*"] exec "setxkbmap -layout $(setxkbmap -query | grep layout | awk '{print $2}')"
-
-      # Переключение раскладки (пример)
-      exec_always --no-startup-id setxkbmap -option grp:alt_shift_toggle -layout us,ru
     '';
   };
   
