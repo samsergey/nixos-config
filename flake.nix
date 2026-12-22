@@ -43,7 +43,7 @@
 
   inputs =
     let
-      version="26.05"
+      version="26.05";
     in {
      
       # Ветка Nixpkgs, соответствующая указанной версии NixOS.
