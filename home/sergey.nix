@@ -199,6 +199,8 @@ in
       "Net/ThemeName" = "Adwaita-dark";
       "Net/IconThemeName" = "Numix";
       "Gtk/CursorThemeName" = "Paper";
+      "Gtk/FontName" = "Noto Sans 13";
+      "Gtk/MonospaceFontName" = "Source Code Pro 13";
     };
   };
 
