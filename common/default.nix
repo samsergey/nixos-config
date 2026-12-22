@@ -224,12 +224,12 @@ CreateIPPPrinterQueues All
   # FlClashX нужны capabilities для создания TUN-интерфейса.
   # Wrapper в /run/wrappers/bin/flclashx получает cap_net_admin и cap_net_raw,
   # позволяя запускать TUN без root.
-  security.wrappers.flclashx = {
-    source = "${flclashx}/bin/flclashx";
-    owner = "root";
-    group = "root";
-    capabilities = "cap_net_admin,cap_net_raw+ep";
-  };
+  # security.wrappers.flclashx = {
+  #   source = "${flclashx}/bin/flclashx";
+  #   owner = "root";
+  #   group = "root";
+  #   capabilities = "cap_net_admin,cap_net_raw+ep";
+  # };
 
   # ── Nixpkgs ───────────────────────────────────────────────────────────────
   nixpkgs = {
