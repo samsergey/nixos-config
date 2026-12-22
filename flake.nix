@@ -42,18 +42,22 @@
   # ─────────────────────────────────────────────────────────────────────────
 
   inputs = {
-    # Ветка Nixpkgs, соответствующая указанной версии NixOS.
-    # Конкретный коммит фиксируется в flake.lock при первом `nix flake update`.
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
-
-    home-manager = {
-      # Home Manager привязан к ветке release-XX.YY, синхронизированной с NixOS.
+    let
+      version="26.05"
+    in {
+      # Ветка Nixpkgs, соответствующая указанной версии NixOS.
+      # Конкретный коммит фиксируется в flake.lock при первом `nix flake update`.
+      nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+      
+      home-manager = {
+        # Home Manager привязан к ветке release-XX.YY, синхронизированной с NixOS.
       # Та же nixosVersion, что и у nixpkgs — это гарантирует совместимость.
       url = "github:nix-community/home-manager/release-26.05";
 
       # Home Manager должен использовать тот же Nixpkgs, что и корневой flake.
       # Без follows он тянул бы свою копию Nixpkgs → дублирование пакетов и конфликты версий.
       inputs.nixpkgs.follows = "nixpkgs";
+      };
     };
   };
 
