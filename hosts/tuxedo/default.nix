@@ -199,4 +199,5 @@ in
   };
 
   programs.i3lock.enable = true;
+  programs.dconf.enable = true;
 }
