@@ -197,7 +197,7 @@ in
 
     xsettings = {
       "Net/ThemeName" = "Adwaita-dark";
-      "Net/IconThemeName" = "elementary-Xfce-dark";
+      "Net/IconThemeName" = "Numix";
       "Gtk/CursorThemeName" = "Paper";
     };
   };
@@ -210,7 +210,7 @@ in
     };
     
     iconTheme = {
-      name = "elementary-Xfce-dark";
+      name = "Numix";
     };
     
     gtk4.theme = null;
