@@ -105,7 +105,8 @@
         # Перезагрузка/перезапуск
         "Mod4+Shift+c" = "reload";
         "Mod4+Shift+r" = "restart";
-
+        "Mod4+Shift+l" = "exec ${pkgs.systemd}/bin/loginctl lock-session";
+        
         # Запуск приложений
         "Mod4+Return" = "exec lxterminal";
         "Mod4+w" = "exec vivaldi";
