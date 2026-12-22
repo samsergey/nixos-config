@@ -1,218 +1,321 @@
-# NixOS Configuration
+# Конфигурация NixOS
 
-Конфигурация NixOS для двух машин (ноутбук и мини-ПК) с использованием Flakes и Home Manager.
+Персональная конфигурация NixOS с использованием Nix Flakes и интегрированного Home Manager.
 
-## Структура директории
+Основная машина — ноутбук `tuxedo`. Система используется для научного программирования, подготовки публикаций, работы с документами и локальными языковыми моделями.
 
-```
-~/nixos-config/
-├── flake.nix # Входы: nixpkgs 26.05, home-manager release-26.05
-├── flake.lock # Зафиксированные ревизии зависимостей
-├── README.md # Документация структуры и workflow
+Основная среда разработки — GNU Emacs.
+
+## Содержание
+
+- [Состав системы](#состав-системы)
+- [Структура репозитория](#структура-репозитория)
+- [Повседневная работа](#повседневная-работа)
+- [Обновление зависимостей](#обновление-зависимостей)
+- [Локальная языковая модель](#локальная-языковая-модель)
+- [Резервное копирование](#резервное-копирование)
+- [Диагностика и откат](#диагностика-и-откат)
+- [Внешние данные и секреты](#внешние-данные-и-секреты)
+
+## Состав системы
+
+| Компонент | Значение |
+|---|---|
+| Хост | `tuxedo` |
+| Пользователь | `sergey` |
+| Архитектура | `x86_64-linux` |
+| Конфигурация | Nix Flakes |
+| Пользовательское окружение | Home Manager как модуль NixOS |
+| Графическая среда | X11 и i3 |
+| Оболочка | Fish |
+| Редактор | GNU Emacs |
+| Основная технология вёрстки | LuaLaTeX |
+| Локальная модель | Qwen3.5 через `llama.cpp` |
+
+Единственная активная цель сборки, описанная в этом README, —
+`nixosConfigurations.tuxedo`.
+
+Home Manager применяется при общей пересборке NixOS. Отдельный
+запуск `home-manager switch` для обычной работы не требуется.
+
+## Структура репозитория
+
+```text
+nixos-config/
+├── flake.nix                    # Зависимости и состав конфигурации
+├── flake.lock                   # Зафиксированные версии зависимостей
+├── README.md                    # Документация для пользователя
+├── AGENTS.md                    # Инструкции для агентов
 │
 ├── common/
-│ └── default.nix # Общая системная конфигурация (сеть, X11/i3, TLP, пакеты)
+│   ├── default.nix              # Общесистемные настройки
+│   ├── modules/emacs.nix        # Сборки Emacs и его пакеты
+│   └── pkgs/flclashx/           # Локальный пакет FlClashX
 │
-├── hosts/
-│ └── tuxedo/
-│ ├── default.nix # Ноутбучное: hostName, timeZone, resume, крышка, тачпад, TLP, сеть
-│ └── hardware-configuration.nix # Сгенерирован на tuxedo (не шарится)
+├── hosts/tuxedo/
+│   ├── default.nix              # Настройки ноутбука
+│   ├── hardware-configuration.nix
+│   └── module/llama-cpp.nix    # Локальный LLM-сервер
 │
-├── home/
-│ ├── sergey.nix # Конфигурация Home Manager для sergey
-│ ├── configs/ # Конфигурационные файлы (симлинки через home.file)
-│ │ ├── emacs/init.el
-│ │ ├── fish/
-│ │ ├── haskell/
-│ │ ├── i3/
-│ │ ├── i3blocks/
-│ │ ├── i3status/
-│ │ └── lxterminal/
-│ ├── modules/ # Модули Home Manager
-│ │ ├── git.nix # Git: SSH, insteadOf, LFS
-│ │ ├── haskell.nix # Haskell: ghc, cabal, stack, HLS, hlint, hpack
-│ │ ├── latex.nix # TeX Live + printcolormanager + шрифты
-│ │ ├── mime.nix # MIME-ассоциации
-│ │ └── i3/
-│ │ ├── i3-battery-popup/ # Пакет: предупреждение о разряде батареи
-│ │ └── monitor-scripts/ # Пакет: скрипты для 1/2 мониторов
-│ └── pkgs/
-│ └── printcolormanager.nix # Кастомный TeX-пакет (outputs = [ "tex" ], preHook)
-│
-├── modules/
-│ ├── emacs.nix # Сборки Emacs: system (root) и user (sergey)
-│ └── emacs/site-start.el # Глобальные настройки Emacs для root
-│
-└── pkgs/
-├── elegant-emacs.nix # Деривация локального Emacs-пакета
-├── elegant-emacs/ # Исходники elegant-emacs (LICENSE, README, .el, data/)
-└── flclashx/
-├── flclashx.nix # Деривация FlClashX из .deb
-├── FlClashX-linux-amd64.deb # Исходный .deb
-└── FlClashX-linux-amd64.AppImage
+└── home/
+    ├── sergey.nix               # Точка входа Home Manager
+    ├── configs/                 # Файлы конфигурации приложений
+    │   └── emacs/init.el
+    └── modules/                 # Пользовательские модули
+        ├── fish.nix
+        ├── git.nix
+        ├── haskell.nix
+        ├── i3.nix
+        ├── latex.nix
+        ├── mime.nix
+        ├── i3/
+        └── preprint/
 ```
 
-### Ключевые принципы
-
-- **`hardware-configuration.nix`** уникален для каждой машины и **никогда не шарится**.
-- **`common/default.nix`** содержит всё, что одинаково для обеих машин.
-- **`hosts/<name>/default.nix`** содержит только хост-специфичные настройки (hostName, сетевые профили, resume).
-- **`home/sergey.nix`** — единая конфигурация Home Manager для пользователя.
-- **Flake видит только файлы, отслеживаемые Git**. Перед каждой сборкой выполняйте `git add -A`.
-
-## Workflow
-
-### Ежедневная работа
-
-```bash
-cd ~/nixos-config
-
-# 1. Получить изменения (если работали на другой машине)
-git pull
-
-# 2. Внести правки в .nix файлы
-
-# 3. Добавить новые/изменённые файлы (ОБЯЗАТЕЛЬНО перед сборкой!)
-git add -A
-
-# 4. Собрать систему
-sudo nixos-rebuild switch --flake .#tuxedo   # или .#minipc
-
-# 5. Зафиксировать изменения
-git commit -m "Описание изменений"
-git push
-```
-
-### 1. Обновление пакетов текущей системы
-
-Обновление зависимостей (nixpkgs, home-manager) до последних коммитов в указанных ветках:
-
-```bash
-cd ~/nixos-config
-
-# Обновить все inputs (nixpkgs, home-manager) и перезаписать flake.lock
-nix flake update
-
-# Пересобрать систему с обновлёнными пакетами
-sudo nixos-rebuild switch --flake .#laptop
-
-# Зафиксировать обновление
-git add flake.lock
-git commit -m "Update flake inputs"
-git push
-```
-
-> **Важно:** `nixos-rebuild switch --upgrade` с flake **не работает**. Вместо него используется `nix flake update`.
-
-### 2. Переключение на новую версию NixOS
-
-При переходе на новую ветку (например, с `nixos-26.05` на `nixos-26.11`):
-
-```bash
-cd ~/nixos-config
-
-# 1. Изменить ветку nixpkgs в flake.nix
-#    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
-#    home-manager.url = "github:nix-community/home-manager/release-26.11";
-
-# 2. Обновить lock-файл
-nix flake update
-
-# 3. Пересобрать систему
-sudo nixos-rebuild switch --flake .#laptop
-
-# 4. Проверить, что всё работает, затем зафиксировать
-git add flake.nix flake.lock
-git commit -m "Upgrade to NixOS 26.11"
-git push
-```
-
-> **Совет:** перед обновлением создайте именованное поколение для защиты отката:
-> ```bash
-> sudo nix-env -p /nix/var/nix/profiles/system-stable --set /nix/var/nix/profiles/system
-> ```
-
-### 3. Синхронизация настроек между двумя машинами
-
-**Через Git (основной способ):**
-
-```bash
-# На машине, где внесены изменения:
-cd ~/nixos-config
-git add -A
-git commit -m "Description"
-git push
-
-# На другой машине:
-cd ~/nixos-config
-git pull
-sudo nixos-rebuild switch --flake .#minipc
-```
-
-**Через Syncthing (для файлов, не входящих в Git):**
-
-Syncthing синхронизирует папку `/home/sergey/Sync` между машинами. Используйте её для документов, заметок и других данных, которые не должны попадать в Git.
-
-**Первоначальная настройка мини-ПК:**
-
-```bash
-# На мини-ПК:
-git clone git@github.com:ВАШ_ЛОГИН/nixos-config.git ~/nixos-config
-cd ~/nixos-config
-
-# Сгенерировать hardware-configuration.nix для мини-ПК
-sudo nixos-generate-config --show-hardware-config > hosts/minipc/hardware-configuration.nix
-
-# Добавить файл в Git
-git add hosts/minipc/hardware-configuration.nix
-git commit -m "Add minipc hardware config"
-git push
-
-# Собрать систему
-sudo nixos-rebuild switch --flake .#minipc
-```
-
-## Полезные команды
-
-### Управление поколениями
-
-```bash
-# Список поколений
-sudo nix-env --list-generations -p /nix/var/nix/profiles/system
-
-# Удалить ненужные поколения (замените номера)
-sudo nix-env --delete-generations -p /nix/var/nix/profiles/system 12 13 14
-
-# Защитить текущее поколение от сборщика мусора
-sudo nix-env -p /nix/var/nix/profiles/system-stable --set /nix/var/nix/profiles/system
-
-# Очистка хранилища
-sudo nix-collect-garbage -d
-```
-
-### Проверка конфигурации
-
-```bash
-# Проверить, что flake собирается без ошибок
-nix flake check
-
-# Посмотреть, какие пакеты будут установлены
-nix eval .#nixosConfigurations.laptop.config.environment.systemPackages --apply 'map (p: p.name)'
-```
-
-### SSH-агент в fish
+Это сокращённая карта. Актуальный список отслеживаемых файлов:
 
 ```fish
-# Запустить ssh-agent
-ssh-agent -c | source
-
-# Добавить ключ
-ssh-add ~/.ssh/id_ed25519
+git ls-files
 ```
 
-## Требования
+### Где что менять
 
-- NixOS 26.05 или новее
-- Git
-- Home Manager (подключён через flake)
-- SSH-ключ для доступа к GitHub (или Personal Access Token для HTTPS)
+| Задача | Файл |
+|---|---|
+| Системные настройки и пакеты | `common/default.nix` |
+| Настройки ноутбука, сети и питания | `hosts/tuxedo/default.nix` |
+| Пользовательские пакеты | `home/sergey.nix` |
+| Настройки Fish | `home/modules/fish.nix` |
+| Настройки i3 | `home/modules/i3.nix` |
+| Пакеты Emacs | `common/modules/emacs.nix` |
+| Поведение Emacs | `home/configs/emacs/init.el` |
+| TeX Live и LaTeX | `home/modules/latex.nix` |
+| Локальный LLM-сервер | `hosts/tuxedo/module/llama-cpp.nix` |
+| Зависимости flake | `flake.nix` |
+
+При расхождении документации с активной конфигурацией приоритет имеют исходные файлы и `flake.lock`.
+
+## Повседневная работа
+
+Команды ниже рассчитаны на Fish и запуск из корня репозитория:
+
+```fish
+cd ~/nixos-config
+```
+
+### 1. Проверить изменения
+
+```fish
+git status --short
+git diff
+```
+
+Если добавлен новый файл, необходимый для сборки Git-based flake, добавьте его в индекс:
+
+```fish
+git add путь/к/новому-файлу.nix
+```
+
+Отслеживаемые файлы можно проверять и собирать до коммита. Перед добавлением новых файлов убедитесь, что они не содержат секретов или результатов сборки.
+
+### 2. Проверить конфигурацию
+
+```fish
+nix flake show
+nix flake check --no-build
+```
+
+Затем выполните сборку без активации:
+
+```fish
+sudo nixos-rebuild build --flake .#tuxedo
+```
+
+При ошибке для подробной диагностики:
+
+```fish
+sudo nixos-rebuild build --flake .#tuxedo --show-trace
+```
+
+### 3. Применить изменения
+
+Для временной активации без изменения загрузочного поколения:
+
+```fish
+sudo nixos-rebuild test --flake .#tuxedo
+```
+
+Для обычной активации:
+
+```fish
+sudo nixos-rebuild switch --flake .#tuxedo
+```
+
+После `test` проверьте работу изменённых компонентов. Для сохранения конфигурации как загрузочного поколения выполните
+`switch`.
+
+### 4. Зафиксировать изменения
+
+```fish
+git status
+git add -u
+git diff --cached
+git commit -m "Update NixOS configuration"
+```
+
+Новые файлы, которые ещё не добавлены в индекс, добавляйте явно с помощью `git add путь/к/файлу`.
+
+## Обновление зависимостей
+
+Из корня репозитория:
+
+```fish
+nix flake update
+git diff flake.lock
+sudo nixos-rebuild build --flake .#tuxedo
+sudo nixos-rebuild test --flake .#tuxedo
+```
+
+Если система работает корректно:
+
+```fish
+sudo nixos-rebuild switch --flake .#tuxedo
+git add flake.lock
+git diff --cached
+git commit -m "Update flake inputs"
+```
+
+Для перехода на другой выпуск NixOS и Home Manager сначала изучите примечания к выпуску, затем измените соответствующие ветки в `flake.nix` и обновите `flake.lock`.
+
+### State versions
+
+В описанной конфигурации установлены:
+
+```nix
+system.stateVersion = "21.11";
+home.stateVersion = "24.11";
+```
+
+Это параметры совместимости состояния, а не номера текущих версий пакетов. **Не изменяйте их автоматически при обновлении.**
+
+## Локальная языковая модель
+
+Сервер `llama.cpp` настроен для локальной работы с моделью Qwen3.5. Конфигурация находится в:
+
+```text
+hosts/tuxedo/module/llama-cpp.nix
+```
+
+Адрес API:
+
+```text
+http://127.0.0.1:8080
+```
+
+Управление службой:
+
+```fish
+sudo systemctl start llama-cpp
+systemctl status llama-cpp
+sudo systemctl stop llama-cpp
+```
+
+Просмотр журнала:
+
+```fish
+journalctl -u llama-cpp -f
+```
+
+Проверка API:
+
+```fish
+curl -s http://127.0.0.1:8080/v1/models | jq
+```
+
+Модель хранится вне репозитория. Доступность API и поддержка вызовов инструментов зависят от работающего сервера, его версии и конфигурации.
+
+## Резервное копирование
+
+Для резервного копирования используется Restic. В конфигурации хоста описаны алиасы для работы с репозиторием на внешнем накопителе.
+
+Перед запуском убедитесь, что нужный накопитель подключён и смонтирован.
+
+```fish
+restic-home-update
+```
+
+Список снимков:
+
+```fish
+restic-snapshots
+```
+
+Проверка репозитория:
+
+```fish
+restic-home check
+```
+
+Наличие алиасов само по себе не означает, что резервное копирование запускается автоматически.
+
+## Диагностика и откат
+
+### Состояние системы
+
+```fish
+nixos-version
+uname -a
+nix flake metadata
+systemctl --failed
+```
+
+Ошибки текущей загрузки:
+
+```fish
+journalctl -b -p err
+```
+
+Состояние Home Manager:
+
+```fish
+systemctl status home-manager-sergey.service
+journalctl -u home-manager-sergey.service -b
+```
+
+### Поколения и откат
+
+Список поколений:
+
+```fish
+sudo nix-env --list-generations -p /nix/var/nix/profiles/system
+```
+
+Откат к предыдущему поколению:
+
+```fish
+sudo nixos-rebuild switch --rollback
+```
+
+Предыдущее поколение также можно выбрать в меню systemd-boot.
+
+Откат системного поколения не восстанавливает пользовательские файлы и не заменяет резервную копию.
+
+## Внешние данные и секреты
+
+Некоторые данные хранятся вне репозитория:
+
+| Данные | Расположение |
+|---|---|
+| Пароли Wi-Fi | `/etc/nixos/secrets/wifi.env` |
+| Файлы локальных моделей | `/var/lib/llama-models/` |
+| SSH-ключи | `~/.ssh/` |
+| Резервные копии | Внешний накопитель |
+
+Не добавляйте секреты в Git, Nix-файлы, README или запросы к внешним LLM. При восстановлении системы внешние данные и секреты необходимо восстановить отдельно.
+
+## Работа с агентами
+
+Правила для агентов и карта архитектуры находятся в
+[`AGENTS.md`](AGENTS.md).
+
+Для небольшой задачи агенту обычно достаточно этого файла, соответствующего модуля и связанных импортов. Передавайте дополнительные файлы по необходимости, исключая секреты.
