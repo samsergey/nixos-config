@@ -217,7 +217,7 @@ CreateIPPPrinterQueues All
       zlib.dev
 
       # FlClashX (VPN-клиент)
-      flclashx
+      # flclashx
     ]);
 
   # ── Security wrappers ─────────────────────────────────────────────────────
