@@ -17,11 +17,11 @@
     openFirewall = false;
 
     settings = [
-      threads=8
-      ctx-size=8192
-      parallel=1
-      n-gpu-layers=0
-      reasoning=off
+      threads=8;
+      ctx-size=8192;
+      parallel=1;
+      n-gpu-layers=0;
+      reasoning=off;
     ];
   };
 
