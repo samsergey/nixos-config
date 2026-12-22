@@ -135,7 +135,6 @@ in
     hasklig                      # Шрифт с лигатурами для Haskell
 
     # ── Графика ──
-    ghostscript                  # Интерпретатор PostScript и PDF
     gimp                         # Растровый графический редактор
     gnuplot                      # Построение графиков и визуализация данных
     imagemagick                  # Консольные утилиты для обработки изображений
@@ -163,9 +162,9 @@ in
     yandex-disk                  # Клиент синхронизации Облака Яндекса
     zoom-us                      # Клиент для видеоконференций Zoom
 
-    # ── LLM ──
-    llama-cpp
-    jq
+    # # ── LLM ──
+    # llama-cpp
+    # jq
     
   ] ++ (if isLaptop then tuxedo-programs else minipc-programs);
 

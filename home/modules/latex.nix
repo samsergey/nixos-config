@@ -58,8 +58,6 @@ in
         titlesec               # Настройка заголовков
         lettrine               # Буквицы (drop caps)
         nowidow                # Защита от висячих строк
-        lua-widow-control      # Контроль висячих строк для LuaLaTeX
-        lua-typo               # Типографика для LuaLaTeX
 
         # ── Библиография ──
         biblatex               # Библиография (современный пакет)
