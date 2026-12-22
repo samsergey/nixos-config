@@ -20,6 +20,7 @@ stdenv.mkDerivation rec {
     alsa-lib
     pulseaudio
     jdk
+    dpkg
   ];
 
   unpackPhase = ''
