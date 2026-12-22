@@ -197,4 +197,6 @@ in
       restic-home = "sudo restic -r \"${RESTIC_REPO}\"";
     };
   };
+
+  programs.i3lock.enable = true;
 }
