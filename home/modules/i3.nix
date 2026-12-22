@@ -10,7 +10,7 @@
 
       # ── Шрифты ──────────────────────────────────────────────────────────
       fonts = {
-        names = [ "SFNS Display" "FontAwesome" ];
+        names = [ "Source Code Pro" "SFNS Display" "FontAwesome" ];
         size = 13.0;
       };
 
