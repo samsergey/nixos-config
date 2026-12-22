@@ -301,11 +301,6 @@
   "--date-color=93a1a1ff"
   "--verif-color=eee8d5ff"
   "--wrong-color=dc322fff"
-
-#  "--screen 1"
-#  "--blur 5"
-  "--time-str=\"%H:%M:%S\""
-  "--date-str=\"%A, %Y-%m-%d\"" 
     ];
     # Передать блокировщику задержку перехода в suspend.
     xss-lock.extraOptions = [ "--transfer-sleep-lock" ];
