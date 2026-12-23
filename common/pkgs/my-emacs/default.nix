@@ -1,6 +1,6 @@
 { emacsPackages }:
 
-emacsPackages.trivialBuild {
+emacsPackages.buildLispPackage {
   pname = "my-emacs";
   version = "0.1.0";
 
