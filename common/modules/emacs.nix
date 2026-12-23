@@ -41,7 +41,7 @@ let
     edwina              # Управление окнами (стековая раскладка)
   ];
 
-  elegant-emacs = pkgs.callPackage ../../home/pkgs/elegant-emacs.nix {};
+  elegant-emacs = pkgs.callPackage ../../home/pkgs/elegant-emacs {};
 
   proofread = pkgs.callPackage ../../home/pkgs/proofread {
     inherit emacsPackages;
