@@ -1,4 +1,4 @@
-{ emacsPackages }:
+{ pkgs, emacsPackages }:
 
 let
   emacsPackages = pkgs.emacsPackages;
