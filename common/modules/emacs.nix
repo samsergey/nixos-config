@@ -105,6 +105,4 @@ in
     gptel
     proofread
   ]);
-
-  environment.etc."emacs/site-start.el".text = builtins.readFil ./configs/emacs/site-start.el;
 }

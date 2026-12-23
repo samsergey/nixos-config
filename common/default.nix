@@ -182,44 +182,48 @@ CreateIPPPrinterQueues All
 
   # ── Системные пакеты (доступны root и всем пользователям) ─────────────────
   # Пользовательские пакеты (sergey) — см. home/sergey.nix.
-  environment.systemPackages =
-    [ emacsBuild.system ]
-    ++ (with pkgs; [
-      # Системные утилиты
-      acpi
-      btop
-      cifs-utils
-      fish
-      git            # нужен для nixos-rebuild --flake (flake видит только Git-файлы)
-      home-manager
-      htop
-      p7zip
-      unrar
-      unzip
-      usbutils
-      inxi
-      pciutils
-      restic
+  environment = {
+    systemPackages =
+      [ emacsBuild.system ]
+      ++ (with pkgs; [
+        # Системные утилиты
+        acpi
+        btop
+        cifs-utils
+        fish
+        git            # нужен для nixos-rebuild --flake (flake видит только Git-файлы)
+        home-manager
+        htop
+        p7zip
+        unrar
+        unzip
+        usbutils
+        inxi
+        pciutils
+        restic
+        
+        # XFCE-компоненты (панель, настройки, менеджер питания)
+        xfconf
+        xfce4-panel
+        xfce4-power-manager
+        xfce4-settings
+        xfwm4-themes
+        
+        # Системные библиотеки (OpenGL, сжатие)
+        freeglut
+        libGL
+        libGLU
+        mesa
+        zlib
+        zlib.dev
+        
+        # FlClashX (VPN-клиент)
+        # flclashx
+      ]);
 
-      # XFCE-компоненты (панель, настройки, менеджер питания)
-      xfconf
-      xfce4-panel
-      xfce4-power-manager
-      xfce4-settings
-      xfwm4-themes
-
-      # Системные библиотеки (OpenGL, сжатие)
-      freeglut
-      libGL
-      libGLU
-      mesa
-      zlib
-      zlib.dev
-
-      # FlClashX (VPN-клиент)
-      # flclashx
-    ]);
-
+    etc."emacs/site-start.el".text = builtins.readFile ./configs/emacs/site-start.el;
+  };
+  
   # ── Security wrappers ─────────────────────────────────────────────────────
   # FlClashX нужны capabilities для создания TUN-интерфейса.
   # Wrapper в /run/wrappers/bin/flclashx получает cap_net_admin и cap_net_raw,
