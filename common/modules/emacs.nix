@@ -28,7 +28,7 @@ let
   # emacsPackagesFor возвращает набор, привязанный к конкретной версии Emacs.
   emacsPackages = pkgs.emacsPackagesFor emacsBase;
 
-  my-emacs = pkgs.callPackage ./my-emacs {};
+  my-emacs = pkgs.callPackage ../pkgs/my-emacs {};
   
   # ── Общие пакеты (для system и user) ──────────────────────────────────────
   # Эти пакеты нужны и root, и sergey. Определены здесь, чтобы не дублировать
