@@ -1,3 +1,5 @@
+;;; -*- lexical-binding: t -*-
+
 (load "/etc/nixos/modules/emacs/site-start.el")
 
 (message "Начало загрузки конфигурации init.el")
