@@ -20,10 +20,10 @@ let
   emacsBuild = import ../common/modules/emacs.nix { inherit pkgs; };
 
   # Перемещение рабочих пространств для одного и двух мониторов
-  monitor-scripts = pkgs.callPackage ../pkgs/monitor-scripts { };
+  monitor-scripts = pkgs.callPackage ./pkgs/monitor-scripts { };
 
   # Предупреждение о разряженной батарее
-  i3-battery-popup = pkgs.callPackage ../pkgs/i3-battery-popup { };
+  i3-battery-popup = pkgs.callPackage ./pkgs/i3-battery-popup { };
 
   isLaptop = osConfig.networking.hostName == "tuxedo";
 
@@ -33,7 +33,7 @@ let
     i3-battery-popup
   ];
 
-  preprint = pkgs.callPackage ../pkgs/preprint { };
+  preprint = pkgs.callPackage ./pkgs/preprint { };
   
   minipc-programs = [];
 in
