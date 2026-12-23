@@ -28,6 +28,8 @@ let
   # emacsPackagesFor возвращает набор, привязанный к конкретной версии Emacs.
   emacsPackages = pkgs.emacsPackagesFor emacsBase;
 
+  site-start = pkgs.callPackage ../configs/emacs/site-start.el {};
+  
   # ── Общие пакеты (для system и user) ──────────────────────────────────────
   # Эти пакеты нужны и root, и sergey. Определены здесь, чтобы не дублировать
   # их в двух сборках.
@@ -39,8 +41,9 @@ let
     nix-mode             # Режим для Nix
     markdown-mode        # Режим для Markdown
     edwina              # Управление окнами (стековая раскладка)
+    site-start
   ];
-
+  
   elegant-emacs = pkgs.callPackage ../../home/pkgs/elegant-emacs {};
 
   proofread = pkgs.callPackage ../../home/pkgs/proofread {
