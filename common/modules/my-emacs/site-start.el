@@ -142,4 +142,13 @@
   ;(setq display-buffer-base-action '(display-buffer-below-selected))
   (edwina-mode 1))
 
+(use-package yaml-mode
+  :ensure nil)
+
+(use-package markdown-mode
+  :ensure nil)
+
+(use-package nix-mode
+  :ensure nil)
+
 (message "site-start.el загружен")

@@ -1,7 +1,7 @@
 { emacsPackages }:
 
 emacsPackages.trivialBuild {
-  pname = "site-start";
+  pname = "my-emacs";
   version = "0.1.0";
 
   src = ./site-start.el;

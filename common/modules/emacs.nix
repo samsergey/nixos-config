@@ -28,13 +28,13 @@ let
   # emacsPackagesFor возвращает набор, привязанный к конкретной версии Emacs.
   emacsPackages = pkgs.emacsPackagesFor emacsBase;
 
-  site-start = pkgs.callPackage ./emacs-site-start {};
+  my-emacs = pkgs.callPackage ./my-emacs {};
   
   # ── Общие пакеты (для system и user) ──────────────────────────────────────
   # Эти пакеты нужны и root, и sergey. Определены здесь, чтобы не дублировать
   # их в двух сборках.
   commonPackages = epkgs: with epkgs; [
-    site-start
+    my-emacs
   ];
   
   elegant-emacs = pkgs.callPackage ../../home/pkgs/elegant-emacs {};
