@@ -4,7 +4,7 @@ emacsPackages.trivialBuild {
   pname = "proofread";
   version = "0.1.0";
 
-  src = ./proofread.el;
+  src = ./src;
 
   packageRequires = with emacsPackages; [
     gptel

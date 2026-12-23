@@ -4,7 +4,7 @@ emacsPackages.trivialBuild {
   pname = "my-emacs";
   version = "0.1.0";
 
-  src = ./site-start.el;
+  src = ./src;
 
   packageRequires = with emacsPackages; [
     use-package          # Декларативная конфигурация пакетов
