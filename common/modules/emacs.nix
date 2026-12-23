@@ -106,5 +106,5 @@ in
     proofread
   ]);
 
-  environmen.etc."emacs/site-start.el".text = builtins.readFile ./configs/emacs/site-start.el;
+  environment.etc."emacs/site-start.el".text = builtins.readFil ./configs/emacs/site-start.el;
 }
