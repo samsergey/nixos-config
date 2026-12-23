@@ -536,7 +536,8 @@
           :stream t
           :models '((Qwen3.5-35B-A3B-UD-Q4_K_XL.gguf
                      :request-params
-		     (:temperature 0.1
+		     (:temperature 0.2
+		      :max-tokens 10000
                       :chat_template_kwargs (:enable_thinking :json-false)))))))
 
 (require 'proofread)
