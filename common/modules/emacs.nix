@@ -27,14 +27,18 @@ let
   # Набор пакетов для выбранной версии Emacs.
   # emacsPackagesFor возвращает набор, привязанный к конкретной версии Emacs.
   emacsPackages = pkgs.emacsPackagesFor emacsBase;
-
-  my-emacs = pkgs.callPackage ../pkgs/my-emacs {};
   
   # ── Общие пакеты (для system и user) ──────────────────────────────────────
   # Эти пакеты нужны и root, и sergey. Определены здесь, чтобы не дублировать
   # их в двух сборках.
   commonPackages = epkgs: with epkgs; [
-    my-emacs
+    use-package          # Декларативная конфигурация пакетов
+    multiple-cursors     # Несколько курсоров одновременно
+    super-save           # Автосохранение при потере фокуса
+    yaml-mode            # Режим для YAML
+    nix-mode             # Режим для Nix
+    markdown-mode        # Режим для Markdown
+    edwina              # Управление окнами (стековая раскладка)
   ];
   
   elegant-emacs = pkgs.callPackage ../../home/pkgs/elegant-emacs {};
