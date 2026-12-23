@@ -1,8 +1,8 @@
 ;;; -*- lexical-binding: t -*-
 
-(load "/etc/emacs/site-start.el")
+;(load "/etc/emacs/site-start.el")
 
-;(require 'my-emacs)
+(require 'my-emacs)
 
 (message "Начало загрузки конфигурации init.el")
 
