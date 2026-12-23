@@ -22,6 +22,7 @@
 
     # ── Приложения по умолчанию для MIME-типов ──────────────────────────────
     defaultApplications = {
+
       # ── Изображения → qview ───────────────────────────────────────────────
       "image/jpg" = "qview.desktop";
       "image/jpeg" = "qview.desktop";
