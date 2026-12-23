@@ -166,6 +166,7 @@ in
   # ── Конфигурационные файлы ─────────────────────────────────────────────
   home.file = {
     ".config/lxterminal/lxterminal.conf".source = ./configs/lxterminal/lxterminal.conf;
+    ".config/qView/qView.conf".source = ./configs/qView/qView.conf;
 
     # Конфигурация Emacs
     ".emacs.d/init.el".source = ./configs/emacs/init.el;
