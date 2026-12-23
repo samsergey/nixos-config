@@ -45,7 +45,7 @@ in
     ./modules/git.nix
     ./modules/mime.nix
     # Окружение
-    ./modules/i3.nix
+    ./modules/i3/i3.nix
     ./modules/fish.nix
     # Научный стек (переопределяет пакеты)
     ./modules/haskell.nix
