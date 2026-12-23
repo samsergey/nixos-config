@@ -23,7 +23,7 @@ let
   # Кастомный TeX-пакет printcolormanager (отсутствует в nixpkgs).
   # Деривация определена в ../pkgs/printcolormanager.nix.
   # Устанавливает printcolormanager.sty в $tex/tex/latex/printcolormanager/.
-  printcolormanager = pkgs.callPackage ../pkgs/printcolormanager.nix {};
+  printcolormanager = pkgs.callPackage ../pkgs/printcolormanager {};
 in
 {
   home = {
