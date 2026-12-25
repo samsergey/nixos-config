@@ -224,10 +224,14 @@
   programs.i3blocks = {
     enable = true;
 
+    main = {
+      separator = true;
+    };
+    
     bars = {
       top = {      
         title = lib.hm.dag.entryAfter [ "main" ] {
-          min_width = 0;
+#          min_width = 1000;
           align = "left";
           command = "xtitle";
           interval = 1;
