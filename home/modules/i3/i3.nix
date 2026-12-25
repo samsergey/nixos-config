@@ -269,7 +269,7 @@
         ram = lib.hm.dag.entryAfter [ "battery" ] {
           min_width = 70;
           command = ''
-            free | awk '/^Mem:/ {printf \"RAM: %.1f%%\", $3/$2 * 100.0}'
+            free | awk '/^Mem:/ {printf "RAM: %.1f%%", $3/$2 * 100.0}'
           '';
           interval = 5;
           color = "#ff8844";
