@@ -229,26 +229,27 @@
         main = {
           markup = "pango";
           full_text = "";
-          align = "center";
+#          align = "center";
           color = "#bada55";
-          separator=false;
-          separator_block_width = 15;
+ #         separator = false;
+  #        separator_block_width = 15;
         };
         
         title = lib.hm.dag.entryAfter [ "main" ] {
-          align = "center";
+          align = "left";
           command = "xtitle";
           interval = 1;
           color = "#ff8844";
+          separator = false;
         };
                
         date = lib.hm.dag.entryAfter [ "title" ] {
-          min_width = 50;
+          min_width = 70;
           align = "right";
           command = "echo \"$(date +'%a %d %b')\"";
           interval = 1;
           color = "#5566aa";
-          separator=false;
+          separator = false;
         };
         
         time = lib.hm.dag.entryAfter [ "date" ] {
@@ -257,7 +258,7 @@
           command = "echo \"$(date +'%H:%M')\"";
           interval = 1;
           color = "#33aa44";
-          separator=false;
+          separator = false;
         };
         
         battery = lib.hm.dag.entryAfter [ "time" ] {
