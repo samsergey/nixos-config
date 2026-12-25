@@ -68,7 +68,7 @@
           trayOutput = "primary";
           # i3barCommand = "i3bar --transparency";
           fonts = {
-            names = [ "Source Code Pro" g];
+            names = [ "Source Code Pro" ];
             size = 14.0;
           };
           colors = {
