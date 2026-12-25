@@ -114,9 +114,9 @@
         "Mod4+o" = "exec libreoffice";
         "Mod4+m" = "exec wxmaxima";
         "Print" = "exec scrot";
-        "Menu" = "exec rofi -show drun -lines 3 -width 20 -bw 1 -font 'SFNS Display 16'";
-        "Shift+Menu" = "exec rofi -show run -lines 3 -width 20 -bw 1 -font 'SFNS Display 16'";
-        "Mod4+d" = "exec rofi -show run -lines 3 -width 20 -bw 1 -font 'SFNS Display 16'";
+        "Menu" = "exec rofi -show drun -lines 3 -width 20 -bw 1 -font 'sans 16'";
+        "Shift+Menu" = "exec rofi -show run -lines 3 -width 20 -bw 1 -font 'sans 16'";
+        "Mod4+d" = "exec rofi -show run -lines 3 -width 20 -bw 1 -font 'sans 16'";
 
         # Фокус
         "Mod4+Left" = "focus left";
