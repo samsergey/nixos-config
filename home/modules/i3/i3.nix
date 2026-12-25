@@ -227,7 +227,7 @@
     bars = {
       top = {      
         title = lib.hm.dag.entryAfter [ "main" ] {
-          min_width = 70;
+          min_width = 0;
           align = "left";
           command = "xtitle";
           interval = 1;
