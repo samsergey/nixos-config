@@ -225,17 +225,9 @@
     enable = true;
 
     bars = {
-      top = {
- #        main = {
- #          markup = "pango";
- #          full_text = "Test";
- #          align = "left";
- #          color = "#bada55";
- # #         separator = false;
- #  #        separator_block_width = 15;
- #        };
-        
+      top = {      
         title = lib.hm.dag.entryAfter [ "main" ] {
+          min_width = 700;
           align = "left";
           command = "xtitle";
           interval = 1;
