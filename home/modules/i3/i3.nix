@@ -273,6 +273,7 @@
           interval = 5; # Обновлять каждые 5 секунд
           color = "#ff8844";
           separator = false;
+        };
       };
     };
   };
