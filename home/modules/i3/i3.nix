@@ -220,13 +220,13 @@
       popup_during_fullscreen smart
     '';
   };
-  
+
+  # Я задаю конфигурацию i3blocks с помощью Home Manager  в NixOS. При этом появляются видимые разграничители между блоками. Как их убрать, заменив на пустое пространство?
   programs.i3blocks = {
     enable = true;
 
     bars = {
       top = {
-        # Имя бара произвольно, оно определяет имя файла в ~/.config/i3blocks/
         main = {
           markup = "pango";
           full_text = "";
@@ -242,18 +242,24 @@
           command = "xtitle";
           interval = 1;
           color = "#ff8844";
+          separator=false;
+          separator_block_width = 5;
         };
                
         date = lib.hm.dag.entryAfter [ "title" ] {
           command = "echo \"$(date +'%a %d %b')\"";
           interval = 1;
           color = "#5566aa";
+          separator=false;
+          separator_block_width = 5;
         };
         
         time = lib.hm.dag.entryAfter [ "date" ] {
           command = "echo \"$(date +'%H:%M')\"";
           interval = 1;
           color = "#33aa44";
+          separator=false;
+          separator_block_width = 5;
         };
         
         battery = lib.hm.dag.entryAfter [ "time" ] {
