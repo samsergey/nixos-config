@@ -228,12 +228,13 @@
       top = {
 
         main = {
+          color = "#ff8844";
           text = "";
           separator = true;
         };
 
         title = lib.hm.dag.entryAfter [ "main" ] {
-          min_width = 1200;
+          min_width = 1300;
           align = "left";
           command = "xtitle";
           interval = 1;
