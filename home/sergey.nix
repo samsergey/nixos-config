@@ -71,7 +71,7 @@ in
 
     rofi = {
       enable = true;
-      theme = "${pkgs.rofi}/share/rofi/themes/Arc-Dark.rasi";
+      theme = "${pkgs.rofi}/share/rofi/themes/fancy2.rasi";
     };
   };
 
