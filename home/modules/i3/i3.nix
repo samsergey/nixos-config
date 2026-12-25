@@ -232,12 +232,13 @@
         };
 
         title = lib.hm.dag.entryAfter [ "main" ] {
-          min_width = 1000;
-          align = "left";
-          command = "xtitle";
-          interval = 1;
-          color = "#ff8844";
-          separator = false;
+          command = "./adjust.sh"
+          # min_width = 1000;
+          # align = "left";
+          # command = "xtitle";
+          # interval = 1;
+          # color = "#ff8844";
+          # separator = false;
         };
                
         date = lib.hm.dag.entryAfter [ "title" ] {
