@@ -264,14 +264,15 @@
           command = "echo \"$(acpi -b | grep -E -o '[0-9][0-9]?[0-9]?%')\"";
           label = "⚡";
           interval = 30;
+          separator = false;
         };
 
         ram = lib.hm.dag.entryAfter [ "battery" ] {
           min_width = 70;
-          command = "echo \"$(free | awk '/^Mem:/ {printf \"RAM: %.1f%%\", $3/$2 * 100.0}')\"";
+          align = "center";
+          command = "echo \"$(free | awk '/^Mem:/ {printf \"M: %.1f%%\", $3/$2 * 100.0}')\"";
           interval = 5;
           color = "#ff8844";
-          separator = false;
         };
       };
     };
