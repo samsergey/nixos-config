@@ -233,7 +233,7 @@
           align = "center";
           color = "#bada55";
           separator=false;
-          separator_block_width = 5;
+          separator_block_width = 15;
         };
         
         title = lib.hm.dag.entryAfter [ "main" ] {
@@ -243,7 +243,7 @@
           interval = 1;
           color = "#ff8844";
           separator=false;
-          separator_block_width = 5;
+          separator_block_width = 15;
         };
                
         date = lib.hm.dag.entryAfter [ "title" ] {
@@ -259,7 +259,7 @@
           interval = 1;
           color = "#33aa44";
           separator=false;
-          separator_block_width = 5;
+          separator_block_width = 15;
         };
         
         battery = lib.hm.dag.entryAfter [ "time" ] {
