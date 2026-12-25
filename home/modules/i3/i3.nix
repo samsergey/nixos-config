@@ -228,8 +228,8 @@
       top = {
 
         main = {
-          color = "#ff8844";
-          text = "";
+          min_width = 10;
+          text = "|";
           separator = true;
         };
 
