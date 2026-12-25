@@ -221,63 +221,74 @@
     '';
   };
 
-  programs.i3blocks = {
-    enable = true;
+  programs = {
+    feh = {
+      enable = true;
+    };
     
-    bars = {     
-      top = {
-        main = {
-          text = "|";
-          separator = true;
-        };
+    rofi = {
+      enable = true;
+      theme = "${pkgs.rofi}/share/rofi/themes/transparent.rasi";
+    };
 
-        title = lib.hm.dag.entryAfter [ "main" ] {
-          align = "center";
-          command = "xtitle";
-          interval = 1;
-          color = "#ff8844";
-          separator = false;
-          separator_block = 15;
-        };
-               
-        date = lib.hm.dag.entryAfter [ "title" ] {
-          min_width = 100;
-          align = "center";
-          command = "echo \"$(date +'%a %d %b')\"";
-          interval = 1;
-          color = "#5566aa";
-          separator = false;
-        };
-        
-        time = lib.hm.dag.entryAfter [ "date" ] {
-          min_width = 50;
-          align = "center";
-          command = "echo \"$(date +'%H:%M')\"";
-          interval = 1;
-          color = "#33aa44";
-          separator = false;
-        };
-        
-        battery = lib.hm.dag.entryAfter [ "time" ] {
-          min_width = 50;
-          align = "left";
-          command = "echo \"$(acpi -b | grep -E -o '[0-9][0-9]?[0-9]?%')\"";
-          label = "⚡";
-          interval = 30;
-          separator = false;
-        };
-
-        ram = lib.hm.dag.entryAfter [ "battery" ] {
-          min_width = 70;
-          align = "center";
-          command = "echo \"$(free | awk '/^Mem:/ {printf \"M: %.1f%%\", $3/$2 * 100.0}')\"";
-          interval = 5;
-          color = "#ff8844";
+    i3blocks = {
+      enable = true;
+    
+      bars = {     
+        top = {
+          main = {
+            text = "|";
+            separator = true;
+          };
+          
+          title = lib.hm.dag.entryAfter [ "main" ] {
+            align = "center";
+            command = "xtitle";
+            interval = 1;
+            color = "#ff8844";
+            separator = false;
+            separator_block = 15;
+          };
+          
+          date = lib.hm.dag.entryAfter [ "title" ] {
+            min_width = 100;
+            align = "center";
+            command = "echo \"$(date +'%a %d %b')\"";
+            interval = 1;
+            color = "#5566aa";
+            separator = false;
+          };
+          
+          time = lib.hm.dag.entryAfter [ "date" ] {
+            min_width = 50;
+            align = "center";
+            command = "echo \"$(date +'%H:%M')\"";
+            interval = 1;
+            color = "#33aa44";
+            separator = false;
+          };
+          
+          battery = lib.hm.dag.entryAfter [ "time" ] {
+            min_width = 50;
+            align = "left";
+            command = "echo \"$(acpi -b | grep -E -o '[0-9][0-9]?[0-9]?%')\"";
+            label = "⚡";
+            interval = 30;
+            separator = false;
+          };
+          
+          ram = lib.hm.dag.entryAfter [ "battery" ] {
+            min_width = 70;
+            align = "center";
+            command = "echo \"$(free | awk '/^Mem:/ {printf \"M: %.1f%%\", $3/$2 * 100.0}')\"";
+            interval = 5;
+            color = "#ff8844";
+          };
         };
       };
     };
   };
-
+  
   services.screen-locker = {
     enable = true;
 

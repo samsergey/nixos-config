@@ -64,15 +64,6 @@ in
       enable = true;
       package = emacsBuild.user;
     };
-    
-    feh = {
-      enable = true;
-    };
-
-    rofi = {
-      enable = true;
-      theme = "${pkgs.rofi}/share/rofi/themes/transparent.rasi";
-    };
   };
 
   services = {
