@@ -226,14 +226,14 @@
 
     bars = {
       top = {
-        main = {
-          markup = "pango";
-          full_text = "Test";
-          align = "left";
-          color = "#bada55";
- #         separator = false;
-  #        separator_block_width = 15;
-        };
+ #        main = {
+ #          markup = "pango";
+ #          full_text = "Test";
+ #          align = "left";
+ #          color = "#bada55";
+ # #         separator = false;
+ #  #        separator_block_width = 15;
+ #        };
         
         title = lib.hm.dag.entryAfter [ "main" ] {
           align = "left";
