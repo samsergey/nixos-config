@@ -228,6 +228,7 @@
       top = {
 
         main = {
+          text = "";
           separator = true;
         };
 
