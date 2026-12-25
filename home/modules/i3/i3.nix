@@ -232,7 +232,7 @@
         };
 
         title = lib.hm.dag.entryAfter [ "main" ] {
-          command = "./adjust.sh"
+          command = "./adjust.sh";
           # min_width = 1000;
           # align = "left";
           # command = "xtitle";
