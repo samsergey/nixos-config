@@ -240,30 +240,29 @@
           command = "xtitle";
           interval = 1;
           color = "#ff8844";
-          separator=false;
-          separator_block_width = 15;
         };
                
         date = lib.hm.dag.entryAfter [ "title" ] {
-          min_width = 100;
+          min_width = 50;
+          align = "right";
           command = "echo \"$(date +'%a %d %b')\"";
           interval = 1;
           color = "#5566aa";
           separator=false;
-          separator_block_width = 5;
         };
         
         time = lib.hm.dag.entryAfter [ "date" ] {
-          min_width = 100;
+          min_width = 50;
+          align = "right";
           command = "echo \"$(date +'%H:%M')\"";
           interval = 1;
           color = "#33aa44";
           separator=false;
-          separator_block_width = 15;
         };
         
         battery = lib.hm.dag.entryAfter [ "time" ] {
-          min_width = 100;
+          min_width = 50;
+          align = "right";
           command = "echo \"$(acpi -b | grep -E -o '[0-9][0-9]?[0-9]?%')\"";
           label = "⚡";
           interval = 30;
