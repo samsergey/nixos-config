@@ -68,7 +68,7 @@
           trayOutput = "primary";
           # i3barCommand = "i3bar --transparency";
           fonts = {
-            names = [ "SFNS Display" "FontAwesome" ];
+            names = [ "Source Code Pro" g];
             size = 14.0;
           };
           colors = {
@@ -233,7 +233,6 @@
 
     i3blocks = {
       enable = true;
-    
       bars = {     
         top = {
           main = {
