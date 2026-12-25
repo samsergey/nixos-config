@@ -221,7 +221,6 @@
     '';
   };
 
-  # Я задаю конфигурацию i3blocks с помощью Home Manager  в NixOS. При этом появляются видимые разграничители между блоками. Как их убрать, заменив на пустое пространство?
   programs.i3blocks = {
     enable = true;
 
@@ -237,7 +236,6 @@
         };
         
         title = lib.hm.dag.entryAfter [ "main" ] {
-          min_width = 400;
           align = "center";
           command = "xtitle";
           interval = 1;
