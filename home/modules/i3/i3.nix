@@ -244,7 +244,7 @@
             align = "center";
             command = "xtitle";
             interval = 1;
-            font = mono;
+            font = "monospace";
             color = "#ff8844";
             separator = false;
             separator_block = 15;
