@@ -68,7 +68,7 @@
           trayOutput = "primary";
           # i3barCommand = "i3bar --transparency";
           fonts = {
-            names = [ "CMU Sans Serif" ];
+            names = [ "Noto Sans" ];
             size = 14.0;
           };
           colors = {
