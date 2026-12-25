@@ -228,8 +228,8 @@
       top = {
         main = {
           markup = "pango";
-          full_text = "";
-#          align = "center";
+          full_text = "Test";
+          align = "left";
           color = "#bada55";
  #         separator = false;
   #        separator_block_width = 15;
