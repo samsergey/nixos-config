@@ -226,16 +226,13 @@
     
     bars = {     
       top = {
-
         main = {
-          min_width = 10;
           text = "|";
           separator = true;
         };
 
         title = lib.hm.dag.entryAfter [ "main" ] {
-          min_width = 1300;
-          align = "left";
+          align = "center";
           command = "xtitle";
           interval = 1;
           color = "#ff8844";
