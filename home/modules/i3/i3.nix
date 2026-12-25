@@ -242,7 +242,7 @@
                
         date = lib.hm.dag.entryAfter [ "title" ] {
           min_width = 100;
-          align = "left";
+          align = "center";
           command = "echo \"$(date +'%a %d %b')\"";
           interval = 1;
           color = "#5566aa";
@@ -251,7 +251,7 @@
         
         time = lib.hm.dag.entryAfter [ "date" ] {
           min_width = 50;
-          align = "left";
+          align = "center";
           command = "echo \"$(date +'%H:%M')\"";
           interval = 1;
           color = "#33aa44";
