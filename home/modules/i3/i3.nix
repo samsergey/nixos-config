@@ -10,7 +10,7 @@
 
       # ── Шрифты ──────────────────────────────────────────────────────────
       fonts = {
-        names = [ "Source Code Pro" "SFNS Display" "FontAwesome" ];
+        names = [ "Source Code Pro" ];
         size = 13.0;
       };
 
@@ -68,7 +68,7 @@
           trayOutput = "primary";
           # i3barCommand = "i3bar --transparency";
           fonts = {
-            names = [ "PT Sans" ];
+            names = [ "Noto Sans" ];
             size = 14.0;
           };
           colors = {
@@ -244,6 +244,7 @@
             align = "center";
             command = "xtitle";
             interval = 1;
+            font = "mono";
             color = "#ff8844";
             separator = false;
             separator_block = 15;
