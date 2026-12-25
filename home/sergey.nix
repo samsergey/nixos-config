@@ -71,7 +71,7 @@ in
 
     rofi = {
       enable = true;
-      theme = "${pkgs.rofi}/share/rofi/themes/lb.rasi";
+      theme = "${pkgs.rofi}/share/rofi/themes/iggy.rasi";
     };
   };
 
