@@ -232,7 +232,7 @@
         };
 
         title = lib.hm.dag.entryAfter [ "main" ] {
-          min_width = 1500;
+          min_width = 1200;
           align = "left";
           command = "xtitle";
           interval = 1;
