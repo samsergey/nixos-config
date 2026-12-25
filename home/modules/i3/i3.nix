@@ -227,7 +227,7 @@
     bars = {
       top = {      
         title = lib.hm.dag.entryAfter [ "main" ] {
-          min_width = 700;
+          min_width = 70;
           align = "left";
           command = "xtitle";
           interval = 1;
@@ -236,8 +236,8 @@
         };
                
         date = lib.hm.dag.entryAfter [ "title" ] {
-          min_width = 70;
-          align = "right";
+          min_width = 100;
+          align = "left";
           command = "echo \"$(date +'%a %d %b')\"";
           interval = 1;
           color = "#5566aa";
@@ -246,7 +246,7 @@
         
         time = lib.hm.dag.entryAfter [ "date" ] {
           min_width = 50;
-          align = "right";
+          align = "left";
           command = "echo \"$(date +'%H:%M')\"";
           interval = 1;
           color = "#33aa44";
@@ -255,7 +255,7 @@
         
         battery = lib.hm.dag.entryAfter [ "time" ] {
           min_width = 50;
-          align = "right";
+          align = "left";
           command = "echo \"$(acpi -b | grep -E -o '[0-9][0-9]?[0-9]?%')\"";
           label = "⚡";
           interval = 30;
