@@ -237,6 +237,7 @@
           interval = 1;
           color = "#ff8844";
           separator = false;
+          separator_block = 15;
         };
                
         date = lib.hm.dag.entryAfter [ "title" ] {
