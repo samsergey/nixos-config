@@ -267,9 +267,7 @@
         };
 
         ram = lib.hm.dag.entryAfter [ "battery" ] {
-          command = ''
-            free | awk '/^Mem:/ {printf "%.1f%%", $3/$2 * 100.0}'
-          '';       
+          command = "free | awk 'RAM:/ {printf "%.1f%%", $3/$2 * 100.0}'";       
           interval = 5; # Обновлять каждые 5 секунд
           color = "#ff8844";
           separator = false;
