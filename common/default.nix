@@ -219,7 +219,7 @@ in
   system.stateVersion = "21.11";
 
   # Именование поколения (опционально):
-  # system.nixos.label = "stable-26.05-tuxedo";
+  system.nixos.label = "stable-26.11-tuxedo";
   # Для сохранения именованного поколения и защиты от сборщика мусора:
   #   sudo nix-env -p /nix/var/nix/profiles/{name} --set /nix/var/nix/profiles/system
 }
