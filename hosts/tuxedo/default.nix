@@ -107,7 +107,10 @@ in
     # ── Печать ──────────────────────────────────────────────────────────────
     printing = {
       enable = true;
-      drivers = with pkgs; [ hplip pkgs.gutenprint ];
+      drivers = with pkgs; [
+        hplip
+        pkgs.gutenprint
+      ];
       browsing = true;
       browsedConf = ''
 BrowseDNSSDSubTypes _cups,_print
@@ -118,8 +121,10 @@ CreateIPPPrinterQueues All
     };
 
     # Avahi (mDNS/DNS-SD) — обнаружение сетевых принтеров и сервисов.
-    avahi.enable = true;
-    avahi.nssmdns4 = true;    
+    avahi = {
+      enable = true; 
+      nssmdns4 = true;
+    };
   };
 
   # ── Сетевой диск CIFS ─────────────────────────────────────────────────────

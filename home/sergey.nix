@@ -29,20 +29,13 @@ in
   # ── Импорты модулей ───────────────────────────────────────────────────────
   # Каждый модуль — отдельный .nix файл с настройками соответствующей области.
   imports = [
-    # Базовые
     ./modules/git.nix
     ./modules/mime.nix
-    # Окружение
     ./modules/i3/i3.nix
     ./modules/fish.nix
-    # Научный стек (переопределяет пакеты)
     ./modules/haskell.nix
     ./modules/latex.nix
   ];
-
-  # Версия состояния Home Manager.
-  # НЕ менять: определяет совместимость с данными пользователя.
-  home.stateVersion = "24.11";
 
   # ── Emacs ─────────────────────────────────────────────────────────────────
   # programs.emacs — модуль Home Manager. Устанавливает Emacs с пакетами
@@ -84,11 +77,8 @@ in
     monitor-scripts              # Перемещение рабочих пространств для одного и двух мониторов
 
     # ── Темы оформления ──
-    numix-icon-theme-circle      # Круглые значки Numix Circle
-    # lxappearance                 # Настройка тем оформления GTK, значков и шрифтов
-    #xfce4-icon-theme
-    #paper-icon-theme
-    #elementary-xfce-icon-theme
+    numix-icon-theme-circle 
+    xfce4-icon-theme 
 
     # ── Разработка и программирование ──
     cmake                        # Система автоматизации сборки проектов
@@ -148,9 +138,7 @@ in
     ".emacs.d/init.el".source = ./configs/emacs/init.el;
   };
   
-  home.sessionVariables = {
-    ICC = "$HOME/nixos-config/home/modules/preprint/icc";
-  };
+  home.sessionVariables.ICC = "$HOME/nixos-config/home/modules/preprint/icc";
   
   # ── Шрифты (fontconfig для пользователя) ──────────────────────────────────
   # Включает управление fontconfig в Home Manager: шрифты из home.packages
@@ -183,26 +171,20 @@ in
 
   gtk = {
     enable = true;
-
-    theme = {
-      name = "Adwaita-dark";
-    };
-    
-    iconTheme = {
-      name = "Numix";
-    };
-
+    gtk4.theme = null;
+    theme.name = "Adwaita-dark";
+    iconTheme.name = "Numix";
     font = {
       name = "Noto Sans";
       size = 13;
     };
-    
-    gtk4.theme = null;
   };
   
-  nix = {
-    settings.experimental-features = [ "nix-command" "flakes" ];
-  };
+  nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
   systemd.user.startServices = "sd-switch";
+
+  # Версия состояния Home Manager.
+  # НЕ менять: определяет совместимость с данными пользователя.
+  home.stateVersion = "24.11";
 }
