@@ -81,7 +81,7 @@ in
     xkill                        # Принудительное закрытие окон мышкой
     xlayoutdisplay               # Управление конфигурацией мониторов
     xtitle
-    monitor-scripts
+    monitor-scripts              # Перемещение рабочих пространств для одного и двух мониторов
 
     # ── Темы оформления ──
     numix-icon-theme-circle      # Круглые значки Numix Circle
@@ -122,7 +122,7 @@ in
     qview                        # Быстрый просмотрщик изображений
     scrot                        # Консольная утилита для создания скриншотов
     shutter                      # Инструмент для создания и редактирования скриншотов
-    preprint
+    preprint                     # Подготовка изображений к печати
 
     # ── Мультимедиа (аудио и видео) ──
     alsa-tools                   # Дополнительные утилиты ALSA
@@ -145,10 +145,7 @@ in
   home.file = {
     ".config/lxterminal/lxterminal.conf".source = ./configs/lxterminal/lxterminal.conf;
     ".config/qView/qView.conf".source = ./configs/qView/qView.conf;
-
-    # Конфигурация Emacs
     ".emacs.d/init.el".source = ./configs/emacs/init.el;
-    
   };
   
   home.sessionVariables = {
@@ -169,10 +166,10 @@ in
   #   блокировать экран при suspend/hibernate (устраняет предупреждение
   #   «Ни один из инструментов блокировки экрана не был запущен»).
   xfconf.settings = {
-    xfce4-power-manager = {
-      "xfce4-power-manager/logind-handle-lid-switch" = true;
-      "xfce4-power-manager/lock-screen-suspend-hibernate" = false;
-    };
+    # xfce4-power-manager = {
+    #   "xfce4-power-manager/logind-handle-lid-switch" = true;
+    #   "xfce4-power-manager/lock-screen-suspend-hibernate" = false;
+    # };
 
     xsettings = {
       "Net/ThemeName" = "Adwaita-dark";
@@ -195,10 +192,9 @@ in
       name = "Numix";
     };
 
-    # Добавьте эту часть
     font = {
-      name = "Noto Sans";      # название шрифта
-      size = 13;               # размер шрифта
+      name = "Noto Sans";
+      size = 13;
     };
     
     gtk4.theme = null;
