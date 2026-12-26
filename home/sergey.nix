@@ -31,7 +31,7 @@ in
   imports = [
     ./modules/git.nix
     ./modules/mime.nix
-    ./modules/i3/i3.nix
+    ./modules/i3.nix
     ./modules/fish.nix
     ./modules/haskell.nix
     ./modules/latex.nix
