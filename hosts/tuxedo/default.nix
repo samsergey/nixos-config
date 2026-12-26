@@ -13,7 +13,7 @@ let
   hostname = "tuxedo";
     
   RESTIC_REPO = "/run/media/sergey/TOSHIBA EXT/restic-tuxedo";
-  restic-home = "sudo restic -r \"${RESTIC_REPO}\""
+  restic-home = "sudo restic -r \"${RESTIC_REPO}\"";
 in 
 {
   # ── Импорты ───────────────────────────────────────────────────────────────
