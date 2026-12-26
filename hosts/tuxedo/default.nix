@@ -46,6 +46,9 @@ in
     kernelParams = ["resume=/dev/disk/by-uuid/ee477b47-c37d-44ab-b3e1-c2907f77ffb7"];
     resumeDevice = "/dev/disk/by-uuid/ee477b47-c37d-44ab-b3e1-c2907f77ffb7";
   };
+
+  # Управление питанием (совместимо с TLP ниже).
+  powerManagement.enable = true;
   
   # ── Сервисы ──────────────────────────────────────────────────
   services = {
@@ -85,6 +88,32 @@ in
         STOP_CHARGE_THRESH_BAT0 = 80;
       };
     };
+
+    # GUI для Bluetooth (трей-апплет)
+    blueman.enable = true;
+
+    # UPower отключён: при включении xfce4-power-manager начинал перехватывать
+    # события крышки и пытаться блокировать экран, что вызывало всплывающее
+    # предупреждение «Ни один из инструментов блокировки экрана не был запущен».
+    # (Актуально для ноутбука; на мини-ПК без крышки также безопасно.)
+    upower.enable = false;
+
+    # ── Печать ──────────────────────────────────────────────────────────────
+    printing = {
+      enable = true;
+      drivers = with pkgs; [ hplip pkgs.gutenprint ];
+      browsing = true;
+      browsedConf = ''
+BrowseDNSSDSubTypes _cups,_print
+BrowseLocalProtocols all
+BrowseRemoteProtocols all
+CreateIPPPrinterQueues All
+'';
+    };
+
+    # Avahi (mDNS/DNS-SD) — обнаружение сетевых принтеров и сервисов.
+    avahi.enable = true;
+    avahi.nssmdns4 = true;    
   };
 
   # ── Сетевой диск CIFS ─────────────────────────────────────────────────────
@@ -208,5 +237,11 @@ in
     };
 
     dconf.enable = true;
+  };
+
+  environment = {
+    systemPackages = with pkgs; [
+       xfce4-power-manager
+    ];
   };
 }

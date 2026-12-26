@@ -49,9 +49,6 @@ in
     };
   };
 
-  # Управление питанием (совместимо с TLP ниже).
-  powerManagement.enable = true;
-
   # ── Сеть ──────────────────────────────────────────────────────────────────
   networking = {
     # NetworkManager — общий слой управления сетью для обеих машин.
@@ -79,15 +76,6 @@ in
 
   # ── Сервисы ───────────────────────────────────────────────────────────────  
   services = {
-    # GUI для Bluetooth (трей-апплет)
-    blueman.enable = true;
-
-    # UPower отключён: при включении xfce4-power-manager начинал перехватывать
-    # события крышки и пытаться блокировать экран, что вызывало всплывающее
-    # предупреждение «Ни один из инструментов блокировки экрана не был запущен».
-    # (Актуально для ноутбука; на мини-ПК без крышки также безопасно.)
-    upower.enable = false;
-
     # Порядок элементов в статус-баре dwm-status.
     dwm-status.settings.order = ["backlight" "battery"];
 
@@ -121,23 +109,6 @@ in
     # Виртуальная файловая система GNOME (для pcmanfm и других GTK-приложений).
     gvfs.enable = true;
 
-    # ── Печать ──────────────────────────────────────────────────────────────
-    printing = {
-      enable = true;
-      drivers = with pkgs; [ hplip pkgs.gutenprint ];
-      browsing = true;
-      browsedConf = ''
-BrowseDNSSDSubTypes _cups,_print
-BrowseLocalProtocols all
-BrowseRemoteProtocols all
-CreateIPPPrinterQueues All
-'';
-    };
-
-    # Avahi (mDNS/DNS-SD) — обнаружение сетевых принтеров и сервисов.
-    avahi.enable = true;
-    avahi.nssmdns4 = true;
-
     languagetool = {
       enable = true;
       port = 8081;
@@ -150,14 +121,6 @@ CreateIPPPrinterQueues All
     # Fish как системная оболочка.
     fish = {
       enable = true;
-      # Добавляем путь к профилю Home Manager в $PATH.
-      # Это обходной путь: при useUserPackages = true пакеты Home Manager
-      # должны быть в /etc/profiles/per-user/sergey/bin, но из-за конфликта
-      # каталогов они оказались в /nix/var/nix/profiles/per-user/sergey/profile/bin.
-      # fish_add_path не добавляет дубликаты при повторном вызове.
-      # shellInit = ''
-      #   fish_add_path /nix/var/nix/profiles/per-user/sergey/profile/bin
-      # '';
     };
 
     # Поддержка запуска бинарников, собранных для обычных дистрибутивов (FHS).
@@ -205,7 +168,6 @@ CreateIPPPrinterQueues All
         # XFCE-компоненты (панель, настройки, менеджер питания)
         xfconf
         xfce4-panel
-        xfce4-power-manager
         xfce4-settings
         xfwm4-themes
         
