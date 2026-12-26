@@ -20,6 +20,10 @@ let
   # flclashx = pkgs.callPackage ./pkgs/flclashx/flclashx.nix {};
 in
 {
+  imports = [
+    ./modules/xserver.nix
+  ];
+
   # ── Загрузчик ─────────────────────────────────────────────────────────────
   boot = {
     loader = {
@@ -73,41 +77,11 @@ in
 
   # ── Сервисы ───────────────────────────────────────────────────────────────  
   services = {
-    # Display Manager: автологин в i3 без экрана входа.
-    displayManager = {
-      defaultSession = "none+i3";
-      autoLogin = {
-        enable = true;
-        user = "sergey";
-      };
-    };
-
     # Запускает сервер Language Tools для Emacs
     languagetool = {
       enable = true;
       port = 8081;
     };
-
-    # ── X11 / i3 ────────────────────────────────────────────────────────────
-    xserver = {
-      enable = true;
-      autorun = true;
-      windowManager.i3.enable = true;
-      displayManager.lightdm.enable = true;
-
-      # Раскладка: переключение Caps Lock, индикатор Caps Lock.
-      xkb = {
-        model = "Microsoft";
-        options = "grp:caps_toggle,grp_led:caps";
-        layout = "us,ru";
-      };
-
-      # Таймаут xautolock (10000 секунд ≈ 2.8 часа).
-      xautolock.time = 10000;
-    };
-
-    # Виртуальная файловая система GNOME (для pcmanfm и других GTK-приложений).
-    gvfs.enable = true;
   };
   
   # ── Программы ─────────────────────────────────────────────────────────────
@@ -118,22 +92,6 @@ in
     nix-ld.enable = true;
   };
 
-  # ── Шрифты (системные, доступны root и всем пользователям) ────────────────
-  fonts = {
-    packages = with pkgs; [
-      source-code-pro
-      source-sans-pro
-      source-serif-pro
-    ];
-    fontconfig = {
-      defaultFonts = {
-        serif = [ "Source Serif Pro" "DejaVu Serif" ];
-        sansSerif = [ "Noto Sans" "DejaVu Sans" ];
-        monospace = [ "Source Code Pro" ];
-      };
-    };
-  };
-
   # ── Системные пакеты (доступны root и всем пользователям) ─────────────────
   # Пользовательские пакеты (sergey) — см. home/sergey.nix.
   environment = {
@@ -142,35 +100,18 @@ in
       ++ (with pkgs; [
         # Системные утилиты
         acpi
-        cifs-utils
         fish
         git
         home-manager
         htop
+        # flclashx # FlClashX (VPN-клиент)
         p7zip
         unrar
         unzip
         usbutils
-        inxi
         pciutils
-        restic
-        
-        # XFCE-компоненты (панель, настройки, менеджер питания)
+        restic      
         xfconf
-        xfce4-panel
-        xfce4-settings
-        xfwm4-themes
-        
-        # Системные библиотеки (OpenGL, сжатие)
-        freeglut
-        libGL
-        libGLU
-        mesa
-        zlib
-        zlib.dev
-        
-        # FlClashX (VPN-клиент)
-        # flclashx
       ]);
 
     etc."emacs/site-start.el".text = builtins.readFile ./configs/emacs/site-start.el;
@@ -213,4 +154,3 @@ in
     stateVersion = "21.11";
   };
 }
-

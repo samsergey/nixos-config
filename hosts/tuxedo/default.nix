@@ -12,8 +12,8 @@
 let
   hostname = "tuxedo";
     
-  RESTIC_REPO = "/run/media/sergey/TOSHIBA EXT/restic-tuxedo";
-  restic-home = "sudo restic -r \"${RESTIC_REPO}\"";
+  restic-repo = "/run/media/sergey/TOSHIBA EXT/restic-tuxedo";
+  restic-home = "sudo restic -r \"${restic-repo}\"";
 
   # Предупреждение о разряженной батарее
   i3-battery-popup = pkgs.callPackage ./pkgs/i3-battery-popup { };
@@ -57,10 +57,7 @@ in
   powerManagement.enable = true;
   
   # ── Сервисы ──────────────────────────────────────────────────
-  services = {
-    # Порядок элементов в статус-баре dwm-status.
-    # dwm-status.settings.order = ["backlight" "battery"];
-    
+  services = {   
     # ── Поведение при закрытии крышки ───────────────────────────────────────
     # Приостановка (suspend) при закрытии крышки.
     # Ранее xfce4-power-manager пытался блокировать экран и выдавал предупреждение;
@@ -257,6 +254,7 @@ CreateIPPPrinterQueues All
     systemPackages = with pkgs; [
       xfce4-power-manager
       i3-battery-popup
+      cifs-utils
     ];
   };
 }
