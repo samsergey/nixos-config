@@ -17,7 +17,7 @@ let
 
   # Предупреждение о разряженной батарее
   i3-battery-popup = pkgs.callPackage ./pkgs/i3-battery-popup { };
-in g
+in
 {
   # ── Импорты ───────────────────────────────────────────────────────────────
   # hardware-configuration.nix генерируется на этой машине командой
