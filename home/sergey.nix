@@ -97,10 +97,10 @@ in
     xtitle
 
     # ── Темы оформления ──
-    numix-icon-theme-circle      # Круглые значки Numix Circle
-    xfce4-icon-theme
-    paper-icon-theme
-    elementary-xfce-icon-theme
+    #numix-icon-theme-circle      # Круглые значки Numix Circle
+    #xfce4-icon-theme
+    #paper-icon-theme
+    #elementary-xfce-icon-theme
 
     # ── Разработка и программирование ──
     cmake                        # Система автоматизации сборки проектов
@@ -147,7 +147,7 @@ in
     vlc                          # Универсальный медиаплеер
 
     # ── Сеть и Интернет ──
-#    chromium                     # Браузер с открытым исходным кодом
+    chromium                     # Браузер с открытым исходным кодом
     vivaldi                      # Браузер на базе Chromium с кастомизацией
     yandex-disk                  # Клиент синхронизации Облака Яндекса
     zoom-us                      # Клиент для видеоконференций Zoom    
