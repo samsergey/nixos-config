@@ -97,7 +97,7 @@ in
     xtitle
 
     # ── Темы оформления ──
-    #numix-icon-theme-circle      # Круглые значки Numix Circle
+    numix-icon-theme-circle      # Круглые значки Numix Circle
     #xfce4-icon-theme
     #paper-icon-theme
     #elementary-xfce-icon-theme
