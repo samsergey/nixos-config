@@ -13,6 +13,7 @@ let
   hostname = "tuxedo";
     
   RESTIC_REPO = "/run/media/sergey/TOSHIBA EXT/restic-tuxedo";
+  restic-home = "sudo restic -r \"${RESTIC_REPO}\""
 in 
 {
   # ── Импорты ───────────────────────────────────────────────────────────────
@@ -193,11 +194,11 @@ in
     fish= {    
       shellAliases = {
         nixos-switch = "sudo nixos-rebuild switch --flake .#${hostname}";
-        nixos-build = "sudo nixos-rebuild build --flake .#${hostname}";
-        nixos-test = "sudo nixos-rebuild test --flake .#${hostname}";
-        restic-home-update = "sudo restic -r \"${RESTIC_REPO}\" backup /home/sergey --tag updated";
-        restic-snapshots = "sudo restic -r \"${RESTIC_REPO}\" snapshots";
-        restic-home = "sudo restic -r \"${RESTIC_REPO}\"";
+        nixos-build  = "sudo nixos-rebuild build --flake .#${hostname}";
+        nixos-test   = "sudo nixos-rebuild test --flake .#${hostname}";
+
+        restic-home-update = "${restic-home} backup /home/sergey --tag updated";
+        restic-snapshots   = "${restic-home} snapshots";
       };
     };
 
