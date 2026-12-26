@@ -166,10 +166,10 @@ in
   #   блокировать экран при suspend/hibernate (устраняет предупреждение
   #   «Ни один из инструментов блокировки экрана не был запущен»).
   xfconf.settings = {
-    # xfce4-power-manager = {
-    #   "xfce4-power-manager/logind-handle-lid-switch" = true;
-    #   "xfce4-power-manager/lock-screen-suspend-hibernate" = false;
-    # };
+    xfce4-power-manager = {
+      "xfce4-power-manager/logind-handle-lid-switch" = true;
+      "xfce4-power-manager/lock-screen-suspend-hibernate" = false;
+    };
 
     xsettings = {
       "Net/ThemeName" = "Adwaita-dark";
