@@ -89,8 +89,6 @@ in
     automirror                   # Автоматическая настройка зеркал (опционально)
     autotiling                   # Автоматическое чередование окон в i3
     dmenu                        # Динамическое меню/запускальщик для i3
-    #i3blocks                     # Настраиваемая статус-бар панель для i3
-    # lxappearance                 # Настройка тем оформления GTK, значков и шрифтов
     lxqt.lxqt-policykit          # Агент аутентификации Polkit для графических сессий
     xkill                        # Принудительное закрытие окон мышкой
     xlayoutdisplay               # Управление конфигурацией мониторов
@@ -98,9 +96,10 @@ in
 
     # ── Темы оформления ──
     numix-icon-theme-circle      # Круглые значки Numix Circle
+    # lxappearance                 # Настройка тем оформления GTK, значков и шрифтов
     #xfce4-icon-theme
     #paper-icon-theme
-    elementary-xfce-icon-theme
+    #elementary-xfce-icon-theme
 
     # ── Разработка и программирование ──
     cmake                        # Система автоматизации сборки проектов

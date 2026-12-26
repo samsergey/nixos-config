@@ -10,6 +10,8 @@
 { config, pkgs, ... }:
 
 let
+  hostname = "tuxedo"
+    
   RESTIC_REPO = "/run/media/sergey/TOSHIBA EXT/restic-tuxedo";
 in 
 {
@@ -28,7 +30,7 @@ in
   nixpkgs.hostPlatform = "x86_64-linux";
 
   # ── Имя хоста ─────────────────────────────────────────────────────────────
-  networking.hostName = "tuxedo";
+  networking.hostName = "${hostname}";
 
   # ── Часовой пояс ──────────────────────────────────────────────────────────
   # Общее поведение аппаратных часов (time.hardwareClockInLocalTime) остаётся
@@ -190,9 +192,9 @@ in
   programs = {
     fish= {    
       shellAliases = {
-        nixos-switch = "sudo nixos-rebuild switch --flake .#tuxedo";
-        nixos-build = "sudo nixos-rebuild build --flake .#tuxedo";
-        nixos-test = "sudo nixos-rebuild test --flake .#tuxedo";
+        nixos-switch = "sudo nixos-rebuild switch --flake .#${hostname}";
+        nixos-build = "sudo nixos-rebuild build --flake .#${hostname}";
+        nixos-test = "sudo nixos-rebuild test --flake .#${hostname}";
         restic-home-update = "sudo restic -r \"${RESTIC_REPO}\" backup /home/sergey --tag updated";
         restic-snapshots = "sudo restic -r \"${RESTIC_REPO}\" snapshots";
         restic-home = "sudo restic -r \"${RESTIC_REPO}\"";
