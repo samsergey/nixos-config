@@ -86,7 +86,6 @@ in
     languagetool = {
       enable = true;
       port = 8081;
-      public = false;
     };
 
     # ── X11 / i3 ────────────────────────────────────────────────────────────
@@ -114,10 +113,7 @@ in
   # ── Программы ─────────────────────────────────────────────────────────────
   programs = {
     # Fish как системная оболочка.
-    fish = {
-      enable = true;
-    };
-
+    fish.enable = true;
     # Поддержка запуска бинарников, собранных для обычных дистрибутивов (FHS).
     nix-ld.enable = true;
   };
@@ -192,15 +188,8 @@ in
   # };
 
   # ── Nixpkgs ───────────────────────────────────────────────────────────────
-  nixpkgs = {
-    config = {
-#      allowBroken = false;
-      # требуется vivaldi
-      allowUnfree = true;
-      # openssl-1.1.1w требуется некоторыми старыми пакетами (например, zoom-us).
-      # permittedInsecurePackages = [ "openssl-1.1.1w" ];
-    };
-  };
+  # требуется vivaldi
+  nixpkgs.config.allowUnfree = true;
 
   # ── Пользователи ──────────────────────────────────────────────────────────
   users.users.sergey = {
@@ -213,12 +202,15 @@ in
   home-manager.backupFileExtension = "hmbck";
   
   # ── Версия состояния ──────────────────────────────────────────────────────
-  # НЕ менять: определяет совместимость с данными, созданными при первой установке.
-  system.stateVersion = "21.11";
+  system = {
+    # Именование поколения (опционально).
+    # Для сохранения именованного поколения и защиты от сборщика мусора:
+    #   sudo nix-env -p /nix/var/nix/profiles/{name} --set /nix/var/nix/profiles/system
+    nixos.label = "stable-26.11-tuxedo";
 
-  # Именование поколения (опционально):
-  system.nixos.label = "stable-26.11-tuxedo";
-  # Для сохранения именованного поколения и защиты от сборщика мусора:
-  #   sudo nix-env -p /nix/var/nix/profiles/{name} --set /nix/var/nix/profiles/system
+    # НЕ менять:
+    # определяет совместимость с данными, созданными при первой установке.
+    stateVersion = "21.11";
+  };
 }
 

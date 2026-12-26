@@ -48,6 +48,9 @@ in
   boot = {
     kernelParams = ["resume=/dev/disk/by-uuid/ee477b47-c37d-44ab-b3e1-c2907f77ffb7"];
     resumeDevice = "/dev/disk/by-uuid/ee477b47-c37d-44ab-b3e1-c2907f77ffb7";
+    
+    # CIFS нужен для монтирования сетевого диска (см. hosts/tuxedo/default.nix).
+    supportedFilesystems = [ "cifs" ];
   };
 
   # Управление питанием (совместимо с TLP ниже).
@@ -56,7 +59,7 @@ in
   # ── Сервисы ──────────────────────────────────────────────────
   services = {
     # Порядок элементов в статус-баре dwm-status.
-    dwm-status.settings.order = ["backlight" "battery"];
+    # dwm-status.settings.order = ["backlight" "battery"];
     
     # ── Поведение при закрытии крышки ───────────────────────────────────────
     # Приостановка (suspend) при закрытии крышки.
@@ -128,10 +131,6 @@ CreateIPPPrinterQueues All
   };
 
   # ── Сетевой диск CIFS ─────────────────────────────────────────────────────
-  
-  # CIFS нужен для монтирования сетевого диска (см. hosts/tuxedo/default.nix).
-  boot.supportedFilesystems = [ "cifs" ];
-  
   # Монтирует сетевую папку с сервера 10.5.0.5.
   # x-systemd.automount — монтирование по требованию (при первом доступе).
   # x-systemd.idle-timeout=60 — размонтирование через 60 секунд простоя.
