@@ -82,6 +82,7 @@ in
       };
     };
 
+    # Запускает сервер Language Tools для Emacs
     languagetool = {
       enable = true;
       port = 8081;
@@ -196,7 +197,7 @@ in
       allowBroken = false;
       allowUnfree = true;
       # openssl-1.1.1w требуется некоторыми старыми пакетами (например, zoom-us).
-      permittedInsecurePackages = [ "openssl-1.1.1w" ];
+      # permittedInsecurePackages = [ "openssl-1.1.1w" ];
     };
   };
 
