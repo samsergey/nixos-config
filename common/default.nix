@@ -82,6 +82,13 @@ in
       };
     };
 
+    languagetool = {
+      enable = true;
+      port = 8081;
+      public = false;
+    };
+  };
+
     # ── X11 / i3 ────────────────────────────────────────────────────────────
     xserver = {
       enable = true;
