@@ -31,9 +31,6 @@ in
       };
       efi.canTouchEfiVariables = true;
     };
-
-    # CIFS нужен для монтирования сетевого диска (см. hosts/tuxedo/default.nix).
-    supportedFilesystems = [ "cifs" ];
   };
 
   # ── Оборудование ──────────────────────────────────────────────────────────
@@ -57,13 +54,13 @@ in
       enable = true;
       wifi.backend = "wpa_supplicant";
     };
+
+    # Отключает проверку reverse path в firewall.
+    # Необходимо для корректной работы TUN-режима FlClashX (виртуальный интерфейс
+    # получает трафик, который не проходит обычную проверку маршрута).
+    firewall.checkReversePath = false;
   };
-
-  # Отключает проверку reverse path в firewall.
-  # Необходимо для корректной работы TUN-режима FlClashX (виртуальный интерфейс
-  # получает трафик, который не проходит обычную проверку маршрута).
-  networking.firewall.checkReversePath = false;
-
+  
   # ── Локализация ───────────────────────────────────────────────────────────
   i18n.defaultLocale = "ru_RU.UTF-8";
   console = {
@@ -105,12 +102,6 @@ in
 
     # Виртуальная файловая система GNOME (для pcmanfm и других GTK-приложений).
     gvfs.enable = true;
-
-    languagetool = {
-      enable = true;
-      port = 8081;
-      public = false;
-    };
   };
   
   # ── Программы ─────────────────────────────────────────────────────────────
@@ -148,10 +139,9 @@ in
       ++ (with pkgs; [
         # Системные утилиты
         acpi
-        btop
         cifs-utils
         fish
-        git            # нужен для nixos-rebuild --flake (flake видит только Git-файлы)
+        git
         home-manager
         htop
         p7zip

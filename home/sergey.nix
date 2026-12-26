@@ -50,6 +50,11 @@ in
   services = {
     network-manager-applet.enable = false;
     blueman-applet.enable = false;
+    languagetool = {
+      enable = true;
+      port = 8081;
+      public = false;
+    };
   };
   
   # ── Пользовательские пакеты ───────────────────────────────────────────────
@@ -57,6 +62,7 @@ in
   home.packages = with pkgs; [
     # ── Системные утилиты и файловые менеджеры ──
     axel                         # Консольный многопоточный загрузчик файлов
+    btop
     hardinfo2                    # Просмотр информации о железе и бенчмарки
     lxterminal                   # Легковесный эмулятор терминала
     pcmanfm                      # Легковесный файловый менеджер
