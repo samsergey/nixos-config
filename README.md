@@ -53,11 +53,10 @@ Home Manager применяется при общей пересборке NixOS
 │   │       └── site-start.el
 │   ├── default.nix
 │   ├── modules
-│   │   └── emacs.nix
+│   │   ├── emacs.nix
+│   │   └── x11.nix
 │   └── pkgs
-│       └── flclashx
-│           ├── default.nix
-│           └── src/
+│       └── flclashx\
 ├── flake.lock
 ├── flake.nix
 ├── home
@@ -81,21 +80,11 @@ Home Manager применяется при общей пересборке NixOS
 │   │   ├── latex.nix
 │   │   └── mime.nix
 │   ├── pkgs
-│   │   ├── elegant-emacs
-│   │   │   ├── default.nix
-│   │   │   └── src/
-│   │   ├── monitor-scripts
-│   │   │   ├── default.nix
-│   │   │   └── src/
-│   │   ├── preprint
-│   │   │   ├── README.md
-│   │   │   ├── default.nix
-│   │   │   └── src/
-│   │   ├── printcolormanager
-│   │   │   └── default.nix
-│   │   └── proofread
-│   │       ├── default.nix
-│   │       └── src/
+│   │   ├── elegant-emacs\
+│   │   ├── monitor-scripts\
+│   │   ├── preprint\
+│   │   ├── printcolormanager\
+│   │   └── proofread\
 │   └── sergey.nix
 └── hosts
     └── tuxedo
@@ -104,9 +93,7 @@ Home Manager применяется при общей пересборке NixOS
         ├── modules
         │   └── llama-cpp.nix
         └── pkgs
-            └── i3-battery-popup
-                ├── default.nix
-                └── src/
+            └── i3-battery-popup\
 ```
 
 Это сокращённая карта. Актуальный список отслеживаемых файлов:
