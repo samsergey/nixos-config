@@ -130,7 +130,7 @@ CreateIPPPrinterQueues All
   # ── Сетевой диск CIFS ─────────────────────────────────────────────────────
   
   # CIFS нужен для монтирования сетевого диска (см. hosts/tuxedo/default.nix).
-  boot.upportedFilesystems = [ "cifs" ];
+  boot.supportedFilesystems = [ "cifs" ];
   
   # Монтирует сетевую папку с сервера 10.5.0.5.
   # x-systemd.automount — монтирование по требованию (при первом доступе).
