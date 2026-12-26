@@ -31,7 +31,7 @@ in
   nixpkgs.hostPlatform = "x86_64-linux";
 
   # ── Имя хоста ─────────────────────────────────────────────────────────────
-  networking.hostName = "${hostname}";
+  networking.hostName = hostname;
 
   # ── Часовой пояс ──────────────────────────────────────────────────────────
   # Общее поведение аппаратных часов (time.hardwareClockInLocalTime) остаётся
