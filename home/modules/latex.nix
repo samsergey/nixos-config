@@ -24,6 +24,8 @@ let
   # Деривация определена в ../pkgs/printcolormanager.nix.
   # Устанавливает printcolormanager.sty в $tex/tex/latex/printcolormanager/.
   printcolormanager = pkgs.callPackage ../pkgs/printcolormanager {};
+  # Подготовка изображений к печати
+  preprint = pkgs.callPackage ../pkgs/preprint { }; 
 in
 {
   home = {
@@ -41,7 +43,8 @@ in
       poppler-utils            # Утилиты для работы с PDF (pdftotext, pdfinfo и т.д.)
       img2pdf                  # Конвертация изображений в PDF без потерь
       colord                   # Управление цветом, ICC-профили (в т.ч. FOGRA)
-
+      preprint                 # Подготовка изображений к печати
+      
       # ─── TeX Live ───
       # texliveSmall — базовое окружение TeX Live (scheme-small).
       # withPackages добавляет пакеты из списка ps.

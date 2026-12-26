@@ -24,16 +24,14 @@ in
   ];
 
   # ── Загрузчик ─────────────────────────────────────────────────────────────
-  boot = {
-    loader = {
-      systemd-boot = {
-        enable = true;
-        # Ограничение количества записей в меню загрузчика.
-        # Предотвращает переполнение /boot при частых nixos-rebuild.
-        configurationLimit = 10;
-      };
-      efi.canTouchEfiVariables = true;
+  boot.loader = {
+    systemd-boot = {
+      enable = true;
+      # Ограничение количества записей в меню загрузчика.
+      # Предотвращает переполнение /boot при частых nixos-rebuild.
+      configurationLimit = 10;
     };
+    efi.canTouchEfiVariables = true;
   };
 
   # ── Оборудование ──────────────────────────────────────────────────────────
@@ -61,7 +59,7 @@ in
     # Отключает проверку reverse path в firewall.
     # Необходимо для корректной работы TUN-режима FlClashX (виртуальный интерфейс
     # получает трафик, который не проходит обычную проверку маршрута).
-    firewall.checkReversePath = false;
+    # firewall.checkReversePath = false;
   };
   
   # ── Локализация ───────────────────────────────────────────────────────────
