@@ -14,7 +14,7 @@
       host = "127.0.0.1";
       port = 8080;
       threads = 8;
-      ctx-size = 32768g;
+      ctx-size = 32768;
       parallel = 1;
       n-gpu-layers = 0;
       reasoning = false;

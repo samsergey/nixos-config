@@ -65,6 +65,8 @@ Home Manager применяется при общей пересборке NixOS
 │   │   ├── haskell
 │   │   │   ├── config
 │   │   │   └── config.yaml
+│   │   ├── i3
+│   │   │   └── nixos-wp2.png
 │   │   ├── lxterminal
 │   │   │   └── lxterminal.conf
 │   │   └── qView
@@ -73,9 +75,7 @@ Home Manager применяется при общей пересборке NixOS
 │   │   ├── fish.nix
 │   │   ├── git.nix
 │   │   ├── haskell.nix
-│   │   ├── i3
-│   │   │   ├── i3.nix
-│   │   │   └── nixos-wp2.png
+│   │   ├── i3.nix
 │   │   ├── latex.nix
 │   │   └── mime.nix
 │   ├── pkgs
