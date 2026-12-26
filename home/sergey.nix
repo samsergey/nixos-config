@@ -22,20 +22,7 @@ let
   # Перемещение рабочих пространств для одного и двух мониторов
   monitor-scripts = pkgs.callPackage ./pkgs/monitor-scripts { };
 
-  # Предупреждение о разряженной батарее
-  i3-battery-popup = pkgs.callPackage ./pkgs/i3-battery-popup { };
-
-  isLaptop = osConfig.networking.hostName == "tuxedo";
-
-  # Определения специфические для ноутбука
-  tuxedo-programs = [
-    monitor-scripts
-    i3-battery-popup
-  ];
-
-  preprint = pkgs.callPackage ./pkgs/preprint { };
-  
-  minipc-programs = [];
+  preprint = pkgs.callPackage ./pkgs/preprint { }; 
 in
 {
   # ── Импорты модулей ───────────────────────────────────────────────────────
@@ -93,6 +80,7 @@ in
     xkill                        # Принудительное закрытие окон мышкой
     xlayoutdisplay               # Управление конфигурацией мониторов
     xtitle
+    monitor-scripts
 
     # ── Темы оформления ──
     numix-icon-theme-circle      # Круглые значки Numix Circle
@@ -150,7 +138,7 @@ in
     vivaldi                      # Браузер на базе Chromium с кастомизацией
     yandex-disk                  # Клиент синхронизации Облака Яндекса
     zoom-us                      # Клиент для видеоконференций Zoom    
-  ] ++ (if isLaptop then tuxedo-programs else minipc-programs);
+  ];
 
   # ── Конфигурационные файлы ─────────────────────────────────────────────
   home.file = {

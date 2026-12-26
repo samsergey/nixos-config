@@ -76,9 +76,6 @@ in
 
   # ── Сервисы ───────────────────────────────────────────────────────────────  
   services = {
-    # Порядок элементов в статус-баре dwm-status.
-    dwm-status.settings.order = ["backlight" "battery"];
-
     # Display Manager: автологин в i3 без экрана входа.
     displayManager = {
       defaultSession = "none+i3";

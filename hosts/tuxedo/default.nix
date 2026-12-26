@@ -14,6 +14,9 @@ let
     
   RESTIC_REPO = "/run/media/sergey/TOSHIBA EXT/restic-tuxedo";
   restic-home = "sudo restic -r \"${RESTIC_REPO}\"";
+
+  # Предупреждение о разряженной батарее
+  i3-battery-popup = pkgs.callPackage ./pkgs/i3-battery-popup { };
 in 
 {
   # ── Импорты ───────────────────────────────────────────────────────────────
@@ -21,7 +24,7 @@ in
   # `nixos-generate-config --show-hardware-config` и НИКОГДА не шарится
   # между хостами (описывает конкретное железо).
   imports = [
-    ./module/llama-cpp.nix
+    ./modules/llama-cpp.nix
     ./hardware-configuration.nix
   ];
 
@@ -52,6 +55,9 @@ in
   
   # ── Сервисы ──────────────────────────────────────────────────
   services = {
+    # Порядок элементов в статус-баре dwm-status.
+    dwm-status.settings.order = ["backlight" "battery"];
+    
     # ── Поведение при закрытии крышки ───────────────────────────────────────
     # Приостановка (suspend) при закрытии крышки.
     # Ранее xfce4-power-manager пытался блокировать экран и выдавал предупреждение;
@@ -241,7 +247,8 @@ CreateIPPPrinterQueues All
 
   environment = {
     systemPackages = with pkgs; [
-       xfce4-power-manager
+      xfce4-power-manager
+      i3-battery-popup
     ];
   };
 }
