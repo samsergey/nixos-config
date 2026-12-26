@@ -100,7 +100,7 @@ in
     numix-icon-theme-circle      # Круглые значки Numix Circle
     #xfce4-icon-theme
     #paper-icon-theme
-    #elementary-xfce-icon-theme
+    elementary-xfce-icon-theme
 
     # ── Разработка и программирование ──
     cmake                        # Система автоматизации сборки проектов
