@@ -10,7 +10,7 @@
 { config, pkgs, ... }:
 
 let
-  hostname = "tuxedo"
+  hostname = "tuxedo";
     
   RESTIC_REPO = "/run/media/sergey/TOSHIBA EXT/restic-tuxedo";
 in 
