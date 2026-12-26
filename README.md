@@ -54,8 +54,8 @@ Home Manager применяется при общей пересборке NixOS
 │   │   └── emacs.nix
 │   └── pkgs
 │       └── flclashx
-│           ├── src/
-│           └── default.nix
+│           ├── default.nix
+│           └── src/
 ├── flake.lock
 ├── flake.nix
 ├── home
