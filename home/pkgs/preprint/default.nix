@@ -7,7 +7,7 @@ let
       inkscape
       imagemagick
     ];
-    text = builtins.readFile ./preprint.sh;
+    text = builtins.readFile ./src/preprint.sh;
   };
 
   preprint_all = pkgs.writeShellApplication {
@@ -17,7 +17,7 @@ let
       inkscape
       imagemagick
     ];
-    text = builtins.readFile ./preprint_all.sh;
+    text = builtins.readFile ./src/preprint_all.sh;
   };
 
   batch_preprint = pkgs.writeShellApplication {
@@ -26,7 +26,7 @@ let
       inkscape
       imagemagick
     ];
-    text = builtins.readFile ./batch_preprint.sh;
+    text = builtins.readFile ./src/batch_preprint.sh;
   };
   
   rgb2cmyk = pkgs.writeShellApplication {
@@ -39,7 +39,7 @@ let
       ghostscript
       poppler-utils
     ];
-    text = builtins.readFile ./rgb2cmyk.sh;
+    text = builtins.readFile ./src/rgb2cmyk.sh;
   };
 
   svg2tiff = pkgs.writeShellApplication {
@@ -49,7 +49,7 @@ let
       inkscape
       imagemagick
     ];
-    text = builtins.readFile ./svg2tiff.sh;
+    text = builtins.readFile ./src/svg2tiff.sh;
   };
 
 in

@@ -8,5 +8,5 @@ pkgs.writeShellApplication {
     pulseaudio
     mpvScripts.mpv-notify-send
   ];
-  text = builtins.readFile ./i3-battery-popup;
+  text = builtins.readFile ./src/i3-battery-popup;
 }

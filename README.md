@@ -41,35 +41,81 @@ Home Manager применяется при общей пересборке NixOS
 ## Структура репозитория
 
 ```text
-nixos-config/
-├── flake.nix                    # Зависимости и состав конфигурации
-├── flake.lock                   # Зафиксированные версии зависимостей
-├── README.md                    # Документация для пользователя
-├── AGENTS.md                    # Инструкции для агентов
-│
-├── common/
-│   ├── default.nix              # Общесистемные настройки
-│   ├── modules/emacs.nix        # Сборки Emacs и его пакеты
-│   └── pkgs/flclashx/           # Локальный пакет FlClashX
-│
-├── hosts/tuxedo/
-│   ├── default.nix              # Настройки ноутбука
-│   ├── hardware-configuration.nix
-│   └── module/llama-cpp.nix    # Локальный LLM-сервер
-│
-└── home/
-    ├── sergey.nix               # Точка входа Home Manager
-    ├── configs/                 # Файлы конфигурации приложений
-    │   └── emacs/init.el
-    └── modules/                 # Пользовательские модули
-        ├── fish.nix
-        ├── git.nix
-        ├── haskell.nix
-        ├── i3.nix
-        ├── latex.nix
-        ├── mime.nix
-        ├── i3/
-        └── preprint/
+.
+├── .gitignore
+├── AGENTS.md
+├── README.md
+├── common
+│   ├── configs
+│   │   └── emacs
+│   │       └── site-start.el
+│   ├── default.nix
+│   ├── modules
+│   │   └── emacs.nix
+│   └── pkgs
+│       └── flclashx
+│           ├── FlClashX-linux-amd64.AppImage
+│           ├── FlClashX-linux-amd64.deb
+│           └── flclashx.nix
+├── flake.lock
+├── flake.nix
+├── home
+│   ├── configs
+│   │   ├── emacs
+│   │   │   └── init.el
+│   │   ├── haskell
+│   │   │   ├── config
+│   │   │   └── config.yaml
+│   │   ├── lxterminal
+│   │   │   └── lxterminal.conf
+│   │   └── qView
+│   │       └── qView.conf
+│   ├── modules
+│   │   ├── fish.nix
+│   │   ├── git.nix
+│   │   ├── haskell.nix
+│   │   ├── i3
+│   │   │   ├── i3.nix
+│   │   │   └── nixos-wp2.png
+│   │   ├── latex.nix
+│   │   └── mime.nix
+│   ├── pkgs
+│   │   ├── elegant-emacs
+│   │   │   └── default.nix
+│   │   ├── monitor-scripts
+│   │   │   ├── default.nix
+│   │   │   ├── onemonitor.sh
+│   │   │   └── twomonitors.sh
+│   │   ├── preprint
+│   │   │   ├── README.md
+│   │   │   ├── batch_preprint.sh
+│   │   │   ├── default.nix
+│   │   │   ├── icc/
+│   │   │   ├── preprint.sh
+│   │   │   ├── preprint_all.sh
+│   │   │   ├── rgb2cmyk.sh
+│   │   │   └── svg2tiff.sh
+│   │   ├── printcolormanager
+│   │   │   └── default.nix
+│   │   └── proofread
+│   │       ├── default.nix
+│   │       └── src/
+│   └── sergey.nix
+└── hosts
+    └── tuxedo
+        ├── default.nix
+        ├── hardware-configuration.nix
+        ├── modules
+        │   └── llama-cpp.nix
+        └── pkgs
+            └── i3-battery-popup
+                ├── LICENSE
+                ├── README.md
+                ├── default.nix
+                ├── i3-battery-popup
+                ├── i3-battery-popup.wav
+                ├── screenshot.png
+                └── screenshot2.png
 ```
 
 Это сокращённая карта. Актуальный список отслеживаемых файлов:
