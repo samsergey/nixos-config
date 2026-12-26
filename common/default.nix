@@ -194,9 +194,9 @@ in
   # ── Nixpkgs ───────────────────────────────────────────────────────────────
   nixpkgs = {
     config = {
-      allowBroken = false;
+#      allowBroken = false;
       # требуется vivaldi
-      allowUnfree = false;
+      allowUnfree = true;
       # openssl-1.1.1w требуется некоторыми старыми пакетами (например, zoom-us).
       # permittedInsecurePackages = [ "openssl-1.1.1w" ];
     };
