@@ -54,9 +54,8 @@ Home Manager применяется при общей пересборке NixOS
 │   │   └── emacs.nix
 │   └── pkgs
 │       └── flclashx
-│           ├── FlClashX-linux-amd64.AppImage
-│           ├── FlClashX-linux-amd64.deb
-│           └── flclashx.nix
+│           ├── src/
+│           └── default.nix
 ├── flake.lock
 ├── flake.nix
 ├── home
@@ -81,20 +80,15 @@ Home Manager применяется при общей пересборке NixOS
 │   │   └── mime.nix
 │   ├── pkgs
 │   │   ├── elegant-emacs
-│   │   │   └── default.nix
+│   │   │   ├── default.nix
+│   │   │   └── src/
 │   │   ├── monitor-scripts
 │   │   │   ├── default.nix
-│   │   │   ├── onemonitor.sh
-│   │   │   └── twomonitors.sh
+│   │   │   └── src/
 │   │   ├── preprint
 │   │   │   ├── README.md
-│   │   │   ├── batch_preprint.sh
 │   │   │   ├── default.nix
-│   │   │   ├── icc/
-│   │   │   ├── preprint.sh
-│   │   │   ├── preprint_all.sh
-│   │   │   ├── rgb2cmyk.sh
-│   │   │   └── svg2tiff.sh
+│   │   │   └── src/
 │   │   ├── printcolormanager
 │   │   │   └── default.nix
 │   │   └── proofread
@@ -109,13 +103,8 @@ Home Manager применяется при общей пересборке NixOS
         │   └── llama-cpp.nix
         └── pkgs
             └── i3-battery-popup
-                ├── LICENSE
-                ├── README.md
                 ├── default.nix
-                ├── i3-battery-popup
-                ├── i3-battery-popup.wav
-                ├── screenshot.png
-                └── screenshot2.png
+                └── src/
 ```
 
 Это сокращённая карта. Актуальный список отслеживаемых файлов:
