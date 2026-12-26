@@ -22,6 +22,7 @@ let
   # Перемещение рабочих пространств для одного и двух мониторов
   monitor-scripts = pkgs.callPackage ./pkgs/monitor-scripts { };
 
+  # Подготовка изображений к печати
   preprint = pkgs.callPackage ./pkgs/preprint { }; 
 in
 {
