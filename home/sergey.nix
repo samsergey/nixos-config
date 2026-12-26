@@ -50,11 +50,6 @@ in
   services = {
     network-manager-applet.enable = false;
     blueman-applet.enable = false;
-    languagetool = {
-      enable = true;
-      port = 8081;
-      public = false;
-    };
   };
   
   # ── Пользовательские пакеты ───────────────────────────────────────────────
