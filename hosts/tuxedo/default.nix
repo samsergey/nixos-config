@@ -240,7 +240,7 @@ CreateIPPPrinterQueues All
         restic-home         = "${restic-home-cmd}";
         restic-home-update  = "${restic-home-cmd} backup /home/sergey --tag updated";
         restic-snapshots    = "${restic-home-cmd} snapshots";
-        restic-home-restore = "${restic-home-cmd} restore latest "
+        restic-home-restore = "${restic-home-cmd} restore latest ";
       };
     };
 
