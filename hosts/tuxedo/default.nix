@@ -13,7 +13,7 @@ let
   hostname = "tuxedo";
     
   restic-repo = "/run/media/sergey/TOSHIBA EXT/restic-tuxedo";
-  restic-home = "sudo restic -r \"${restic-repo}\"";
+  restic-home-cmd = "sudo restic -r \"${restic-repo}\"";
 
   # Предупреждение о разряженной батарее
   i3-battery-popup = pkgs.callPackage ./pkgs/i3-battery-popup { };
@@ -237,8 +237,10 @@ CreateIPPPrinterQueues All
         nixos-build  = "sudo nixos-rebuild build --flake .#${hostname}";
         nixos-test   = "sudo nixos-rebuild test --flake .#${hostname}";
 
-        restic-home-update = "${restic-home} backup /home/sergey --tag updated";
-        restic-snapshots   = "${restic-home} snapshots";
+        restic-home         = "${restic-home-cmd}"
+        restic-home-update  = "${restic-home-cmd} backup /home/sergey --tag updated";
+        restic-snapshots    = "${restic-home-cmd} snapshots";
+        restic-home-restore = "${restic-home-cmd} restore latest "
       };
     };
 
