@@ -142,7 +142,7 @@ in
     # Именование поколения (опционально).
     # Для сохранения именованного поколения и защиты от сборщика мусора:
     #   sudo nix-env -p /nix/var/nix/profiles/{name} --set /nix/var/nix/profiles/system
-    nixos.label = "stable-26.11-tuxedo";
+    # nixos.label = "stable-26.11-tuxedo";
 
     # НЕ менять:
     # определяет совместимость с данными, созданными при первой установке.
