@@ -237,7 +237,7 @@ CreateIPPPrinterQueues All
         nixos-build  = "sudo nixos-rebuild build --flake .#${hostname}";
         nixos-test   = "sudo nixos-rebuild test --flake .#${hostname}";
 
-        restic-home         = "${restic-home-cmd}"
+        restic-home         = "${restic-home-cmd}";
         restic-home-update  = "${restic-home-cmd} backup /home/sergey --tag updated";
         restic-snapshots    = "${restic-home-cmd} snapshots";
         restic-home-restore = "${restic-home-cmd} restore latest "
