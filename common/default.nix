@@ -74,9 +74,14 @@ in
 
   # ── Сервисы ───────────────────────────────────────────────────────────────  
   # Запускает сервер Language Tools для Emacs
-  services.languagetool = {
-    enable = true;
-    port = 8081;
+  services = {
+    languagetool = {
+      enable = true;
+      port = 8081;
+    };
+    
+    # GUI для Bluetooth (трей-апплет)
+    blueman.enable = true;
   };
   
   # ── Программы ─────────────────────────────────────────────────────────────

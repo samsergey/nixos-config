@@ -2,9 +2,6 @@
 
 let
   isLaptop = osConfig.networking.hostName == "tuxedo";
-
-  monitor1 = if isLaptop then "eDP-1" else "HDMI-1";
-  monitor2 = if isLaptop then "HDMI-1" else "HDMI-2";
 in
 {
   xsession.windowManager.i3 = {
@@ -211,15 +208,15 @@ in
         { command = "compton -i0.9"; always = false; }
         { command = "${pkgs.feh}/bin/feh --bg-center -. ${../configs/i3/nixos-wp2.png}";
           always = false; }
-        { command = "xrandr --output ${monitor2} --left-of ${monitor1}"; always = false; }
         { command = "nm-applet"; always = false; }
         { command = "blueman-applet"; always = false; }
         { command = "autotiling --splitratio 1.61"; always = true; }
         { command = "emacs --daemon"; always = false; }
       ] ++ (
         if isLaptop
-        then [{command = "xfce4-power-manager"; always = false;}]
-        else []
+        then [{ command = "xfce4-power-manager"; always = false; }
+              { command = "xrandr --output HDMI-1 --left-of eDP-1"; always = false; }]
+        else [{ command = "xrandr --output HDMI-2 --left-of HDMI-1"; always = false; }]
       );
     };
     # ── Дополнительные команды, не выражаемые через структурированную конфигурацию ──
