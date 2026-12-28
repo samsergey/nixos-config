@@ -112,10 +112,10 @@
       # Мини-ПК — пока закомментирован, будет добавлен при настройке второй машины.
       # Структура аналогична tuxedo: общие модули + hosts/minipc/default.nix
       # (с собственным hardware-configuration.nix и nixpkgs.hostPlatform).
-      # minipc = nixpkgs.lib.nixosSystem {
-      #   specialArgs = { inherit inputs; };
-      #   modules = commonModules ++ [ ./hosts/minipc/default.nix ];
-      # };
+      minipc = nixpkgs.lib.nixosSystem {
+        specialArgs = { inherit inputs; };
+        modules = commonModules ++ [ ./hosts/minipc/default.nix ];
+      };
     };
   };
 }
