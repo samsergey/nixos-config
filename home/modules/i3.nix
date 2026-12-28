@@ -1,5 +1,11 @@
-{ pkgs, lib, ... }:
+{ osConfig, pkgs, lib, ... }:
 
+let
+  isLaptop = osConfig.networking.hostName == "tuxedo";
+
+  monitor1 = if isLaptop then "eDP-1" else "HDMI-1";
+  monitor2 = if isLaptop then "HDMI-1" else "HDMI-2";
+in
 {
   xsession.windowManager.i3 = {
     enable = true;
@@ -202,18 +208,19 @@
 
       # ── Автозапуск ──────────────────────────────────────────────────────
       startup = [
-        { command = "nm-applet"; always = false; }
-        { command = "blueman-applet"; always = false; }
         { command = "compton -i0.9"; always = false; }
         { command = "${pkgs.feh}/bin/feh --bg-center -. ${../configs/i3/nixos-wp2.png}";
           always = false; }
-        { command = "xrandr --output HDMI-1 --left-of eDP-1"; always = false; }
+        { command = "xrandr --output ${monitor2} --left-of ${monitor1}"; always = false; }
         { command = "nm-applet"; always = false; }
         { command = "blueman-applet"; always = false; }
-        { command = "xfce4-power-manager"; always = false; }
         { command = "autotiling --splitratio 1.61"; always = true; }
         { command = "emacs --daemon"; always = false; }
-      ];
+      ] ++ (
+        if isLaptop
+        then [{command = "xfce4-power-manager"; always = false;}]
+        else []
+      );
     };
     # ── Дополнительные команды, не выражаемые через структурированную конфигурацию ──
     extraConfig = ''
@@ -251,13 +258,13 @@
           };
           
           date = lib.hm.dag.entryAfter [ "title" ] {
-            min_width = 100;
-            align = "center";
-            command = "echo \"$(date +'%a %d %b')\"";
-            interval = 1;
-            color = "#5566aa";
-            separator = false;
-          };
+              min_width = 100;
+              align = "center";
+              command = "echo \"$(date +'%a %d %b')\"";
+              interval = 1;
+              color = "#5566aa";
+              separator = false;
+            };
           
           time = lib.hm.dag.entryAfter [ "date" ] {
             min_width = 50;
@@ -268,14 +275,16 @@
             separator = false;
           };
           
-          battery = lib.hm.dag.entryAfter [ "time" ] {
-            min_width = 50;
-            align = "left";
-            command = "echo \"$(acpi -b | grep -E -o '[0-9][0-9]?[0-9]?%')\"";
-            label = "⚡";
-            interval = 30;
-            separator = false;
-          };
+          battery = lib.hm.dag.entryAfter [ "time" ] (
+            if isLaptop
+            then {
+              min_width = 50;
+              align = "left";
+              command = "echo \"$(acpi -b | grep -E -o '[0-9][0-9]?[0-9]?%')\"";
+              label = "⚡";
+              interval = 30;
+              separator = false;
+            } else { });
           
           ram = lib.hm.dag.entryAfter [ "battery" ] {
             min_width = 70;
