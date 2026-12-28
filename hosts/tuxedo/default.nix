@@ -11,6 +11,7 @@
 
 let
   hostname = "tuxedo";
+  nix-config-path = ".#${hostname}";
     
   restic-repo = "/run/media/sergey/TOSHIBA EXT/restic-tuxedo";
   restic-home-cmd = "sudo restic -r \"${restic-repo}\"";
@@ -233,9 +234,9 @@ CreateIPPPrinterQueues All
   programs = {
     fish= {    
       shellAliases = {
-        nixos-switch = "sudo nixos-rebuild switch --flake .#${hostname}";
-        nixos-build  = "sudo nixos-rebuild build --flake .#${hostname}";
-        nixos-test   = "sudo nixos-rebuild test --flake .#${hostname}";
+        nixos-switch = "sudo nixos-rebuild switch --flake ${hostname}";
+        nixos-build  = "sudo nixos-rebuild build --flake ${hostname}";
+        nixos-test   = "sudo nixos-rebuild test --flake ${hostname}";
 
         restic-home         = "${restic-home-cmd}";
         restic-home-update  = "${restic-home-cmd} backup /home/sergey --tag updated";
@@ -248,8 +249,6 @@ CreateIPPPrinterQueues All
       enable = true;
       package = pkgs.i3lock-color;
     };
-
-    dconf.enable = true;
   };
 
   environment = {
