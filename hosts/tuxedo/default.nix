@@ -146,7 +146,7 @@ CreateIPPPrinterQueues All
   # профили для этой машины.
   networking.networkmanager.ensureProfiles = {
     
-    environmentFiles = [ "/etc/nixos/secrets/wifi.env" ];
+    environmentFiles = [ "/etc/nixos-config/secrets/wifi.env" ];
 
     profiles = {
       # Проводное соединение со статическим IP.
@@ -231,10 +231,6 @@ CreateIPPPrinterQueues All
   programs = {
     fish= {    
       shellAliases = {
-        nixos-switch = "sudo nixos-rebuild switch --flake ${hostname}";
-        nixos-build  = "sudo nixos-rebuild build --flake ${hostname}";
-        nixos-test   = "sudo nixos-rebuild test --flake ${hostname}";
-
         restic-home         = "${restic-home-cmd}";
         restic-home-update  = "${restic-home-cmd} backup /home/sergey --tag updated";
         restic-snapshots    = "${restic-home-cmd} snapshots";
