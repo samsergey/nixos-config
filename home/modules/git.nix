@@ -19,7 +19,7 @@
   # gh (GitHub CLI) закомментирован, так как аутентификация через SSH,
   # а не через gh auth git-credential. Раскомментируйте, если нужен gh CLI.
   home.packages = with pkgs; [
-    # gh
+    git-lfs
   ];
 
   # ── Git ───────────────────────────────────────────────────────────────────
@@ -55,6 +55,9 @@
     # Включает поддержку Git Large File Storage (фильтры clean/smudge/process).
     # Пакет git-lfs должен быть установлен (в Home Manager включается автоматически
     # при lfs.enable = true).
-    lfs.enable = true;
+    lfs = {
+      enable = true;
+      package = null;
+    };
   };
 }
