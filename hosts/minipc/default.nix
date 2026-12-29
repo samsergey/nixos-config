@@ -28,9 +28,12 @@ in
   # Двойная загрузка
   boot.loader = {
     # NixOS
-		systemd-boot.xbootldrMountPoint = "/boot";
+		systemd-boot = {
+      xbootldrMountPoint = "/boot";
+      memtest86.enable = true;
+    };
     # Windows 11
-    efi.efiSysMountPoint = "/efi"; 
+    efi.efiSysMountPoint = "/efi";
 	};
 
   # SWAP является файлом, ане разделом
