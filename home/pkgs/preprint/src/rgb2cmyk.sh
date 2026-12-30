@@ -97,10 +97,10 @@ elif [ -n "$WIDTH_PX" ]; then
     RESIZE_ARGS=(-filter Lanczos -resize "${WIDTH_PX}x")
 fi
 
-ICC_DIR="/home/sergey/nixos-config/home/modules/preprint/icc"
+#ICC_DIR="/etc/nixos-config/home/modules/preprint/icc"
 
-SRGB_ICC="${ICC_DIR}/sRGB.icc"
-CMYK_ICC="${TARGET_CMYK_ICC:-${ICC_DIR}/FOGRA39L_coated.icc}"
+SRGB_ICC="${PREPRINT_ICC_DIR}/sRGB.icc"
+CMYK_ICC="${TARGET_CMYK_ICC:-${PREPRINT_ICC_DIR}/FOGRA39L_coated.icc}"
 
 # Целевая папка для PDF: из переменной OUT_PDF_DIR или подпапка ./pdf рядом с исходником
 DIR=$(dirname "$INPUT")

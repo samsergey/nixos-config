@@ -31,6 +31,9 @@ let
   
   rgb2cmyk = pkgs.writeShellApplication {
     name = "rgb2cmyk";
+    runtimeEnv = {
+      PREPRINT_ICC_DIR = ./src/icc;
+    };
     runtimeInputs = with pkgs; [
       gawk
       imagemagick
