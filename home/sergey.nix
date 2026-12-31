@@ -53,7 +53,7 @@ in
         nxbo = "sudo nixos-rebuild build --offline";
         cdnx = "cd /etc/nixos";
         gst = "git status --short";
-        gcm = "git commit -am \" \"";
+        gcm = "git commit -m \" \"";
         ga = "git add -A";
       };
     };
