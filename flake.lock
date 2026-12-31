@@ -1,5 +1,46 @@
 {
   "nodes": {
+    "happ-cli": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1792424925,
+        "narHash": "sha256-IRs9OYZuyRnnDYF99tEIXou9EKFsJh8pH0/TF9XVxVg=",
+        "owner": "Tr0sT",
+        "repo": "happ-cli",
+        "rev": "70c58c7b482d131f9c77fefcf8f69a3232d6e8a1",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Tr0sT",
+        "repo": "happ-cli",
+        "type": "github"
+      }
+    },
+    "happ-nix": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797001867,
+        "narHash": "sha256-1nhhmPuPNG0OoEexG25eXY9DY1WVm7cAZMdPzU5QVDQ=",
+        "owner": "d4hl",
+        "repo": "happ-nix",
+        "rev": "bd26eb6566b1270bbd25f6d41ec0c5786c20d93d",
+        "type": "github"
+      },
+      "original": {
+        "owner": "d4hl",
+        "ref": "release",
+        "repo": "happ-nix",
+        "type": "github"
+      }
+    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -39,6 +80,8 @@
     },
     "root": {
       "inputs": {
+        "happ-cli": "happ-cli",
+        "happ-nix": "happ-nix",
         "home-manager": "home-manager",
         "nixpkgs": "nixpkgs"
       }

@@ -189,6 +189,10 @@ in
         "Mod4+r" = "mode \"resize\"";
         "Mod4+s" = "exec shutter -f";
         "Mod4+z" = "split toggle";
+
+        # Скрыть текущее окно в scratchpad
+        "Mod4+minus" = "move scratchpad";
+        "Mod4+plus" = "scratchpad show";
       };
 
       # ── Режимы ──────────────────────────────────────────────────────────

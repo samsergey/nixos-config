@@ -54,6 +54,17 @@
       # Без follows он тянул бы свою копию Nixpkgs → дублирование пакетов и конфликты версий.
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    happ-nix = {
+      url = "github:d4hl/happ-nix/release";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    happ-cli = {
+      url = "github:Tr0sT/happ-cli";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    
   };
 
   # ── Выходы (конфигурации хостов) ─────────────────────────────────────────

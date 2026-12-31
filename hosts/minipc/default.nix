@@ -1,4 +1,4 @@
-{ lib, ... }:
+{ inputs, lib, ... }:
 
 let
   hostname = "minipc";
@@ -10,6 +10,8 @@ in
 {
 	imports = [
 	  ./hardware-configuration.nix
+    inputs.happ-nix.nixosModules.default
+#    inputs.happ-cli.nixosModules.default
 	];
 
   # ── Архитектура ───────────────────────────────────────────────────────────
@@ -55,9 +57,23 @@ in
         restic-home-restore = "${restic-home-cmd} restore latest ";
       };
     };
-  };
-    
-	system.stateVersion = lib.mkForce "26.11";
 
+    happ = {
+      enable = true;
+      tunMode.enable = true;
+    };
+  };
+
+  # services = {
+  #   happ-cli = {
+  #     enable = true;
+  #     mode = "tun";
+  #     checkURL = "https://www.gstatic.com/generate_204";
+  #     failover = true;        # автоматическое переключение при сбое
+  #     autoUpdate = true;      # автоматическое обновление подписок
+  #   };
+  # };
+
+  system.stateVersion = lib.mkForce "26.11";
 }
 
