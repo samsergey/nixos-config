@@ -45,12 +45,8 @@ in
 	}];
 
   programs = {
-    fish= {
-      shellAliases = {
-        nixos-switch = "sudo nixos-rebuild switch --flake ${nix-config-path}";
-        nixos-build  = "sudo nixos-rebuild build --flake ${nix-config-path}";
-        nixos-test   = "sudo nixos-rebuild test --flake ${nix-config-path}";
-        
+    fish= {      
+      shellAliases = {        
         restic-home         = "${restic-home-cmd}";
         restic-home-update  = "${restic-home-cmd} backup /home/sergey --tag updated";
         restic-snapshots    = "${restic-home-cmd} snapshots";

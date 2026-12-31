@@ -42,6 +42,17 @@ in
       enable = true;
       package = emacsBuild.user;
     };
+
+    fish= {
+      shellAbbrs = {
+        nxs = "sudo nixos-rebuild switch";
+        nxt = "sudo nixos-rebuild test";
+        nxb = "sudo nixos-rebuild build";
+        nxso = "sudo nixos-rebuild switch --offline";
+        nxto = "sudo nixos-rebuild test --offline";
+        nxbo = "sudo nixos-rebuild build --offline";
+      };
+    };
   };
 
   services = {
