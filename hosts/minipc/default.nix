@@ -1,4 +1,4 @@
-{ inputs, lib, ... }:
+{ lib, ... }:
 
 let
   hostname = "minipc";
@@ -10,8 +10,6 @@ in
 {
 	imports = [
 	  ./hardware-configuration.nix
-    inputs.happ-nix.nixosModules.default
-#    inputs.happ-cli.nixosModules.default
 	];
 
   # ── Архитектура ───────────────────────────────────────────────────────────
@@ -45,31 +43,20 @@ in
 	}];
 
   programs = {
-    fish= {      
+    fish= {
+      shellAbbrs = {
+        xr1 = "xrandr --output HDMI-2 --same-as HDMI-1; onemonitor";
+        xr2 = "xrandr --output HDMI-2 --left-of HDMI-1; twomonitors";
+      };
+      
       shellAliases = {        
-        restic-home         = "${restic-home-cmd}";
-        restic-home-update  = "${restic-home-cmd} backup /home/sergey --tag updated";
-        restic-snapshots    = "${restic-home-cmd} snapshots";
+        restic-home = "${restic-home-cmd}";
+        restic-home-update = "${restic-home-cmd} backup /home/sergey --tag updated";
+        restic-snapshots = "${restic-home-cmd} snapshots";
         restic-home-restore = "${restic-home-cmd} restore latest ";
       };
     };
-
-    happ = {
-      enable = true;
-      tunMode.enable = true;
-    };
   };
-
-  # services = {
-  #   happ-cli = {
-  #     enable = true;
-  #     mode = "tun";
-  #     checkURL = "https://www.gstatic.com/generate_204";
-  #     failover = true;        # автоматическое переключение при сбое
-  #     autoUpdate = true;      # автоматическое обновление подписок
-  #   };
-  # };
-
+  
   system.stateVersion = lib.mkForce "26.11";
 }
-
