@@ -51,6 +51,10 @@ in
         nxso = "sudo nixos-rebuild switch --offline";
         nxto = "sudo nixos-rebuild test --offline";
         nxbo = "sudo nixos-rebuild build --offline";
+        cdnx = "cd /etc/nixos";
+        gst = "git status --short";
+        gcm = "git commit -am \" \"";
+        ga = "git add -A";
       };
     };
   };
