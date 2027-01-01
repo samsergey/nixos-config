@@ -12,9 +12,9 @@ let
   nonprimary = if isLaptop then "HDMI-1" else "HDMI-2";
 
   ws0 = " 0  ";
-  ws1 = " 1  ";
+  ws1 = " 1  ";
   ws2 = " 2  ";
-  ws3 = " 3  ";
+  ws3 = " 3 󰖟 ";
   ws4 = " 4  ";
   ws5 = " 5  ";
   ws6 = " 6  ";
@@ -32,7 +32,7 @@ in
 
       # ── Шрифты ──────────────────────────────────────────────────────────
       fonts = {
-        names = [ "Source Code Pro" ];
+        names = [ "Font Awesome" "Source Code Pro" ];
         size = 13.0;
       };
 
