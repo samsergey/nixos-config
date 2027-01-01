@@ -7,13 +7,13 @@ let
   nonprimary = if isLaptop then "HDMI-1" else "HDMI-2";
 
   ws0 = " 0 AI ";
-  ws1 = " 1 dev";
+  ws1 = " 1 dev ";
   ws2 = " 2 config ";
-  ws3 = " 3 web ";
-  ws4 = " 4 Emacs ";
-  ws5 = " 5 office ";
+  ws3 = " 3 www ";
+  ws4 = " 4 edit ";
+  ws5 = " 5 docs ";
   ws6 = " 6 video ";
-  ws7 = " 7 GIMP ";
+  ws7 = " 7 graphics ";
   ws8 = " 8 math ";
   ws9 = " 9 ";
 in
@@ -94,7 +94,6 @@ in
           position = "top";
           extraConfig = "output primary";
           statusCommand = "${pkgs.i3blocks}/bin/i3blocks -c ~/.config/i3blocks/top";
-          trayOutput = "primary";
           fonts = {
             names = [ "Noto Sans" ];
             size = 14.0;
@@ -130,6 +129,7 @@ in
           position = "top";
           extraConfig = "output nonprimary";
           statusCommand = "${pkgs.i3blocks}/bin/i3blocks -c ~/.config/i3blocks/top-nonprim";
+          trayOutput = "primary";
           fonts = {
             names = [ "Noto Sans" ];
             size = 14.0;
@@ -307,23 +307,19 @@ in
            title = {
              align = "center";
              min_width = 0;
-            command = "xtitle";
-            interval = 1;
-            font = "monospace-13";
-            color = "#ff8844";
-            separator = false;
-            separator_block = 15;
-          };
+             command = "xtitle";
+             interval = 1;
+             font = "monospace-13";
+             color = "#ff8844";
+             separator = true;
+             separator_block = 15;
+           };
         };
         
-        top = {
-          main = {
-            text = "|";
-            separator = true;
-          };
-          
-          title = lib.hm.dag.entryAfter [ "main" ] {
+        top = {  
+          title = {
             align = "center";
+            min_width = 0;
             command = "xtitle";
             interval = 1;
             font = "monospace-13";
