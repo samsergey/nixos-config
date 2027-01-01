@@ -1,5 +1,6 @@
 # Настройки графмческой системы и оконных менеджеров
 { pkgs, ... }:
+
 {
   services = {
     # Display Manager: автологин в i3 без экрана входа.
@@ -16,7 +17,7 @@
       autorun = true;
       windowManager.i3.enable = true;
       displayManager.lightdm.enable = true;
-      
+
       # Раскладка: переключение Caps Lock, индикатор Caps Lock.
       xkb = {
         model = "Microsoft";
@@ -29,7 +30,7 @@
     };
 
     # Виртуальная файловая система GNOME (для pcmanfm и других GTK-приложений).
-    gvfs.enable = true;    
+    gvfs.enable = true;
   };
 
   # ── Шрифты (системные, доступны root и всем пользователям) ────────────────
@@ -41,8 +42,14 @@
     ];
     fontconfig = {
       defaultFonts = {
-        serif = [ "Source Serif Pro" "DejaVu Serif" ];
-        sansSerif = [ "Noto Sans" "DejaVu Sans" ];
+        serif = [
+          "Source Serif Pro"
+          "DejaVu Serif"
+        ];
+        sansSerif = [
+          "Noto Sans"
+          "DejaVu Sans"
+        ];
         monospace = [ "Source Code Pro" ];
       };
     };

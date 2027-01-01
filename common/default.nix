@@ -21,7 +21,7 @@ in
 {
   imports = [
     ./modules/x11.nix
-    ./modules/happ.nix
+    ./modules/happ.nix # ./modules/stylix.nix
   ];
 
   # ── Загрузчик ─────────────────────────────────────────────────────────────
@@ -62,29 +62,29 @@ in
     # получает трафик, который не проходит обычную проверку маршрута).
     firewall.checkReversePath = "loose";
   };
-  
+
   # ── Локализация ───────────────────────────────────────────────────────────
   i18n.defaultLocale = "ru_RU.UTF-8";
   console = {
-     font = "cyr-sun16";
-     keyMap = "ruwin_alt_sh-UTF-8";
+    font = "cyr-sun16";
+    keyMap = "ruwin_alt_sh-UTF-8";
   };
 
   # Общее для всех хостов поведение аппаратных часов.
   time.hardwareClockInLocalTime = true;
 
-  # ── Сервисы ───────────────────────────────────────────────────────────────  
+  # ── Сервисы ───────────────────────────────────────────────────────────────
   # Запускает сервер Language Tools для Emacs
   services = {
     languagetool = {
       enable = true;
       port = 8081;
     };
-    
+
     # GUI для Bluetooth (трей-апплет)
     blueman.enable = true;
   };
-  
+
   # ── Программы ─────────────────────────────────────────────────────────────
   programs = {
     # Fish как системная оболочка.
@@ -98,28 +98,29 @@ in
   # ── Системные пакеты (доступны root и всем пользователям) ─────────────────
   # Пользовательские пакеты (sergey) — см. home/sergey.nix.
   environment = {
-    systemPackages =
-      [ emacsBuild.system ]
-      ++ (with pkgs; [
-        # Системные утилиты
-        acpi
-        fish
-        git
-        home-manager
-        htop
-        # flclashx # FlClashX (VPN-клиент)
-        p7zip
-        unrar
-        unzip
-        usbutils
-        pciutils
-        restic      
-        xfconf
-      ]);
+    systemPackages = [
+      emacsBuild.system
+    ]
+    ++ (with pkgs; [
+      # Системные утилиты
+      acpi
+      fish
+      git
+      home-manager
+      htop
+      # flclashx # FlClashX (VPN-клиент)
+      p7zip
+      unrar
+      unzip
+      usbutils
+      pciutils
+      restic
+      xfconf
+    ]);
 
     etc."emacs/site-start.el".text = builtins.readFile ./configs/emacs/site-start.el;
   };
-  
+
   # ── Security wrappers ─────────────────────────────────────────────────────
   # FlClashX нужны capabilities для создания TUN-интерфейса.
   # Wrapper в /run/wrappers/bin/flclashx получает cap_net_admin и cap_net_raw,
@@ -139,12 +140,17 @@ in
   users.users.sergey = {
     isNormalUser = true;
     home = "/home/sergey";
-    extraGroups = [ "wheel" "networkmanager" "sys" "lp" ];
+    extraGroups = [
+      "wheel"
+      "networkmanager"
+      "sys"
+      "lp"
+    ];
     shell = "/run/current-system/sw/bin/fish";
   };
 
   home-manager.backupFileExtension = "hmbck";
-  
+
   # ── Версия состояния ──────────────────────────────────────────────────────
   system = {
     # Именование поколения (опционально).

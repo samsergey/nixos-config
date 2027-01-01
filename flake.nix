@@ -44,12 +44,12 @@
     # Ветка Nixpkgs, соответствующая указанной версии NixOS.
     # Конкретный коммит фиксируется в flake.lock при первом `nix flake update`.
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
-    
+
     home-manager = {
       # Home Manager привязан к ветке release-XX.YY, синхронизированной с NixOS.
       # Та же nixosVersion, что и у nixpkgs — это гарантирует совместимость.
       url = "github:nix-community/home-manager/release-26.11";
-      
+
       # Home Manager должен использовать тот же Nixpkgs, что и корневой flake.
       # Без follows он тянул бы свою копию Nixpkgs → дублирование пакетов и конфликты версий.
       inputs.nixpkgs.follows = "nixpkgs";
@@ -64,69 +64,80 @@
       url = "github:Tr0sT/happ-cli";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    
+
+    # stylix = {
+    #   url = "github:nix-community/stylix/release-26.11";
+    #   inputs.nixpkgs.follows = "nixpkgs";
+    # };
   };
 
   # ── Выходы (конфигурации хостов) ─────────────────────────────────────────
   # `@inputs` позволяет передавать все входы в модули через specialArgs.
-  outputs = { self, nixpkgs, home-manager, ... }@inputs:
-  let
-    # ── Общие модули для всех хостов ──────────────────────────────────────
-    # Сюда выносится всё, что одинаково для ноутбука и мини-ПК.
-    # hardware-configuration.nix сюда НЕ входит — он уникален для каждой машины.
-    commonModules = [
-      # Общая системная конфигурация: сеть, пользователи, TLP, X11/i3, шрифты и т.д.
-      ./common/default.nix
+  outputs =
+    {
+      self,
+      nixpkgs,
+      home-manager,
+      ...
+    }@inputs:
+    let
+      # ── Общие модули для всех хостов ──────────────────────────────────────
+      # Сюда выносится всё, что одинаково для ноутбука и мини-ПК.
+      # hardware-configuration.nix сюда НЕ входит — он уникален для каждой машины.
+      commonModules = [
+        # Общая системная конфигурация: сеть, пользователи, TLP, X11/i3, шрифты и т.д.
+        ./common/default.nix
 
-      # Syncthing — пока закомментирован, будет включён при настройке синхронизации.
-      #./common/syncthing.nix
+        # Syncthing — пока закомментирован, будет включён при настройке синхронизации.
+        #./common/syncthing.nix
 
-      # Подключение Home Manager как модуля NixOS.
-      # Это позволяет применять Home Manager в составе `nixos-rebuild switch`,
-      # а не отдельной командой `home-manager switch`.
-      home-manager.nixosModules.home-manager
+        # Подключение Home Manager как модуля NixOS.
+        # Это позволяет применять Home Manager в составе `nixos-rebuild switch`,
+        # а не отдельной командой `home-manager switch`.
+        home-manager.nixosModules.home-manager
 
-      # Настройки Home Manager на уровне NixOS.
-      {
-        # Пакеты Home Manager используют глобальный Nixpkgs (из flake),
-        # а не собственную копию. Это гарантирует согласованность версий.
-        home-manager.useGlobalPkgs = true;
+        # Настройки Home Manager на уровне NixOS.
+        {
+          # Пакеты Home Manager используют глобальный Nixpkgs (из flake),
+          # а не собственную копию. Это гарантирует согласованность версий.
+          home-manager.useGlobalPkgs = true;
 
-        # Пакеты Home Manager устанавливаются в /etc/profiles/per-user/<user>/bin,
-        # а не в ~/.nix-profile. Это позволяет им быть в $PATH без ручных настроек.
-        # ВАЖНО: если /etc/profiles/per-user/sergey уже существует как реальный каталог
-        # (а не симлинк), NixOS не сможет создать симлинк и выдаст предупреждение.
-        # Решение: `sudo rm -rf /etc/profiles/per-user/sergey` перед пересборкой.
-        home-manager.useUserPackages = true;
+          # Пакеты Home Manager устанавливаются в /etc/profiles/per-user/<user>/bin,
+          # а не в ~/.nix-profile. Это позволяет им быть в $PATH без ручных настроек.
+          # ВАЖНО: если /etc/profiles/per-user/sergey уже существует как реальный каталог
+          # (а не симлинк), NixOS не сможет создать симлинк и выдаст предупреждение.
+          # Решение: `sudo rm -rf /etc/profiles/per-user/sergey` перед пересборкой.
+          home-manager.useUserPackages = true;
 
-        # Пользовательская конфигурация Home Manager.
-        # home/sergey.nix — это модуль (функция { pkgs, ... }: { ... }),
-        # который Home Manager вызывает с нужными аргументами.
-        home-manager.users.sergey = import ./home/sergey.nix;
-      }
-    ];
-  in {
-    # ── Определения хостов ────────────────────────────────────────────────
-    nixosConfigurations = {
-      # Ноутбук TUXEDO.
-      # Архитектура задаётся внутри hosts/tuxedo/default.nix через nixpkgs.hostPlatform.
-      tuxedo = nixpkgs.lib.nixosSystem {
-        # specialArgs передаёт inputs (nixpkgs, home-manager и т.д.) в модули,
-        # чтобы они могли ссылаться на них, например, для дополнительных flake-входов.
-        specialArgs = { inherit inputs; };
+          # Пользовательская конфигурация Home Manager.
+          # home/sergey.nix — это модуль (функция { pkgs, ... }: { ... }),
+          # который Home Manager вызывает с нужными аргументами.
+          home-manager.users.sergey = import ./home/sergey.nix;
+        }
+      ];
+    in
+    {
+      # ── Определения хостов ────────────────────────────────────────────────
+      nixosConfigurations = {
+        # Ноутбук TUXEDO.
+        # Архитектура задаётся внутри hosts/tuxedo/default.nix через nixpkgs.hostPlatform.
+        tuxedo = nixpkgs.lib.nixosSystem {
+          # specialArgs передаёт inputs (nixpkgs, home-manager и т.д.) в модули,
+          # чтобы они могли ссылаться на них, например, для дополнительных flake-входов.
+          specialArgs = { inherit inputs; };
 
-        # Общие модули + хост-специфичный модуль (hardware-configuration.nix,
-        # hostName, resumeDevice, сетевые профили, сетевой диск, nixpkgs.hostPlatform).
-        modules = commonModules ++ [ ./hosts/tuxedo/default.nix ];
-      };
+          # Общие модули + хост-специфичный модуль (hardware-configuration.nix,
+          # hostName, resumeDevice, сетевые профили, сетевой диск, nixpkgs.hostPlatform).
+          modules = commonModules ++ [ ./hosts/tuxedo/default.nix ];
+        };
 
-      # Мини-ПК — пока закомментирован, будет добавлен при настройке второй машины.
-      # Структура аналогична tuxedo: общие модули + hosts/minipc/default.nix
-      # (с собственным hardware-configuration.nix и nixpkgs.hostPlatform).
-      minipc = nixpkgs.lib.nixosSystem {
-        specialArgs = { inherit inputs; };
-        modules = commonModules ++ [ ./hosts/minipc/default.nix ];
+        # Мини-ПК — пока закомментирован, будет добавлен при настройке второй машины.
+        # Структура аналогична tuxedo: общие модули + hosts/minipc/default.nix
+        # (с собственным hardware-configuration.nix и nixpkgs.hostPlatform).
+        minipc = nixpkgs.lib.nixosSystem {
+          specialArgs = { inherit inputs; };
+          modules = commonModules ++ [ ./hosts/minipc/default.nix ];
+        };
       };
     };
-  };
 }

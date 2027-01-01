@@ -1,4 +1,9 @@
-{ osConfig, pkgs, lib, ... }:
+{
+  osConfig,
+  pkgs,
+  lib,
+  ...
+}:
 
 let
   isLaptop = osConfig.networking.hostName == "tuxedo";
@@ -6,15 +11,15 @@ let
   primary = if isLaptop then "eDP-1" else "HDMI-1";
   nonprimary = if isLaptop then "HDMI-1" else "HDMI-2";
 
-  ws0 = " 0 AI ";
-  ws1 = " 1 dev ";
-  ws2 = " 2 config ";
-  ws3 = " 3 www ";
-  ws4 = " 4 edit ";
-  ws5 = " 5 docs ";
-  ws6 = " 6 video ";
-  ws7 = " 7 graphics ";
-  ws8 = " 8 math ";
+  ws0 = " 0  ";
+  ws1 = " 1  ";
+  ws2 = " 2  ";
+  ws3 = " 3  ";
+  ws4 = " 4  ";
+  ws5 = " 5  ";
+  ws6 = " 6  ";
+  ws7 = " 7  ";
+  ws8 = " 8  ";
   ws9 = " 9 ";
 in
 {
@@ -68,7 +73,9 @@ in
         border = 1;
         commands = [
           {
-            criteria = { class = ".*"; };
+            criteria = {
+              class = ".*";
+            };
             command = "border pixel 1";
           }
         ];
@@ -76,26 +83,56 @@ in
 
       # ── Рабочие пространства ────────────────────────────────────────────
       workspaceOutputAssign = [
-        { workspace = ws0; output = nonprimary; }
-        { workspace = ws1; output = primary; }
-        { workspace = ws2; output = nonprimary; }
-        { workspace = ws3; output = nonprimary; }
-        { workspace = ws4; output = nonprimary; }
-        { workspace = ws5; output = primary; }
-        { workspace = ws6; output = primary; }
-        { workspace = ws7; output = primary; }
-        { workspace = ws8; output = primary; }
-        { workspace = ws9; output = primary; }
-      ];  # при необходимости можно указать привязку к выходам
+        {
+          workspace = ws0;
+          output = nonprimary;
+        }
+        {
+          workspace = ws1;
+          output = primary;
+        }
+        {
+          workspace = ws2;
+          output = nonprimary;
+        }
+        {
+          workspace = ws3;
+          output = nonprimary;
+        }
+        {
+          workspace = ws4;
+          output = nonprimary;
+        }
+        {
+          workspace = ws5;
+          output = primary;
+        }
+        {
+          workspace = ws6;
+          output = primary;
+        }
+        {
+          workspace = ws7;
+          output = primary;
+        }
+        {
+          workspace = ws8;
+          output = primary;
+        }
+        {
+          workspace = ws9;
+          output = primary;
+        }
+      ]; # при необходимости можно указать привязку к выходам
 
       # ── Строка состояния ────────────────────────────────────────────────
-      bars = [        
+      bars = [
         {
           position = "top";
           extraConfig = "output primary";
           statusCommand = "${pkgs.i3blocks}/bin/i3blocks -c ~/.config/i3blocks/top";
           fonts = {
-            names = [ "Noto Sans" ];
+            names = [ "Font Awesome" ];
             size = 14.0;
           };
           colors = {
@@ -168,7 +205,7 @@ in
         "Mod4+Shift+c" = "reload";
         "Mod4+Shift+r" = "restart";
         "Mod4+Shift+l" = "exec ${pkgs.systemd}/bin/loginctl lock-session";
-        
+
         # Запуск приложений
         "Mod4+Return" = "exec lxterminal";
         "Mod4+w" = "exec vivaldi";
@@ -243,7 +280,8 @@ in
         "Mod4+Shift+0" = "move container to workspace \"${ws0}\"";
 
         # Выход
-        "Mod4+Shift+q" = "exec i3-nagbar -t warning -m 'You pressed the exit shortcut. Do you really want to exit i3? This will end your X session.' -b 'Yes, exit i3' 'i3-msg exit'";
+        "Mod4+Shift+q" =
+          "exec i3-nagbar -t warning -m 'You pressed the exit shortcut. Do you really want to exit i3? This will end your X session.' -b 'Yes, exit i3' 'i3-msg exit'";
 
         # Режим изменения размера
         "Mod4+r" = "mode \"resize\"";
@@ -269,19 +307,49 @@ in
 
       # ── Автозапуск ──────────────────────────────────────────────────────
       startup = [
-        { command = "compton -i0.9"; always = false; }
-        { command = "${pkgs.feh}/bin/feh --bg-center -. ${../configs/i3/nixos-wp2.png}";
-          always = false; }
-        { command = "nm-applet"; always = false; }
-        { command = "blueman-applet"; always = false; }
-        { command = "autotiling --splitratio 1.61"; always = true; }
-        { command = "emacs --daemon"; always = false; }
-        { command = "xrandr --output ${primary} --primary"; always = false; }
-        { command = "xrandr --output ${nonprimary} --left-of ${primary}"; always = false; }
-      ] ++ (
-        if isLaptop
-        then [{ command = "xfce4-power-manager"; always = false; }]
-        else []
+        {
+          command = "compton -i0.9";
+          always = false;
+        }
+        {
+          command = "${pkgs.feh}/bin/feh --bg-center -. ${../configs/i3/nixos-wp2.png}";
+          always = false;
+        }
+        {
+          command = "nm-applet";
+          always = false;
+        }
+        {
+          command = "blueman-applet";
+          always = false;
+        }
+        {
+          command = "autotiling --splitratio 1.61";
+          always = true;
+        }
+        {
+          command = "emacs --daemon";
+          always = false;
+        }
+        {
+          command = "xrandr --output ${primary} --primary";
+          always = false;
+        }
+        {
+          command = "xrandr --output ${nonprimary} --left-of ${primary}";
+          always = false;
+        }
+      ]
+      ++ (
+        if isLaptop then
+          [
+            {
+              command = "xfce4-power-manager";
+              always = false;
+            }
+          ]
+        else
+          [ ]
       );
     };
     # ── Дополнительные команды, не выражаемые через структурированную конфигурацию ──
@@ -294,29 +362,29 @@ in
     feh = {
       enable = true;
     };
-    
+
     rofi = {
       enable = true;
-      theme = "${pkgs.rofi}/share/rofi/themes/transparent.rasi";
+      # theme = "${pkgs.rofi}/share/rofi/themes/transparent.rasi";
     };
 
     i3blocks = {
       enable = true;
       bars = {
         top-nonprim = {
-           title = {
-             align = "center";
-             min_width = 0;
-             command = "xtitle";
-             interval = 1;
-             font = "monospace-13";
-             color = "#ff8844";
-             separator = true;
-             separator_block = 15;
-           };
+          title = {
+            align = "center";
+            min_width = 0;
+            command = "xtitle";
+            interval = 1;
+            font = "monospace-13";
+            color = "#ff8844";
+            separator = true;
+            separator_block = 15;
+          };
         };
-        
-        top = {  
+
+        top = {
           title = {
             align = "center";
             min_width = 0;
@@ -327,16 +395,16 @@ in
             separator = false;
             separator_block = 15;
           };
-          
+
           date = lib.hm.dag.entryAfter [ "title" ] {
-              min_width = 100;
-              align = "center";
-              command = "echo \"$(date +'%a %d %b')\"";
-              interval = 1;
-              color = "#5566aa";
-              separator = false;
-            };
-          
+            min_width = 100;
+            align = "center";
+            command = "echo \"$(date +'%a %d %b')\"";
+            interval = 1;
+            color = "#5566aa";
+            separator = false;
+          };
+
           time = lib.hm.dag.entryAfter [ "date" ] {
             min_width = 50;
             align = "center";
@@ -345,18 +413,21 @@ in
             color = "#33aa44";
             separator = false;
           };
-          
+
           battery = lib.hm.dag.entryAfter [ "time" ] (
-            if isLaptop
-            then {
-              min_width = 50;
-              align = "left";
-              command = "echo \"$(acpi -b | grep -E -o '[0-9][0-9]?[0-9]?%')\"";
-              label = "⚡";
-              interval = 30;
-              separator = false;
-            } else { });
-          
+            if isLaptop then
+              {
+                min_width = 50;
+                align = "left";
+                command = "echo \"$(acpi -b | grep -E -o '[0-9][0-9]?[0-9]?%')\"";
+                label = "⚡";
+                interval = 30;
+                separator = false;
+              }
+            else
+              { }
+          );
+
           ram = lib.hm.dag.entryAfter [ "battery" ] {
             min_width = 70;
             align = "center";
@@ -368,39 +439,38 @@ in
       };
     };
   };
-  
+
   services.screen-locker = {
     enable = true;
 
     # Команда блокировки. -n оставляет i3lock на переднем плане.
     lockCmd = lib.concatStringsSep " " [
-  "${pkgs.i3lock-color}/bin/i3lock-color"
-  "--nofork"
-  "--color=002b36"
+      "${pkgs.i3lock-color}/bin/i3lock-color"
+      "--nofork"
+      "--color=002b36"
 
-  "--clock"
-  "--indicator"
-  "--radius=100"
-  "--ring-width=8"
+      "--clock"
+      "--indicator"
+      "--radius=100"
+      "--ring-width=8"
 
-  "--inside-color=002b36ff"
-  "--ring-color=268bd2ff"
-  "--line-uses-inside"
-  "--keyhl-color=2aa198ff"
-  "--bshl-color=dc322fff"
+      "--inside-color=002b36ff"
+      "--ring-color=268bd2ff"
+      "--line-uses-inside"
+      "--keyhl-color=2aa198ff"
+      "--bshl-color=dc322fff"
 
-  "--insidever-color=002b36ff"
-  "--ringver-color=b58900ff"
-  "--insidewrong-color=002b36ff"
-  "--ringwrong-color=dc322fff"
+      "--insidever-color=002b36ff"
+      "--ringver-color=b58900ff"
+      "--insidewrong-color=002b36ff"
+      "--ringwrong-color=dc322fff"
 
-  "--time-color=eee8d5ff"
-  "--date-color=93a1a1ff"
-  "--verif-color=eee8d5ff"
-  "--wrong-color=dc322fff"
+      "--time-color=eee8d5ff"
+      "--date-color=93a1a1ff"
+      "--verif-color=eee8d5ff"
+      "--wrong-color=dc322fff"
     ];
     # Передать блокировщику задержку перехода в suspend.
     xss-lock.extraOptions = [ "--transfer-sleep-lock" ];
   };
 }
-

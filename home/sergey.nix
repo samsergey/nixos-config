@@ -11,7 +11,12 @@
 # Системные пакеты (доступные root и всем пользователям) — см. common/default.nix.
 # ============================================================================
 
-{ pkgs, lib, osConfig, ... }:
+{
+  pkgs,
+  lib,
+  osConfig,
+  ...
+}:
 
 let
   # Сборка Emacs для пользователя: emacsBuild.user — с полным набором пакетов
@@ -43,7 +48,7 @@ in
       package = emacsBuild.user;
     };
 
-    fish= {
+    fish = {
       shellAbbrs = {
         nxs = "sudo nixos-rebuild switch";
         nxt = "sudo nixos-rebuild test";
@@ -63,85 +68,87 @@ in
     network-manager-applet.enable = false;
     blueman-applet.enable = false;
   };
-  
+
   # ── Пользовательские пакеты ───────────────────────────────────────────────
   # Устанавливаются в профиль пользователя sergey (не видны root и другим).
   home.packages = with pkgs; [
     # ── Системные утилиты и файловые менеджеры ──
-    axel                         # Консольный многопоточный загрузчик файлов
+    axel # Консольный многопоточный загрузчик файлов
     btop
     inxi
-    hardinfo2                    # Просмотр информации о железе и бенчмарки
-    lxterminal                   # Легковесный эмулятор терминала
-    pcmanfm                      # Легковесный файловый менеджер
-    xarchiver                    # Графический интерфейс для работы с архивами
+    hardinfo2 # Просмотр информации о железе и бенчмарки
+    lxterminal # Легковесный эмулятор терминала
+    pcmanfm # Легковесный файловый менеджер
+    xarchiver # Графический интерфейс для работы с архивами
 
     # ── Сеть и Wi-Fi ──
-    networkmanagerapplet         # Индикатор сети в трее (nm-applet)
-    wpa_supplicant_gui           # Графический интерфейс для управления Wi-Fi
+    networkmanagerapplet # Индикатор сети в трее (nm-applet)
+    wpa_supplicant_gui # Графический интерфейс для управления Wi-Fi
 
     # ── Окружение i3 WM и X11 ──
-    automirror                   # Автоматическая настройка зеркал (опционально)
-    autotiling                   # Автоматическое чередование окон в i3
-    dmenu                        # Динамическое меню/запускальщик для i3
-    lxqt.lxqt-policykit          # Агент аутентификации Polkit для графических сессий
-    xkill                        # Принудительное закрытие окон мышкой
-    xlayoutdisplay               # Управление конфигурацией мониторов
+    automirror # Автоматическая настройка зеркал (опционально)
+    autotiling # Автоматическое чередование окон в i3
+    dmenu # Динамическое меню/запускальщик для i3
+    lxqt.lxqt-policykit # Агент аутентификации Polkit для графических сессий
+    xkill # Принудительное закрытие окон мышкой
+    xlayoutdisplay # Управление конфигурацией мониторов
     xtitle
-    monitor-scripts              # Перемещение рабочих пространств для одного и двух мониторов
+    monitor-scripts # Перемещение рабочих пространств для одного и двух мониторов
 
     # ── Темы оформления ──
-    numix-icon-theme-circle 
-    xfce4-icon-theme 
+    numix-icon-theme-circle
+    xfce4-icon-theme
 
     # ── Разработка и программирование ──
-    cmake                        # Система автоматизации сборки проектов
-    darcs                        # Система контроля версий
-    golly                        # Клеточные автоматы (игра/исследование)
-    wxmaxima                     # Графический интерфейс для Maxima (CAS)
-    julia-bin                    # Язык программирования Julia (бинарная сборка)
-    julia-mono                   # Моноширинный шрифт для Julia
-    jupyter                      # Среда интерактивных блокнотов для вычислений
+    cmake # Система автоматизации сборки проектов
+    darcs # Система контроля версий
+    golly # Клеточные автоматы (игра/исследование)
+    nixfmt
+    wxmaxima # Графический интерфейс для Maxima (CAS)
+    julia-bin # Язык программирования Julia (бинарная сборка)
+    julia-mono # Моноширинный шрифт для Julia
+    jupyter # Среда интерактивных блокнотов для вычислений
 
     # ── Работа с текстом и документами ──
-    evince                       # Просмотрщик документов PDF, PostScript и др.
-    qpdf                         # Обработка PDF в CLI
-    libreoffice                  # Полноценный офисный пакет (документы, таблицы)
-    hunspell                     # Проверка орфографии
-    hunspellDicts.ru-ru          # Русский словарь Hunspell
-    hunspellDicts.en-us          # Английский словарь Hunspell
-    pandoc                       # Универсальный конвертер форматов документов
+    evince # Просмотрщик документов PDF, PostScript и др.
+    qpdf # Обработка PDF в CLI
+    libreoffice # Полноценный офисный пакет (документы, таблицы)
+    hunspell # Проверка орфографии
+    hunspellDicts.ru-ru # Русский словарь Hunspell
+    hunspellDicts.en-us # Английский словарь Hunspell
+    pandoc # Универсальный конвертер форматов документов
 
     # ── Шрифты ──
-    dejavu_fonts                 # DejaVu (широкое покрытие Unicode)
-    noto-fonts                   # Noto (широкое покрытие Unicode)
-    hasklig                      # Шрифт с лигатурами для Haskell
+    dejavu_fonts # DejaVu (широкое покрытие Unicode)
+    noto-fonts # Noto (широкое покрытие Unicode)
+    nerd-fonts.fira-code
+    hasklig # Шрифт с лигатурами для Haskell
 
     # ── Графика ──
-    gimp                         # Растровый графический редактор
-    gnuplot                      # Построение графиков и визуализация данных
-    imagemagick                  # Консольные утилиты для обработки изображений
-    inkscape                     # Векторный графический редактор
-    peek                         # Запись экрана в анимированные GIF-файлы
-    qview                        # Быстрый просмотрщик изображений
-    scrot                        # Консольная утилита для создания скриншотов
-    shutter                      # Инструмент для создания и редактирования скриншотов
+    gimp # Растровый графический редактор
+    gnuplot # Построение графиков и визуализация данных
+    imagemagick # Консольные утилиты для обработки изображений
+    inkscape # Векторный графический редактор
+    peek # Запись экрана в анимированные GIF-файлы
+    qview # Быстрый просмотрщик изображений
+    scrot # Консольная утилита для создания скриншотов
+    shutter # Инструмент для создания и редактирования скриншотов
 
     # ── Мультимедиа (аудио и видео) ──
-    alsa-tools                   # Дополнительные утилиты ALSA
-    alsa-utils                   # Базовые утилиты настройки звука ALSA (alsamixer)
-    audacity                     # Многоканальный звуковой редактор
-    easyeffects                  # Обработка звука (эквалайзер, эффекты)
-    ffmpeg                       # Конвертация аудио и видео
-    libmpeg2                     # Библиотека декодирования MPEG-2
-    pavucontrol                  # Графический менеджер звука (PulseAudio/PipeWire)
-    vlc                          # Универсальный медиаплеер
+    alsa-tools # Дополнительные утилиты ALSA
+    alsa-utils # Базовые утилиты настройки звука ALSA (alsamixer)
+    audacity # Многоканальный звуковой редактор
+    easyeffects # Обработка звука (эквалайзер, эффекты)
+    ffmpeg # Конвертация аудио и видео
+    libmpeg2 # Библиотека декодирования MPEG-2
+    pavucontrol # Графический менеджер звука (PulseAudio/PipeWire)
+    vlc # Универсальный медиаплеер
 
     # ── Сеть и Интернет ──
     # chromium                     # Браузер с открытым исходным кодом
-    vivaldi                      # Браузер на базе Chromium с кастомизацией
-    yandex-disk                  # Клиент синхронизации Облака Яндекса
-    zoom-us                      # Клиент для видеоконференций Zoom    
+    vivaldi # Браузер на базе Chromium с кастомизацией
+    yandex-disk # Клиент синхронизации Облака Яндекса
+    zoom-us # Клиент для видеоконференций Zoom
   ];
 
   # ── Конфигурационные файлы ─────────────────────────────────────────────
@@ -150,9 +157,9 @@ in
     ".config/qView/qView.conf".source = ./configs/qView/qView.conf;
     ".emacs.d/init.el".source = ./configs/emacs/init.el;
   };
-  
+
   home.sessionVariables.ICC = "$HOME/nixos-config/home/modules/preprint/icc";
-  
+
   # ── Шрифты (fontconfig для пользователя) ──────────────────────────────────
   # Включает управление fontconfig в Home Manager: шрифты из home.packages
   # становятся доступны приложениям пользователя через fontconfig.
@@ -192,8 +199,15 @@ in
       size = 13;
     };
   };
-  
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+
+  # stylix.targets = {
+  #   emacs.enable = false;
+  # };
+
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
 
   systemd.user.startServices = "sd-switch";
 
