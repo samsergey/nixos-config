@@ -298,6 +298,17 @@
             (delq err flycheck-current-errors))
       t)))
 
+(defun my/flycheck-ignore-languagetool-spelling (err)
+  "Скрыть орфографические ошибки от LanguageTool (проверка орфографии уже выполняется flyspell)."
+  (when (and (eq (flycheck-error-checker err) 'languagetool)
+             (let* ((id (flycheck-error-id err))
+                    (rule-id (if (consp id) (car id) id)))
+               (and (stringp rule-id)
+                    (string-prefix-p "MORFOLOGIK_RULE" rule-id))))
+    (setq flycheck-current-errors
+          (delq err flycheck-current-errors))
+    t))
+
 ;; Локальная проверка текста через LanguageTool и Flycheck.
 (use-package flycheck-languagetool
   :ensure nil
@@ -318,6 +329,9 @@
 		    nil t)
 	  (add-hook 'flycheck-process-error-functions
 		    #'my/flycheck-ignore-languagetool-indentation
+		    nil t)
+	  (add-hook 'flycheck-process-error-functions
+		    #'my/flycheck-ignore-languagetool-spelling
 		    nil t)
           (flycheck-mode 1)
           (flycheck-select-checker 'languagetool))
