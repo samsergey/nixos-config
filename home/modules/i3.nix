@@ -2,6 +2,20 @@
 
 let
   isLaptop = osConfig.networking.hostName == "tuxedo";
+
+  primary = if isLaptop then "eDP-1" else "HDMI-1";
+  nonprimary = if isLaptop then "HDMI-1" else "HDMI-2";
+
+  ws0 = " 0 AI ";
+  ws1 = " 1 dev";
+  ws2 = " 2 config ";
+  ws3 = " 3 web ";
+  ws4 = " 4 Emacs ";
+  ws5 = " 5 office ";
+  ws6 = " 6 video ";
+  ws7 = " 7 GIMP ";
+  ws8 = " 8 math ";
+  ws9 = " 9 ";
 in
 {
   xsession.windowManager.i3 = {
@@ -61,15 +75,61 @@ in
       };
 
       # ── Рабочие пространства ────────────────────────────────────────────
-      workspaceOutputAssign = [ ];  # при необходимости можно указать привязку к выходам
+      workspaceOutputAssign = [
+        { workspace = ws0; output = nonprimary; }
+        { workspace = ws1; output = primary; }
+        { workspace = ws2; output = nonprimary; }
+        { workspace = ws3; output = nonprimary; }
+        { workspace = ws4; output = nonprimary; }
+        { workspace = ws5; output = primary; }
+        { workspace = ws6; output = primary; }
+        { workspace = ws7; output = primary; }
+        { workspace = ws8; output = primary; }
+        { workspace = ws9; output = primary; }
+      ];  # при необходимости можно указать привязку к выходам
 
       # ── Строка состояния ────────────────────────────────────────────────
-      bars = [
+      bars = [        
         {
           position = "top";
+          extraConfig = "output primary";
           statusCommand = "${pkgs.i3blocks}/bin/i3blocks -c ~/.config/i3blocks/top";
           trayOutput = "primary";
-          # i3barCommand = "i3bar --transparency";
+          fonts = {
+            names = [ "Noto Sans" ];
+            size = 14.0;
+          };
+          colors = {
+            background = "#140010";
+            statusline = "#aaaaaa";
+            separator = "#ffffff";
+            focusedWorkspace = {
+              border = "#4c7899";
+              background = "#285577";
+              text = "#ffffff";
+            };
+            activeWorkspace = {
+              border = "#333333";
+              background = "#5f676a";
+              text = "#ffffff";
+            };
+            inactiveWorkspace = {
+              border = "#333333";
+              background = "#222222";
+              text = "#ff4500";
+            };
+            urgentWorkspace = {
+              border = "#2f343a";
+              background = "#900000";
+              text = "#ffffff";
+            };
+          };
+        }
+
+        {
+          position = "top";
+          extraConfig = "output nonprimary";
+          statusCommand = "${pkgs.i3blocks}/bin/i3blocks -c ~/.config/i3blocks/top-nonprim";
           fonts = {
             names = [ "Noto Sans" ];
             size = 14.0;
@@ -159,28 +219,28 @@ in
         "Mod4+Control+Left" = "move workspace to output left";
 
         # Переключение на рабочие пространства 1-10
-        "Mod4+1" = "workspace \" 1 \"";
-        "Mod4+2" = "workspace \" 2 \"";
-        "Mod4+3" = "workspace \" 3 \"";
-        "Mod4+4" = "workspace \" 4 \"";
-        "Mod4+5" = "workspace \" 5 \"";
-        "Mod4+6" = "workspace \" 6 \"";
-        "Mod4+7" = "workspace \" 7 \"";
-        "Mod4+8" = "workspace \" 8 \"";
-        "Mod4+9" = "workspace \" 9 \"";
-        "Mod4+0" = "workspace \" 0 \"";
+        "Mod4+1" = "workspace \"${ws1}\"";
+        "Mod4+2" = "workspace \"${ws2}\"";
+        "Mod4+3" = "workspace \"${ws3}\"";
+        "Mod4+4" = "workspace \"${ws4}\"";
+        "Mod4+5" = "workspace \"${ws5}\"";
+        "Mod4+6" = "workspace \"${ws6}\"";
+        "Mod4+7" = "workspace \"${ws7}\"";
+        "Mod4+8" = "workspace \"${ws8}\"";
+        "Mod4+9" = "workspace \"${ws9}\"";
+        "Mod4+0" = "workspace \"${ws0}\"";
 
         # Перемещение контейнеров на рабочие пространства
-        "Mod4+Shift+1" = "move container to workspace \" 1 \"";
-        "Mod4+Shift+2" = "move container to workspace \" 2 \"";
-        "Mod4+Shift+3" = "move container to workspace \" 3 \"";
-        "Mod4+Shift+4" = "move container to workspace \" 4 \"";
-        "Mod4+Shift+5" = "move container to workspace \" 5 \"";
-        "Mod4+Shift+6" = "move container to workspace \" 6 \"";
-        "Mod4+Shift+7" = "move container to workspace \" 7 \"";
-        "Mod4+Shift+8" = "move container to workspace \" 8 \"";
-        "Mod4+Shift+9" = "move container to workspace \" 9 \"";
-        "Mod4+Shift+0" = "move container to workspace \" 0 \"";
+        "Mod4+Shift+1" = "move container to workspace \"${ws1}\"";
+        "Mod4+Shift+2" = "move container to workspace \"${ws2}\"";
+        "Mod4+Shift+3" = "move container to workspace \"${ws3}\"";
+        "Mod4+Shift+4" = "move container to workspace \"${ws4}\"";
+        "Mod4+Shift+5" = "move container to workspace \"${ws5}\"";
+        "Mod4+Shift+6" = "move container to workspace \"${ws6}\"";
+        "Mod4+Shift+7" = "move container to workspace \"${ws7}\"";
+        "Mod4+Shift+8" = "move container to workspace \"${ws8}\"";
+        "Mod4+Shift+9" = "move container to workspace \"${ws9}\"";
+        "Mod4+Shift+0" = "move container to workspace \"${ws0}\"";
 
         # Выход
         "Mod4+Shift+q" = "exec i3-nagbar -t warning -m 'You pressed the exit shortcut. Do you really want to exit i3? This will end your X session.' -b 'Yes, exit i3' 'i3-msg exit'";
@@ -216,11 +276,12 @@ in
         { command = "blueman-applet"; always = false; }
         { command = "autotiling --splitratio 1.61"; always = true; }
         { command = "emacs --daemon"; always = false; }
+        { command = "xrandr --output ${primary} --primary"; always = false; }
+        { command = "xrandr --output ${nonprimary} --left-of ${primary}"; always = false; }
       ] ++ (
         if isLaptop
-        then [{ command = "xfce4-power-manager"; always = false; }
-              { command = "xrandr --output HDMI-1 --left-of eDP-1"; always = false; }]
-        else [{ command = "xrandr --output HDMI-2 --left-of HDMI-1"; always = false; }]
+        then [{ command = "xfce4-power-manager"; always = false; }]
+        else []
       );
     };
     # ── Дополнительные команды, не выражаемые через структурированную конфигурацию ──
@@ -241,7 +302,20 @@ in
 
     i3blocks = {
       enable = true;
-      bars = {     
+      bars = {
+        top-nonprim = {
+           title = {
+             align = "center";
+             min_width = 0;
+            command = "xtitle";
+            interval = 1;
+            font = "monospace-13";
+            color = "#ff8844";
+            separator = false;
+            separator_block = 15;
+          };
+        };
+        
         top = {
           main = {
             text = "|";
