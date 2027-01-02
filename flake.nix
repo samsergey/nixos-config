@@ -65,10 +65,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # stylix = {
-    #   url = "github:nix-community/stylix/release-26.11";
-    #   inputs.nixpkgs.follows = "nixpkgs";
-    # };
+    stylix = {
+      url = "github:nix-community/stylix/release-26.11";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   # ── Выходы (конфигурации хостов) ─────────────────────────────────────────

@@ -21,7 +21,8 @@ in
 {
   imports = [
     ./modules/x11.nix
-    ./modules/happ.nix # ./modules/stylix.nix
+    ./modules/happ.nix
+    ./modules/stylix.nix
   ];
 
   # ── Загрузчик ─────────────────────────────────────────────────────────────

@@ -2,6 +2,7 @@
   osConfig,
   pkgs,
   lib,
+  config,
   ...
 }:
 
@@ -30,43 +31,45 @@ in
       modifier = "Mod4";
       terminal = "lxterminal";
 
-      # ── Шрифты ──────────────────────────────────────────────────────────
-      fonts = {
-        names = [ "Font Awesome" "Source Code Pro" ];
-        size = 13.0;
-      };
+      # Устанавливаются Stylix
+      
+      # # ── Шрифты ──────────────────────────────────────────────────────────
+      # fonts = {
+      #   names = [ "Font Awesome" "Source Code Pro" ];
+      #   size = 13.0;
+      # };
 
-      # ── Цвета окон ──────────────────────────────────────────────────────
-      colors = {
-        focused = {
-          border = "#586e75";
-          background = "#dedede";
-          text = "#000000";
-          indicator = "#268bd2";
-          childBorder = "#586e75";
-        };
-        focusedInactive = {
-          border = "#073642";
-          background = "#ededed";
-          text = "#93a1a1";
-          indicator = "#002b36";
-          childBorder = "#073642";
-        };
-        unfocused = {
-          border = "#002b36";
-          background = "#002b36";
-          text = "#586e75";
-          indicator = "#002b36";
-          childBorder = "#002b36";
-        };
-        urgent = {
-          border = "#dc322f";
-          background = "#dc322f";
-          text = "#fdf6e3";
-          indicator = "#dc322f";
-          childBorder = "#dc322f";
-        };
-      };
+      # # ── Цвета окон ──────────────────────────────────────────────────────
+      # colors = {
+      #   focused = {
+      #     border = "#586e75";
+      #     background = "#dedede";
+      #     text = "#000000";
+      #     indicator = "#268bd2";
+      #     childBorder = "#586e75";
+      #   };
+      #   focusedInactive = {
+      #     border = "#073642";
+      #     background = "#ededed";
+      #     text = "#93a1a1";
+      #     indicator = "#002b36";
+      #     childBorder = "#073642";
+      #   };
+      #   unfocused = {
+      #     border = "#002b36";
+      #     background = "#002b36";
+      #     text = "#586e75";
+      #     indicator = "#002b36";
+      #     childBorder = "#002b36";
+      #   };
+      #   urgent = {
+      #     border = "#dc322f";
+      #     background = "#dc322f";
+      #     text = "#fdf6e3";
+      #     indicator = "#dc322f";
+      #     childBorder = "#dc322f";
+      #   };
+      # };
 
       # ── Правила окон ────────────────────────────────────────────────────
       window = {
@@ -127,7 +130,7 @@ in
 
       # ── Строка состояния ────────────────────────────────────────────────
       bars = [
-        {
+        ({
           position = "top";
           extraConfig = "output primary";
           statusCommand = "${pkgs.i3blocks}/bin/i3blocks -c ~/.config/i3blocks/top";
@@ -160,9 +163,9 @@ in
               text = "#ffffff";
             };
           };
-        }
+        } // config.stylix.targets.i3.exportedBarConfig)
 
-        {
+        ({
           position = "top";
           extraConfig = "output nonprimary";
           statusCommand = "${pkgs.i3blocks}/bin/i3blocks -c ~/.config/i3blocks/top-nonprim";
@@ -196,7 +199,7 @@ in
               text = "#ffffff";
             };
           };
-        }
+        } // config.stylix.targets.i3.exportedBarConfig)
       ];
 
       # ── Привязки клавиш ─────────────────────────────────────────────────
@@ -381,6 +384,15 @@ in
             color = "#ff8844";
             separator = true;
             separator_block = 15;
+          };
+
+          time = lib.hm.dag.entryAfter [ "title" ] {
+            min_width = 50;
+            align = "center";
+            command = "echo \"$(date +'%H:%M')\"";
+            interval = 1;
+            color = "#33aa44";
+            separator = false;
           };
         };
 
