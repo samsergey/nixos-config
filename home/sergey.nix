@@ -60,6 +60,7 @@ in
         gst = "git status --short";
         gcm = "git commit -m \" \"";
         ga = "git add -A";
+        emrst = "emacsclient --eval '(save-buffers-kill-emacs)'; sleep 1; emacs --daemon";
       };
     };
   };
