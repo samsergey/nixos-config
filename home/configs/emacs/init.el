@@ -139,7 +139,8 @@
   :hook
   ;; Включаем только RefTeX при открытии файлов документов
   ((LaTeX-mode-hook . turn-on-reftex)
-   (LaTeX-mode-hook . reftex-mode))
+   (LaTeX-mode-hook . reftex-mode)
+   (LaTeX-mode-hook . abbrev-mode))
 
   :config
   ;; Оптимизация: отключаем тяжелый фоновый опрос для экономии процессора
